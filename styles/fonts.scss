@@ -1,0 +1,28 @@
+/* Lato font family */
+
+/* Font Regular */
+@font-face {
+    font-family: 'latoregular';
+    src: url('../public/assets/fonts/lato-regular-webfont.woff2') format('woff2'),        
+         url('../public/assets/fonts/lato-regular-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Font Bold */
+@font-face {
+    font-family: 'latobold';
+    src: url('../public/assets/fonts/lato-bold-webfont.woff2') format('woff2'),
+         url('../public/assets/fonts/lato-bold-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Font Italic */
+@font-face {
+    font-family: 'latoitalic';
+    src: url('../public/assets/fonts/lato-italic-webfont.woff2') format('woff2'),
+         url('../public/assets/fonts/lato-italic-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}

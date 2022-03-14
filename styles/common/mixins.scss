@@ -1,0 +1,11 @@
+/***Transition Classes**/
+@mixin animate {
+    transition: 0.3s all;
+}
+
+/***Common Classes**/
+@mixin alignCenter{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
