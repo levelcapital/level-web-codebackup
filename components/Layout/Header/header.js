@@ -8,7 +8,7 @@ export default function Header({ children }) {
         <header>
             <Navbar collapseOnSelect expand="lg" variant="dark" fixed="top" className="lcNav">
                 <Container>
-                    <Navbar.Brand href="/"><Image src="/assets/images/level-logo-icon.png" alt="Level Capital" width={53} height={53} /></Navbar.Brand>
+                    <Navbar.Brand href="/"><Image src="/assets/images/level-logo-icon.png" alt="Level Capital" width={65} height={65} /></Navbar.Brand>
                     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <Navbar.Collapse id="responsive-navbar-nav">
                         <Nav className="me-auto">

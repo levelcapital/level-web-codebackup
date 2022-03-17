@@ -67,33 +67,33 @@ a {
         display: inline-flex;
         padding-right: 1.5rem;
         position: relative;
-        &::after{
+        &::after {
           content: "|";
           position: absolute;
-          right:0;
-          padding-right: .5rem;
+          right: 0;
+          padding-right: 0.5rem;
         }
-        &:last-child{
-          &::after{
+        &:last-child {
+          &::after {
             content: none;
           }
         }
       }
     }
   }
-  .lc-socialLinks ul{
+  .lc-socialLinks ul {
     list-style-type: none;
     padding: 0;
-    li{
+    li {
       display: inline-flex;
-      padding-left: .75rem;
+      padding-left: 0.75rem;
     }
   }
 }
 /* Navbar Custom Style Starts */
 .lcNav.navbar {
   padding: 1rem 5rem;
-  background-image:url(../public/assets/images/Header-Bg.png); 
+  background-image: url(../public/assets/images/Header-Bg.png);
   background-repeat: no-repeat;
   background-size: contain;
   background-color: $primary-color;
@@ -106,11 +106,24 @@ a {
     }
   }
 }
-/* Navbar Custom Style Starts */
+/* Navbar Custom Style end */
 /* Button Styles Starts */
-.lc-primaryBtn.btn{
-  padding: 0.5rem 3rem;
+.lc-primaryBtn.btn {
+  padding: 0.8rem 4rem;
   font-size: 1.8rem;
   font-family: $font-bold;
   border-radius: 2.5rem;
 }
+/* Button Styles end */
+/* Tabs styles starts */
+.lcTabView {
+  margin: 2rem auto;
+  .nav-tabs {
+    font-size: 1.7rem;
+    font-family: $font-bold;
+    .tab-content{
+      font-size: 1.4rem;
+    }
+  }
+}
+/* Tabs styles end */
