@@ -50,7 +50,7 @@
         &.last::before {
             content: none;
         }
-        span {
+        .lcStepNo span {
             background: $primary-color;
             border-radius: 50%;
             color: $secondary-color;
@@ -105,7 +105,7 @@
         max-width: 25rem;
     }
     &:hover {
-        .lcProcessStep_content span {
+        .lcProcessStep_content .lcStepNo span {
             &:before,
             &:after {
                 transform: scale(1.2);
