@@ -132,7 +132,7 @@ export default function Home() {
               </div>
               <div className="col-lg-4 col-md-6 col-sm-12 mt-2">
                   <div className={styles.lcProcessStep}>
-                  <div className={styles.lcProcessStep_content} className={classNames(styles.lcProcessStep_content, styles.last, "last")}>
+                  <div className={classNames(styles.lcProcessStep_content, styles.last)}>
                     <div className={styles.lcStepNo}>
                       <span>3</span>
                     </div>
