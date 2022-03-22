@@ -40,20 +40,20 @@ export default function Footer(){
           </section>
           <section className="lc-socialLinks my-3">
             <ul>
-              <li><Link href="https://www.facebook.com/levelcapital/?ref=bookmarks" target="_blank">
-                <a><Image src="/assets/images/fb.jpg" alt="Level Capital" width={30} height={30} /></a>
+              <li><Link href="https://www.facebook.com/levelcapital/?ref=bookmarks">
+                <a target="_blank"><Image src="/assets/images/fb.jpg" alt="Level Capital" width={30} height={30} /></a>
               </Link>
               </li>
-              <li><Link href="https://twitter.com/LevelCapital" target="_blank">
-                <a><Image src="/assets/images/twitter.jpg" alt="Level Capital" width={30} height={30} /></a>
+              <li><Link href="https://twitter.com/LevelCapital">
+                <a target="_blank"><Image src="/assets/images/twitter.jpg" alt="Level Capital" width={30} height={30} /></a>
               </Link>
               </li>
-              <li><Link href="https://www.instagram.com/levelcapital_ig/" target="_blank">
-                <a><Image src="/assets/images/instagram.jpg" alt="Level Capital" width={30} height={30} /></a>
+              <li><Link href="https://www.instagram.com/levelcapital_ig/">
+                <a target="_blank"><Image src="/assets/images/instagram.jpg" alt="Level Capital" width={30} height={30} /></a>
               </Link>
               </li>
-              <li><Link href="https://www.facebook.com/levelcapital/?ref=bookmarks" target="_blank">
-                <a><Image src="/assets/images/linkedIn.jpg" alt="Level Capital" width={30} height={30} /></a>
+              <li><Link href="https://www.facebook.com/levelcapital/?ref=bookmarks">
+                <a target="_blank"><Image src="/assets/images/linkedIn.jpg" alt="Level Capital" width={30} height={30} /></a>
               </Link>
               </li>
             </ul>
