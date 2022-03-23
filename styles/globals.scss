@@ -13,8 +13,8 @@ body {
   font-size: 62.5%; // to re-assign the value of rem (i.e. 1rem = 10px)
 }
 p {
-  font-size: 1.6rem;
-  line-height: 2.4rem;
+  font-size: 1.7rem;
+  line-height: 2.7rem;
   color: $font-color;
 }
 a {
@@ -192,7 +192,8 @@ h5 {
   }
   .shortInfo {
     min-height: 9rem;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+    line-height: 2.6rem;
   }
   img {
     background: $secondary-color;
@@ -204,7 +205,7 @@ h5 {
     padding: 0.5rem 2rem;
     border-radius: 2.5rem;
     font-weight: bold;
-    border-color: $secondary-color;
+    border-color: rgba(108,117,125,.2);
     border-width: 0.2rem;
   }
   &:hover {
