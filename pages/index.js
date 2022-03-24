@@ -21,7 +21,7 @@ export default function Home() {
         <Container fluid className="px-0">
           {/* Hero Banner with Form Starts   */}
           <section className={styles.lcHeroBannerSection}>
-            <Image src="/assets/images/Level-Capital-Hero-Banner.png" className="img-fluid" alt="Level Capital" width={1920} height={873} />
+            <Image src="/assets/images/Level-Capital-Hero-Banner-1.png" className="img-fluid" alt="Level Capital" width={1920} height={873} />
             <div className={classNames(styles.lcOverlayContent, "container")}>
               <div className={styles.lcHeroBannerCaption}>
                 <h3>Construction Loans for Home Builders</h3>
