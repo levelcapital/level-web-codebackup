@@ -2,11 +2,11 @@ import Head from 'next/head'
 import Image from 'next/image'
 import Button from 'react-bootstrap/Button'
 import classNames from "classnames";
+import Script from 'next/script'
 import styles from '../styles/Home.module.scss'
 import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
 import { Container, Row } from "react-bootstrap";
-
 
 export default function Home() {
   return (
@@ -15,6 +15,11 @@ export default function Home() {
         <title>Level Capital Your Private Portfolio Lender</title>
         <meta name="description" content="Level Capital Your Private Portfolio Lender" />
         <link rel="icon" href="/favicon.ico" />
+        <meta HTTP-EQUIV="Content-type" CONTENT="text/html; charset=UTF-8" />
+        <Script src="https://www.google.com/recaptcha/api.js"></Script>
+        <Script>
+          function timestamp() {'{'} var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") {'{'}var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);elems["ts"] = JSON.stringify(new Date().getTime());document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); {'}'} {'}'} setInterval(timestamp, 500);
+        </Script>
       </Head>
       <Header />
       <main className="main">
@@ -29,7 +34,58 @@ export default function Home() {
               </div>
               <div className="lcConsultationFormContainer">
                 <h4>Schedule a Consultation</h4>
-
+                <Row>
+                  <div className="col-12 col-sm-12 col-md-12">
+                    <form className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                      <input type="hidden" name="captcha_settings" defaultValue="{&quot;keyname&quot;:&quot;reCAPTCHAv2&quot;,&quot;fallback&quot;:&quot;true&quot;,&quot;orgId&quot;:&quot;00D050000004fgX&quot;,&quot;ts&quot;:&quot;&quot;}" />
+                      <input type="hidden" name="oid" defaultValue="00D050000004fgX" />
+                      <input type="hidden" name="retURL" defaultValue="https://level-web.herokuapp.com/calendly" />
+                      {/* ---------------------------------------------------------------------- */}
+                      {/* NOTE: These fields are optional debugging elements. Please uncomment */}
+                      {/* these lines if you wish to test in debug mode. */}
+                      {/* <input type="hidden" name="debug" value=1> */}
+                      {/* <input type="hidden" name="debugEmail" */}
+                      {/* value="deployments@levelcapital.com"> */}
+                      {/* ---------------------------------------------------------------------- */}
+                      <Row>
+                        <div className="col-12 col-sm-12 col-md-6 mt-3">
+                          <label className="form-label" htmlFor="first_name">First Name</label><input className="form-control" id="first_name" maxLength={40} name="first_name" size={20} type="text" required /><br />
+                        </div>
+                        <div className="col-12 col-sm-12 col-md-6 mt-3">
+                          <label className="form-label" htmlFor="last_name">Last Name</label><input className="form-control" id="last_name" maxLength={80} name="last_name" size={20} type="text" required />
+                        </div>
+                      </Row>
+                      <Row>
+                        <div className="col-12 col-sm-12 col-md-6 mt-3">
+                          <label className="form-label" htmlFor="email">Email</label><input id="email" className="form-control" maxLength={80} name="email" size={20} type="email" required />
+                        </div>
+                        <div className="col-12 col-sm-12 col-md-6 mt-3">
+                          <label className="form-label" htmlFor="phone">Phone</label><input id="phone" className="form-control" maxLength={80} name="phone" size={20} type="number" required />
+                        </div>
+                      </Row>
+                      <div className="col-12 col-sm-12 col-md-12 mt-3">
+                        <label className="form-label" htmlFor="company">Company</label><input id="company" className="form-control" maxLength={80} name="company" size={20} type="text" required />
+                      </div>
+                      <Row>
+                        <div className="col-12 col-sm-12 col-md-6 mt-3">
+                          <label className="form-label" htmlFor="city">City</label><input id="city" className="form-control" maxLength={40} name="city" size={20} type="text" />
+                        </div>
+                        <div className="col-12 col-sm-12 col-md-6 mt-3">
+                          <label className="form-label" htmlFor="state">State/Province</label><input className="form-control" id="state" maxLength={20} name="state" size={20} type="text" />
+                        </div>
+                      </Row>
+                      <div className="col-12 col-sm-12 col-md-12 mt-3">
+                        <label className="form-label" htmlFor="subject">What would you like to discuss?</label><input id="subject" className="form-control" maxLength={100} name="subject" size={20} type="text" />
+                      </div>
+                      <div className="col-12 col-sm-12 col-md-12 mt-3">
+                        <div className="g-recaptcha" data-sitekey="6LcSsAkbAAAAABI0maF70xvgp1HZh5LNl2pxDi0S" /><br />
+                      </div>
+                      <div className="col-12 col-sm-12 col-md-12 mt-3">                       
+                        <button type="submit" className="btn btn-dark" name="submit">Book Now</button>
+                      </div>
+                    </form>
+                  </div>
+                </Row>
               </div>
             </div>
           </section>
@@ -194,7 +250,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="col-12 col-sm-6 col-md-3">
-                <div className={styles.lcTestimonialsCard}>
+                  <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsContent}>
                       <p>Level Capital has been an amazing lender for builders. Financing that is critical for growth, offering Spec and A&D. With great terms, rates, and exceptional service. Truly a great company which I recommend to all builders I work with.</p>
                     </div>
@@ -210,7 +266,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="col-12 col-sm-6 col-md-3">
-                <div className={styles.lcTestimonialsCard}>
+                  <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsContent}>
                       <p>	Level Capital is comprised of America’s best construction finance executives! I have done millions of dollars in business with Level Capital and I couldn’t be happier. If you are a home builder, call Level Capital today and get started. You have everything to gain.</p>
                     </div>
@@ -226,7 +282,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="col-12 col-sm-6 col-md-3">
-                <div className={styles.lcTestimonialsCard}>
+                  <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsContent}>
                       <p>	Good experience working with Level Capital during these times of restricted lending from big traditional lenders. A breath of fresh air on how easy and smooth the transaction was.</p>
                     </div>
