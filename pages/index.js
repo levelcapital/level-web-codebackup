@@ -27,7 +27,7 @@ export default function Home() {
                 <h3>Construction Loans for Home Builders</h3>
                 <Button size="lg" className="lc-primaryBtn text-uppercase" variant="dark">Apply Now</Button>{' '}
               </div>
-              <div className="lcConsultationForm">
+              <div className="lcConsultationFormContainer">
                 <h4>Schedule a Consultation</h4>
 
               </div>
