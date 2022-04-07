@@ -1,7 +1,9 @@
 @import "../styles/common/variables";
+@import "../styles/common/mixins";
 
 .lcHeroBannerSection {
     position: relative;
+    display: flex;
     .lcOverlayContent {
         position: absolute;
         left: 0;
@@ -15,8 +17,7 @@
     .lcHeroBannerCaption {
         max-width: 40rem;
         position: absolute;
-        top: 10%;
-        transform: translate(0, -16%);
+        top: 10%;       
         h3 {
             font-size: 4.2rem;
             font-family: $font-black;
@@ -29,9 +30,23 @@
         text-align: center;
     }
 }
-.lcPrimaryInfoSection {
-    background: $white-smoke;
-    min-height: 50rem;
+.lcLoanParams{
+    margin: 0.5rem 0;
+    background: #2c2c2c;
+    border: 0.1rem solid #3a3a3a;
+    height: 100%;    
+    label{
+        font-size: 1.5rem;
+        color:$light-gray;
+        margin-bottom: 0.3rem;
+        background: #3a3a3a;
+        line-height: 25px;
+        padding: 0.5rem 2rem;
+    }
+    p{
+        padding-left: 2rem;
+        padding-top: .5rem;
+    }
 }
 .lcProcessStepSection {
     position: relative;
@@ -116,82 +131,76 @@
         }
     }
 }
-.lcReviewsSection {
-    background: url(../public/assets/images/Construction-Woman-Smiling-bg.jpg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-    &:before {
-        position: absolute;
-        content: "";
-        background: rgba(255, 255, 255, 0.5);
-        display: block;
-        height: 100%;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
-    }
-    h2,
-    h5 {
-        position: relative;
-    }
-}
 
 /* Testimonials Styles */
 .lcTestimonialsCard {
     margin: 3rem 0;
-    .lcTestimonialsContent {
-        box-shadow: 0 1.8rem 1.7rem 0 rgba(0, 0, 0, 0.1);
-        padding: 2.5rem;
-        position: relative;
+    //box-shadow: 0 1.8rem 1.7rem 0 rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    border: 0.1rem solid $light-gray;
+    border-radius: 0.6rem;
+    padding-top: 6.5rem;
+    position: relative;
+    background:$light-gray;
+    .lcTestimonialsBrandIcon {
         background: $secondary-color;
-        margin-bottom: 3.5rem;
-        min-height: 27rem;
+        border-radius: 50%;       
+        outline: .4rem solid $light-gray;
+        width: 8rem;
+        height: 8rem;
+        position: absolute;
+        top: 2rem;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        margin: auto;
+        @include alignCenter;
+    }
+    .lcTestimonialsSubHead {
+        padding: 1.5rem 0 0;
+        text-align: center;
+        color: $secondary-color;
+        h4 {
+            text-transform: uppercase;
+            font-family: $font-bold;
+            font-size: 2rem;
+        }
+        h6 {
+            font-size: 1.7rem;
+            font-family: $font-regular;
+        }
+    }
+    .lcTestimonialsContent {
+        padding: 1.5rem;
+        position: relative;
+        background: $dark-gray;
+        min-height: 45rem;
         border-radius: 0.6rem;
         transition: 0.5s;
-        &:before {
-            content: "";
-            bottom: -2rem;
-            top: auto;
-            border-color: $secondary-color transparent transparent $secondary-color;
-            display: block;
-            position: absolute;
-            left: 2.5rem;
-            margin-left: 0;
-            width: 0;
-            height: 0;
-            border-style: solid;
-            border-width: 1.5rem;
-            transition: 0.5s;
-        }
+        padding-top: 6rem;
         p {
             font-size: 1.6rem;
             margin-bottom: 0;
+            color: $secondary-color;
+            position: relative;
+            line-height: 2.5rem;
+            &:before, &:after{
+                content: "";
+                background:url(../public/assets/images/quote-symbol.png);
+                display: block;
+                width: 3rem;
+                height: 3rem;
+                background-size: 100%;         
+            }
+            &:after{
+                float: right;
+                transform: rotateY(180deg);
+            }
         }
         &:hover {
             background: $primary-color;
-            transform: translateY(10px);
             p {
                 color: $secondary-color;
-            }
-            &:before {
-                border-color: $primary-color transparent transparent $primary-color;
-            }
-        }
-    }
-    .lcTestimonialsProfile {
-        display: flex;
-        align-items: center;
-        .lcTestimonialsImg img {
-            border-radius: 100%;
-            border: 0.2rem solid #fff !important;
-            padding: 0.2rem !important;
-        }
-        .lcTestimonialsName {
-            margin-left: 1rem;
-            h5 {
-                font-size: 1.8rem;
             }
         }
     }

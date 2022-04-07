@@ -44,6 +44,18 @@ h5 {
 .align-block-center {
   @include alignCenter;
 }
+.primaryBg {
+  background: $primary-color;
+  h2 {
+    color: $secondary-color;
+  }
+}
+.secondaryBg {
+  background: $secondary-color;
+}
+.lightBg {
+  background: $white-smoke;
+}
 .main {
   min-height: 100vh;
   padding-top: 9rem;
@@ -65,6 +77,7 @@ h5 {
   font-size: 1.4rem;
   p {
     color: $secondary-color;
+    line-height: normal;
   }
   .lc-addressInfo {
     .lc-companyName {
@@ -73,29 +86,37 @@ h5 {
     .lc-companyLocation {
       font-size: 1.5rem;
     }
-  }
-  .lc-footerLinks {
     .lc-contactNo {
       font-size: 1.7rem;
     }
+  }
+  .lc-footerLinks {
+    margin-top: 2rem;
     ul {
       padding: 0;
       margin-bottom: 0.5rem;
       li {
         list-style-type: none;
         display: inline-flex;
-        padding-right: 1.5rem;
+        padding-right: 2rem;
         position: relative;
+        font-size: 1.6rem;
         &::after {
           content: "|";
           position: absolute;
           right: 0;
-          padding-right: 0.5rem;
+          padding-right: 0.75rem;
         }
         &:last-child {
           &::after {
             content: none;
           }
+        }
+        a:hover,
+        a:focus {
+          color: $font-color;
+          text-decoration: underline;
+          outline: 0;
         }
       }
     }
@@ -105,7 +126,6 @@ h5 {
     padding: 0;
     li {
       display: inline-flex;
-      padding-left: 0.75rem;
     }
   }
 }
@@ -135,16 +155,56 @@ h5 {
 }
 /* Button Styles end */
 /* Tabs styles starts */
-.lcTabView {
-  margin: 2rem auto;
-  .nav-tabs {
+.lcCustomTab {
+  font-size: 2rem;
+  border-color: transparent;
+  &.nav-tabs {
+    .nav-item {
+      display: flex;
+      flex: 1;
+      padding: 0 0.5rem;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      font-family: $font-bold;
+      color: $secondary-color;
+      text-align: left;
+      width: 100%;
+      border-radius: 0.6rem;
+      border-left: 0.5rem solid transparent;
+      &.active,
+      &:focus,
+      &:hover {
+        border-color: $semi-black;
+      }
+      &.active {
+        background-color: $semi-black;
+        border-left: 0.5rem solid $font-color;
+      }
+      .customIcon {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+  + .tab-content {
+    background: $semi-black;
     font-size: 1.7rem;
-    font-family: $font-bold;
-    .tab-content {
-      font-size: 1.4rem;
+    color: $secondary-color;
+    padding: 2rem;
+    border-radius: 0.6rem;
+    margin: 0 0.5rem;
+    p{
+      color: $secondary-color;  
+    }
+    h6{
+      font-size: 2rem;
+      margin-top: 1.5rem;
     }
   }
 }
+
+/* Custom Tab Styles Starts */
 /* Tabs styles end */
 /* Consultation Form Styles Starts */
 .lcConsultationFormContainer {
