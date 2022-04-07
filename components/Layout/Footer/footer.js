@@ -42,8 +42,8 @@ export default function Footer(){
                 <a target="_blank"><Image src="/assets/images/Instagram.png" title="Instagram" alt="Instagram Level Capital" width={60} height={60} /></a>
               </Link>
               </li>
-              <li><Link href="https://www.facebook.com/levelcapital/?ref=bookmarks">
-                <a target="_blank"><Image src="/assets/images/LinkedIn.png" title="Linked In" alt="Linked In Level Capital" width={60} height={60} /></a>
+              <li><Link href="https://www.linkedin.com/company/level-capital-llc/">
+                <a target="_blank"><Image src="/assets/images/Linkedin.png" title="Linked In" alt="Linked In Level Capital" width={60} height={60} /></a>
               </Link>
               </li>
             </ul>
