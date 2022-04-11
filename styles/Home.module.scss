@@ -17,7 +17,7 @@
     .lcHeroBannerCaption {
         max-width: 40rem;
         position: absolute;
-        top: 10%;       
+        top: 10%;
         h3 {
             font-size: 4.2rem;
             font-family: $font-black;
@@ -25,31 +25,60 @@
         }
     }
 }
+.lcHeroBannerFormSection {
+    position: absolute;
+    right: 0;
+    top: 10%;
+    width: 100%;
+    max-width: 55rem;
+    display: flex;
+    flex-wrap: wrap;
+    height: 100%;
+    align-items: baseline;
+}
 .lcWelcomeSection {
     .lcWelcomeBlock {
         text-align: center;
     }
 }
-.lcLoanParams{
+.lcLoanParams {
     margin: 0.5rem 0;
     background: #2c2c2c;
     border: 0.1rem solid #3a3a3a;
-    height: 100%;    
-    label{
+    height: 100%;
+    label {
         font-size: 1.5rem;
-        color:$light-gray;
+        color: $light-gray;
         margin-bottom: 0.3rem;
         background: #3a3a3a;
         line-height: 25px;
         padding: 0.5rem 2rem;
     }
-    p{
+    p {
         padding-left: 2rem;
-        padding-top: .5rem;
+        padding-top: 0.5rem;
     }
 }
 .lcProcessStepSection {
     position: relative;
+}
+.lcProcessStepContainer{
+    background: $secondary-color;    
+    box-shadow: 2px 10px 50px rgb(158 158 158 / 25%);
+    position: relative;
+    z-index: 1;
+    border-radius: 2.5rem;
+    margin-bottom: -20rem;   
+    .lcLegendHeader{
+        display: inline-block;
+        margin-top: -3.5rem;
+        padding: 1.5rem 3rem;
+        margin-bottom: 4rem;
+        border-radius: 1rem;
+        background: $white-smoke;
+        border:.1rem solid $dark-gray;
+        font-size: 2.5rem;
+    }
 }
 .lcProcessStep {
     text-align: center;
@@ -115,7 +144,7 @@
     .lcStepTitle h4 {
         font-size: 2.3rem;
         font-family: $font-black;
-        padding: 3.5rem 0 1rem;
+        padding: 3.5rem 0 0rem;
     }
     .lcStepInfo p {
         font-size: 1.8rem;
@@ -141,11 +170,11 @@
     border-radius: 0.6rem;
     padding-top: 6.5rem;
     position: relative;
-    background:$light-gray;
+    background: $light-gray;
     .lcTestimonialsBrandIcon {
         background: $secondary-color;
-        border-radius: 50%;       
-        outline: .4rem solid $light-gray;
+        border-radius: 50%;
+        outline: 0.4rem solid $light-gray;
         width: 8rem;
         height: 8rem;
         position: absolute;
@@ -184,15 +213,16 @@
             color: $secondary-color;
             position: relative;
             line-height: 2.5rem;
-            &:before, &:after{
+            &:before,
+            &:after {
                 content: "";
-                background:url(../public/assets/images/quote-symbol.png);
+                background: url(../public/assets/images/quote-symbol.png);
                 display: block;
                 width: 3rem;
                 height: 3rem;
-                background-size: 100%;         
+                background-size: 100%;
             }
-            &:after{
+            &:after {
                 float: right;
                 transform: rotateY(180deg);
             }

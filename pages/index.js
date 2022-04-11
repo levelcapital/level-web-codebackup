@@ -6,7 +6,7 @@ import Script from 'next/script'
 import styles from '../styles/Home.module.scss'
 import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
-import { Container, Col, Row, Tabs, Tab, TabContainer } from "react-bootstrap";
+import { Container, Col, Row, Tabs, Tab, TabContainer, Form } from "react-bootstrap";
 
 export default function Home() {
   return (
@@ -32,8 +32,75 @@ export default function Home() {
                   <Image src="/assets/images/16-years.svg" className="img-fluid" alt="Level Capital" width={200} height={200} />
                 </div>
               </div>
-              <div className="lcConsultationFormContainer">
-                <h4>Schedule a Consultation</h4>
+              <div className={styles.lcHeroBannerFormSection}>
+                <div className="lcBrandLogo order-sm-2">
+                  <Image src="/assets/images/Level-Capital-White-logo.png" className="img-fluid" alt="Level Capital" width={500} height={80} />
+                </div>
+                <div className="lcConsultationFormContainer order-sm-1">
+                  <h4>Schedule a Consultation</h4>
+                  <Form className="lcConsultationForm">
+                    <Row className="mb-4">
+                      <Form.Group as={Col} controlId="firstName">
+                        <Form.Label>First Name</Form.Label>
+                        <Form.Control placeholder="First Name"  required />
+                      </Form.Group>
+                      <Form.Group as={Col} controlId="lastName">
+                        <Form.Label>Last Name</Form.Label>
+                        <Form.Control placeholder="Last Name"  required />
+                      </Form.Group>
+                    </Row>
+
+                    <Row className="mb-4">
+                      <Form.Group as={Col} controlId="formGridEmail">
+                        <Form.Label>Email Address</Form.Label>
+                        <Form.Control type="email" placeholder="Email Address"  required />
+                      </Form.Group>
+                      <Form.Group as={Col} controlId="formGridPassword">
+                        <Form.Label>Phone Number</Form.Label>
+                        <Form.Control type="number" placeholder="Phone Number"  required />
+                      </Form.Group>
+                    </Row>
+
+                    <Row className="mb-4">
+                      <Form.Group controlId="company">
+                        <Form.Label>Company</Form.Label>
+                        <Form.Control placeholder="Company"  required />
+                      </Form.Group>
+                    </Row>
+
+                    <Row className="mb-4">
+                      <Form.Group as={Col} controlId="closeIn">
+                        <Form.Label>Need to Close In</Form.Label>
+                        <Form.Control placeholder="Need to Close In" />
+                      </Form.Group>
+
+                      <Form.Group as={Col} controlId="formGridState">
+                        <Form.Label>State</Form.Label>
+                        <Form.Select defaultValue="Choose...">
+                          <option>Choose...</option>
+                          <option>...</option>
+                        </Form.Select>
+                      </Form.Group>
+                    </Row>
+
+                    <Row className="mb-4">
+                      <Form.Group controlId="subject">
+                        <Form.Label>What would you like to discuss?</Form.Label>
+                        <Form.Control placeholder="What would you like to discuss?" />
+                      </Form.Group>
+                    </Row>
+
+                    <Row className="mb-4 align-items-center">
+                      <Form.Group as={Col} controlId="gCaptcha">
+                        <span>Google Captcha</span>
+                      </Form.Group>
+                      <Button as={Col} className="lc-primaryBtn text-uppercase" variant="dark" type="submit">
+                        Book Now
+                      </Button>
+                    </Row>
+                  </Form>
+                </div>
+
               </div>
             </div>
           </section>
@@ -159,11 +226,11 @@ export default function Home() {
             </Container>
           </section>
 
-          <section className={classNames(styles.lcProcessStepSection, "lcSectionSpacer", "pt-0")}>
+          <section className={classNames(styles.lcProcessStepSection, "lcSectionSpacer")}>
             <Container>
-              <Row className="justify-content-center">
+              <Row className={classNames(styles.lcProcessStepContainer, "justify-content-center")}>
                 <Col md={12} className="text-center">
-                  <h2 className="pb-5 mb-5 mt-3">How it works : Fast Loan Processing</h2>
+                  <h2 className={classNames(styles.lcLegendHeader)}>How it works : Fast Loan Processing</h2>
                 </Col>
                 <Col lg={4} md={4} sm={12} className="mt-2">
                   <div className={styles.lcProcessStep}>
@@ -214,7 +281,7 @@ export default function Home() {
             </Container>
           </section>
 
-          <section className={classNames(styles.lcPrimaryInfoSection, "lcSectionSpacer", "lightBg")}>
+          <section className={classNames(styles.lcPrimaryInfoSection, "lcSectionSpacer", "lightBg", "pt-20")}>
             <Container>
               <Row>
                 <Col md={6}>
