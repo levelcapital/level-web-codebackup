@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Navbar from 'react-bootstrap/Navbar'
 import { Container, Nav } from "react-bootstrap";
-import styles from './header.module.scss'
 
 export default function Header({ children }) {
     return (

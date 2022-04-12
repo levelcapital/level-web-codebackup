@@ -6,7 +6,9 @@ import Script from 'next/script'
 import styles from '../styles/Home.module.scss'
 import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
-import { Container, Col, Row, Tabs, Tab, TabContainer, Form } from "react-bootstrap";
+import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm';
+import { Container, Col, Row, Tabs, Tab, TabContainer } from "react-bootstrap";
+
 
 export default function Home() {
   return (
@@ -16,7 +18,6 @@ export default function Home() {
         <meta name="description" content="Level Capital Your Private Portfolio Lender" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <Header />
       <main className="main">
         <Container fluid className="px-0">
           {/* Hero Banner with Form Starts   */}
@@ -36,71 +37,7 @@ export default function Home() {
                 <div className="lcBrandLogo order-sm-2">
                   <Image src="/assets/images/Level-Capital-White-logo.png" className="img-fluid" alt="Level Capital" width={500} height={80} />
                 </div>
-                <div className="lcConsultationFormContainer order-sm-1">
-                  <h4>Schedule a Consultation</h4>
-                  <Form className="lcConsultationForm">
-                    <Row className="mb-4">
-                      <Form.Group as={Col} controlId="firstName">
-                        <Form.Label>First Name</Form.Label>
-                        <Form.Control placeholder="First Name"  required />
-                      </Form.Group>
-                      <Form.Group as={Col} controlId="lastName">
-                        <Form.Label>Last Name</Form.Label>
-                        <Form.Control placeholder="Last Name"  required />
-                      </Form.Group>
-                    </Row>
-
-                    <Row className="mb-4">
-                      <Form.Group as={Col} controlId="formGridEmail">
-                        <Form.Label>Email Address</Form.Label>
-                        <Form.Control type="email" placeholder="Email Address"  required />
-                      </Form.Group>
-                      <Form.Group as={Col} controlId="formGridPassword">
-                        <Form.Label>Phone Number</Form.Label>
-                        <Form.Control type="number" placeholder="Phone Number"  required />
-                      </Form.Group>
-                    </Row>
-
-                    <Row className="mb-4">
-                      <Form.Group controlId="company">
-                        <Form.Label>Company</Form.Label>
-                        <Form.Control placeholder="Company"  required />
-                      </Form.Group>
-                    </Row>
-
-                    <Row className="mb-4">
-                      <Form.Group as={Col} controlId="closeIn">
-                        <Form.Label>Need to Close In</Form.Label>
-                        <Form.Control placeholder="Need to Close In" />
-                      </Form.Group>
-
-                      <Form.Group as={Col} controlId="formGridState">
-                        <Form.Label>State</Form.Label>
-                        <Form.Select defaultValue="Choose...">
-                          <option>Choose...</option>
-                          <option>...</option>
-                        </Form.Select>
-                      </Form.Group>
-                    </Row>
-
-                    <Row className="mb-4">
-                      <Form.Group controlId="subject">
-                        <Form.Label>What would you like to discuss?</Form.Label>
-                        <Form.Control placeholder="What would you like to discuss?" />
-                      </Form.Group>
-                    </Row>
-
-                    <Row className="mb-4 align-items-center">
-                      <Form.Group as={Col} controlId="gCaptcha">
-                        <span>Google Captcha</span>
-                      </Form.Group>
-                      <Button as={Col} className="lc-primaryBtn text-uppercase" variant="dark" type="submit">
-                        Book Now
-                      </Button>
-                    </Row>
-                  </Form>
-                </div>
-
+              <ConsultationForm />
               </div>
             </div>
           </section>
@@ -381,7 +318,16 @@ export default function Home() {
 
         </Container>
       </main>
-      <Footer />
     </div>
+  )
+}
+
+Home.getLayout = function getLayout(page) {
+  return (
+      <section>
+          <Header />
+          {page}
+          <Footer />
+      </section>
   )
 }

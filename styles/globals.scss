@@ -256,6 +256,41 @@ h5 {
     }
   }
 }
+/* Custom Date Picker Style Starts */
+.react-datepicker.lcDatePicker{
+      font-size: 1.4rem;
+      font-family: $font-regular;
+      .react-datepicker__current-month{
+        font-size: 1.6rem;
+      }
+      .react-datepicker__navigation-icon::before{
+        border-color:$semi-black;
+        top:1.3rem;
+      }
+      .react-datepicker__day-name, .react-datepicker__day{
+        width: 3rem;
+        line-height: 3rem;
+        margin: 0.2rem;
+        &:hover{
+          border-radius: 50%;
+          background: $dark-gray;
+          color: $secondary-color;
+        }
+      }
+      .react-datepicker__day--disabled:hover{
+        background: transparent;
+        color: #ccc;
+      }
+      .react-datepicker__day--keyboard-selected{
+        background: $primary-color;
+        border-radius: 50%;
+        &:focus, &:hover{
+          background: $semi-black;
+        }
+      }
+      
+}
+/* Custom Date Picker Style End */
 /* Consultation Form Styles Starts */
 /* Section Spacer */
 .lcSectionSpacer {
