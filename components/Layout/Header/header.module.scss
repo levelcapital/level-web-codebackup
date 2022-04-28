@@ -1,0 +1,27 @@
+@import "../../../styles/common/variables";
+@import "../../../styles/common/mixins.scss";
+
+.lcMainHeader {
+    background: $primary-color;
+    .maxWidth100 {
+        @include mobileView {
+            max-width: 100%;           
+        }
+    }
+    .lcPartnerLogoSection {
+        position: absolute;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        justify-content: flex-end;
+        top: 1rem;
+        width: 10rem;
+        img {
+            @include mobileView {
+                width: 7rem !important;
+                right: 1rem !important;
+                top:.5rem;
+            }
+        }
+    }
+}

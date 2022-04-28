@@ -68,7 +68,6 @@ h5 {
 
 .main {
   min-height: 100vh;
-  padding-top: 9rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -140,19 +139,37 @@ h5 {
   }
 }
 /* Navbar Custom Style Starts */
-.lcNav.navbar {
-  padding: 1rem 5rem;
+.lcNav.navbar {  
   background-image: url(../public/assets/images/Header-Bg.png);
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: cover;
+  background-position: center;
   background-color: $primary-color;
+  position: relative;
+  z-index: 2;
+  padding:.5rem;
+  justify-content: flex-start;
+  .navbar-brand img{
+    @include mobileView{
+      width: 5rem !important;
+      margin-left:1rem!important;
+    }
+  }
   .navbar-nav {
     .nav-link {
       color: $secondary-color;
       text-transform: uppercase;
       font-size: 1.5rem;
       padding: 0 1.5rem;
+      @include mobileView{
+        padding: 1rem 0;
+        border-top:0.1rem solid $semi-black;
+      }
     }
+  }
+  .navbar-toggler-icon{
+    width: 3rem;
+    height: 3rem;
   }
 }
 /* Navbar Custom Style end */
@@ -168,6 +185,9 @@ h5 {
 .lcCustomTab {
   font-size: 2rem;
   border-color: transparent;
+  @include tabletview {
+    font-size: 1.5rem;
+  }
   &.nav-tabs {
     .nav-item {
       display: flex;
@@ -183,6 +203,20 @@ h5 {
       width: 100%;
       border-radius: 0.6rem;
       border-left: 0.5rem solid transparent;
+      position: relative;
+      @include tabletview {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      @include xSmallMobileView{
+        padding:0;
+      }
+      span:last-child {
+        @include mobileView {
+          display: none;
+        }
+      }
       &.active,
       &:focus,
       &:hover {
@@ -191,6 +225,21 @@ h5 {
       &.active {
         background-color: $semi-black;
         border-left: 0.5rem solid $font-color;
+        &:after {
+          content: "";
+          width: 0;
+          height: 0;
+          border-left: 1.5rem solid transparent;
+          border-right: 1.5rem solid transparent;
+          border-top: 1.5rem solid #302f2f;
+          font-size: 0;
+          line-height: 0;
+          position: absolute;
+          bottom: -1.5rem;
+          left: 0;
+          right: 0;
+          margin: auto;
+        }
       }
       .customIcon {
         margin-right: 0.5rem;
@@ -204,10 +253,10 @@ h5 {
     padding: 2rem;
     border-radius: 0.6rem;
     margin: 0 0.5rem;
-    p{
-      color: $secondary-color;  
+    p {
+      color: $secondary-color;
     }
-    h6{
+    h6 {
       font-size: 2rem;
       margin-top: 1.5rem;
     }
@@ -218,11 +267,14 @@ h5 {
 /* Tabs styles end */
 /* Consultation Form Styles Starts */
 .lcConsultationFormContainer {
-  background: rgba(255, 255, 255, 0.7);    
+  background: rgba(255, 255, 255, 0.7);
   box-shadow: 0 4px 2px rgba(174, 174, 174, 0.2);
   width: 100%;
   border-radius: 0.6rem;
   border-top: 0.6rem solid $primary-color;
+  @include smallDesktopView {
+    border-color: $secondary-color;
+  }
   h4 {
     font-size: 3rem;
     font-family: $font-bold;
@@ -238,10 +290,11 @@ h5 {
       font-family: $font-bold;
       display: none;
     }
-    .form-control, .form-select {
+    .form-control,
+    .form-select {
       padding: 0.8rem;
       font-size: 1.6rem;
-      margin:0 0 1rem;
+      margin: 0 0 1rem;
       &:focus {
         box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.25);
         border-color: $primary-color;
@@ -257,38 +310,39 @@ h5 {
   }
 }
 /* Custom Date Picker Style Starts */
-.react-datepicker.lcDatePicker{
-      font-size: 1.4rem;
-      font-family: $font-regular;
-      .react-datepicker__current-month{
-        font-size: 1.6rem;
-      }
-      .react-datepicker__navigation-icon::before{
-        border-color:$semi-black;
-        top:1.3rem;
-      }
-      .react-datepicker__day-name, .react-datepicker__day{
-        width: 3rem;
-        line-height: 3rem;
-        margin: 0.2rem;
-        &:hover{
-          border-radius: 50%;
-          background: $dark-gray;
-          color: $secondary-color;
-        }
-      }
-      .react-datepicker__day--disabled:hover{
-        background: transparent;
-        color: #ccc;
-      }
-      .react-datepicker__day--keyboard-selected{
-        background: $primary-color;
-        border-radius: 50%;
-        &:focus, &:hover{
-          background: $semi-black;
-        }
-      }
-      
+.react-datepicker.lcDatePicker {
+  font-size: 1.4rem;
+  font-family: $font-regular;
+  .react-datepicker__current-month {
+    font-size: 1.6rem;
+  }
+  .react-datepicker__navigation-icon::before {
+    border-color: $semi-black;
+    top: 1.3rem;
+  }
+  .react-datepicker__day-name,
+  .react-datepicker__day {
+    width: 3rem;
+    line-height: 3rem;
+    margin: 0.2rem;
+    &:hover {
+      border-radius: 50%;
+      background: $dark-gray;
+      color: $secondary-color;
+    }
+  }
+  .react-datepicker__day--disabled:hover {
+    background: transparent;
+    color: #ccc;
+  }
+  .react-datepicker__day--keyboard-selected {
+    background: $primary-color;
+    border-radius: 50%;
+    &:focus,
+    &:hover {
+      background: $semi-black;
+    }
+  }
 }
 /* Custom Date Picker Style End */
 /* Consultation Form Styles Starts */
@@ -296,7 +350,7 @@ h5 {
 .lcSectionSpacer {
   padding: 7rem 0;
 }
-.pt-20{
+.pt-20 {
   padding-top: 20rem;
 }
 /* Show case image */

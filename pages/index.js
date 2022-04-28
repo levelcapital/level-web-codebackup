@@ -34,7 +34,7 @@ export default function Home() {
                 </div>
               </div>
               <div className={styles.lcHeroBannerFormSection}>
-                <div className="lcBrandLogo order-sm-2">
+                <div className="lcBrandLogo order-md-2">
                   <Image src="/assets/images/Level-Capital-White-logo.png" className="img-fluid" alt="Level Capital" width={500} height={80} />
                 </div>
               <ConsultationForm />
@@ -51,24 +51,25 @@ export default function Home() {
                 </div>
                 <Col sm={12}>
                   <Tabs defaultActiveKey="vertical" className={classNames("lcCustomTab", "my-5", "justify-content-between")}>
-                    <Tab eventKey="vertical" title={<><span className="customIcon"> <Image src="/assets/images/Vertical-Construction-Loans-Icon.png" alt="Level Capital" width={100} height={100} /> </span> <span> Verical <br /> Construction Loan</span> </>}>
+                    <Tab eventKey="vertical" title={<><span className="customIcon"> <Image src="/assets/images/Vertical-Construction-Loans-Icon.png" title="Vertical Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Verical <br /> Construction Loan</span> </>}>
                       <TabContainer eventKey="vertical">
+                        <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Vertical Construction Loan</h5>
                         <p>With permits in hand, a builder can count on a fast and efficient loan closing, responsive and flexible draw administration with a team that creates raving fans.</p>
                         <h6>Loan Parameters:</h6>
                         <Row>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Limit</label>
                               <p>Maximum loan amounts vary by market</p>
                             </div>
                           </Col>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Term</label>
                               <p>12 -18 months</p>
                             </div>
                           </Col>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Property Type</label>
                               <p>Single Family Residential
@@ -78,24 +79,25 @@ export default function Home() {
                         </Row>
                       </TabContainer>
                     </Tab>
-                    <Tab eventKey="lot" title={<><span className="customIcon"> <Image src="/assets/images/Lot-Acquisition-Loans-Icon.png" alt="Level Capital" width={100} height={100} /> </span> <span> Lot <br /> Acquisition Loan</span> </>}>
+                    <Tab eventKey="lot" title={<><span className="customIcon"> <Image src="/assets/images/Lot-Acquisition-Loans-Icon.png" alt="Level Capital" title="Lot Acquisition Loan" width={100} height={100} /> </span> <span> Lot <br /> Acquisition Loan</span> </>}>
                       <TabContainer eventKey="lot">
+                      <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Lot Acquisition Loan</h5>
                         <p>Financing is offered to purchase developed and permitted lots.</p>
                         <h6>Loan Parameters:</h6>
                         <Row>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Limit</label>
                               <p>Maximum loan amounts vary by market</p>
                             </div>
                           </Col>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Term</label>
                               <p>6 to 12 months</p>
                             </div>
                           </Col>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Property Type</label>
                               <p>Zoned residential</p>
@@ -104,24 +106,25 @@ export default function Home() {
                         </Row>
                       </TabContainer>
                     </Tab>
-                    <Tab eventKey="bridge" title={<><span className="customIcon"> <Image src="/assets/images/Bridge-to-Construction-Loans-Icon.png" alt="Level Capital" width={100} height={100} /> </span> <span> Bridge To <br /> Construction Loan</span> </>}>
+                    <Tab eventKey="bridge" title={<><span className="customIcon"> <Image src="/assets/images/Bridge-to-Construction-Loans-Icon.png" title="Bridge To Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Bridge To <br /> Construction Loan</span> </>}>
                       <TabContainer eventKey="bridge">
+                      <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Bridge To Construction Loan</h5>
                         <p>Urban in-fill creates great opportunities for the experienced builder and a fast approval and close can produce a competitive advantage on a deal by deal basis.</p>
                         <h6>Loan Parameters:</h6>
                         <Row>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Limit</label>
                               <p>Maximum loan amounts vary by market</p>
                             </div>
                           </Col>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Term</label>
                               <p>6 to 12 months</p>
                             </div>
                           </Col>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Property Type</label>
                               <p>Flexible/Residential Zoning</p>
@@ -130,12 +133,13 @@ export default function Home() {
                         </Row>
                       </TabContainer>
                     </Tab>
-                    <Tab eventKey="multiFamily" title={<><span className="customIcon"> <Image src="/assets/images/Multi-Family-Vertical-Construction-Loans-Icon.png" alt="Level Capital" width={100} height={100} /> </span> <span> Multi-Family <br /> Vertical Construction Loan</span> </>}>
+                    <Tab eventKey="multiFamily" title={<><span className="customIcon"> <Image src="/assets/images/Multi-Family-Vertical-Construction-Loans-Icon.png" title="Multi-Family Vertical Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Multi-Family <br /> Vertical Construction Loan</span> </>}>
                       <TabContainer eventKey="multiFamily">
+                      <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Multi-Family Vertical Construction Loan</h5>
                         <p>Begin building that multi-family apartment portfolio. Level Capital offers loans for construction of small multi-family projects on a case-by-case basis.</p>
                         <h6>Loan Parameters:</h6>
                         <Row>
-                          <Col sm={12} md={4}>
+                          <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Limit</label>
                               <p>Maximum loan amounts vary by market</p>
@@ -221,10 +225,10 @@ export default function Home() {
           <section className={classNames(styles.lcPrimaryInfoSection, "lcSectionSpacer", "lightBg", "pt-20")}>
             <Container>
               <Row>
-                <Col md={6}>
+              <Col md={12} lg={6}>
                   <Image src="/assets/images/LC-UpdatedMap.png" className="img-fluid" alt="Level Capital" width={600} height={325} />
                 </Col>
-                <Col md={6}>
+                <Col md={12} lg={6}>
                   <h2 className="pb-4">LEVEL CAPITAL IS GROWING BY LEAPS AND BOUNDS</h2>
                   <p>If we aren’t in your state today, check back often as we are expanding quickly by adding new cities, counties and states to our innovative lending packages.</p>
                   <p>Are you ready to hammer out the details? </p>
@@ -240,7 +244,7 @@ export default function Home() {
                 <Col md={12} className="text-center">
                   <h2>Google Reviews</h2>
                 </Col>
-                <Col md={6} lg={3}>
+                <Col md={6} lg={6} xl={3}>
                   <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsBrandIcon}>
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
@@ -258,7 +262,7 @@ export default function Home() {
                     </div>
                   </div>
                 </Col>
-                <Col md={6} lg={3}>
+                <Col md={6} lg={6} xl={3}>
                   <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsBrandIcon}>
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
@@ -276,7 +280,7 @@ export default function Home() {
                     </div>
                   </div>
                 </Col>
-                <Col md={6} lg={3}>
+                <Col md={6} lg={6} xl={3}>
                   <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsBrandIcon}>
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
@@ -294,7 +298,7 @@ export default function Home() {
                     </div>
                   </div>
                 </Col>
-                <Col md={6} lg={3}>
+                <Col md={6} lg={6} xl={3}>
                   <div className={styles.lcTestimonialsCard}>
                     <div className={styles.lcTestimonialsBrandIcon}>
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />

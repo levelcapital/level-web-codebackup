@@ -4,6 +4,10 @@
 .lcHeroBannerSection {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
+    @include smallDesktopView {      
+        background: $primary-color;
+    }
     .lcOverlayContent {
         position: absolute;
         left: 0;
@@ -13,15 +17,39 @@
         flex-wrap: wrap;
         top: 0;
         bottom: 0;
+        @include smallDesktopView {
+            position: static;
+        }
     }
     .lcHeroBannerCaption {
         max-width: 40rem;
         position: absolute;
         top: 10%;
+        @include smallDesktopView {
+            width: 100%;
+            position: absolute;
+            top: 5%;
+            display: flex;
+            max-width: 70rem;
+            margin: auto;
+            left: 0;
+            right: 0;
+            padding: 0rem 1.5rem;
+        }
         h3 {
             font-size: 4.2rem;
             font-family: $font-black;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.5rem;           
+            @include ipadView {
+                font-size: 3rem;
+            }
+            @include smallDesktopView {
+                text-shadow: 0px 2px 3px $primary-color;
+                color: $secondary-color;               
+            }
+            @include xSmallMobileView {
+                font-size: 2.2rem;
+            }
         }
     }
 }
@@ -35,6 +63,13 @@
     flex-wrap: wrap;
     height: 100%;
     align-items: baseline;
+    @include smallDesktopView {
+        position: relative;
+        margin: auto;
+        left: 0;
+        right: 0;
+        top: 0;
+    }
 }
 .lcWelcomeSection {
     .lcWelcomeBlock {
@@ -62,21 +97,21 @@
 .lcProcessStepSection {
     position: relative;
 }
-.lcProcessStepContainer{
-    background: $secondary-color;    
+.lcProcessStepContainer {
+    background: $secondary-color;
     box-shadow: 2px 10px 50px rgb(158 158 158 / 25%);
     position: relative;
     z-index: 1;
     border-radius: 2.5rem;
-    margin-bottom: -20rem;   
-    .lcLegendHeader{
+    margin-bottom: -20rem;
+    .lcLegendHeader {
         display: inline-block;
         margin-top: -3.5rem;
         padding: 1.5rem 3rem;
         margin-bottom: 4rem;
         border-radius: 1rem;
         background: $white-smoke;
-        border:.1rem solid $dark-gray;
+        border: 0.1rem solid $dark-gray;
         font-size: 2.5rem;
     }
 }
@@ -85,6 +120,9 @@
     .lcProcessStep_content {
         position: relative;
         padding-bottom: 2.5rem;
+        @include mobileView {
+            padding-bottom: 10rem;
+        }
         &:before {
             position: absolute;
             right: -7.5rem;
@@ -93,9 +131,12 @@
             width: 13rem;
             content: "";
             background: $font-color;
+            @include mobileView {
+                display: none;
+            }
         }
         &.last::before {
-            content: none;
+            content: none;         
         }
         .lcStepNo span {
             background: $primary-color;
@@ -146,10 +187,22 @@
         font-family: $font-black;
         padding: 3.5rem 0 0rem;
     }
-    .lcStepInfo p {
-        font-size: 1.8rem;
-        margin: auto;
-        max-width: 25rem;
+    .lcStepInfo {
+        p {
+            font-size: 1.8rem;
+            margin: auto;
+            max-width: 25rem;
+        }
+        @include mobileView {
+            &:after {
+                content: "";
+                position: absolute;
+                width: 0.1rem;
+                height: 5rem;
+                margin-top: 1rem;
+                background: $primary-color;
+            }
+        }
     }
     &:hover {
         .lcProcessStep_content .lcStepNo span {
@@ -160,10 +213,17 @@
         }
     }
 }
-
+@include mobileView {
+    .lcProcessStep_content.last{
+        padding-bottom: 2rem;
+    }
+    .lcProcessStep_content.last .lcStepInfo:after{
+        content: none;
+    }
+}
 /* Testimonials Styles */
 .lcTestimonialsCard {
-    margin: 3rem 0;
+    margin: 3rem auto;
     //box-shadow: 0 1.8rem 1.7rem 0 rgba(0, 0, 0, 0.1);
     padding: 1.5rem;
     border: 0.1rem solid $light-gray;
@@ -171,6 +231,8 @@
     padding-top: 6.5rem;
     position: relative;
     background: $light-gray;
+    width: 100%;
+    max-width: 35rem;
     .lcTestimonialsBrandIcon {
         background: $secondary-color;
         border-radius: 50%;

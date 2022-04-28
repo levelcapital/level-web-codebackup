@@ -1,14 +1,16 @@
 import Image from 'next/image'
 import Navbar from 'react-bootstrap/Navbar'
 import { Container, Nav } from "react-bootstrap";
+import classNames from "classnames";
+import styles from './header.module.scss'
 
 export default function Header({ children }) {
     return (
-        <header>
-            <Navbar collapseOnSelect expand="lg" variant="dark" fixed="top" className="lcNav">
-                <Container>
-                    <Navbar.Brand href="/"><Image src="/assets/images/level-logo-icon.png" alt="Level Capital" width={65} height={65} /></Navbar.Brand>
+        <header className={classNames(styles.lcMainHeader, "sticky-top")}>
+            <Container className={classNames(styles.maxWidth100, "position-relative")}>
+                <Navbar collapseOnSelect expand="lg" variant="dark" className={classNames(styles.maxWidth100, "lcNav", "container")}>
                     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+                    <Navbar.Brand href="/"><Image src="/assets/images/level-logo-icon.png" alt="Level Capital" width={65} height={65} /></Navbar.Brand>
                     <Navbar.Collapse id="responsive-navbar-nav">
                         <Nav className="me-auto">
                             <Nav.Link href="/our-loans">Our Loans</Nav.Link>
@@ -19,11 +21,11 @@ export default function Header({ children }) {
                             <Nav.Link href="/contact">Contact</Nav.Link>
                         </Nav>
                     </Navbar.Collapse>
-                    <section>
-                        <Image src="/assets/images/nahb-logo.png" alt="Level Capital" width={98} height={68} />
-                    </section>
-                </Container>
-            </Navbar>
+                </Navbar>
+                <section className={styles.lcPartnerLogoSection}>
+                    <Image src="/assets/images/nahb-logo.png" alt="Level Capital" width={98} height={68} />
+                </section>
+            </Container>
         </header>
     )
 }

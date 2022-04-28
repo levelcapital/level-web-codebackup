@@ -4,8 +4,35 @@
 }
 
 /***Common Classes**/
-@mixin alignCenter{
+@mixin alignCenter {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+/* Responsive Breakpoints */
+@mixin smallDesktopView {
+    @media (max-width: 1279px) {
+        @content;
+    }
+}
+@mixin tabletview {
+    @media (max-width: 1024px) {
+        @content;
+    }
+}
+@mixin ipadView {
+    @media (max-width: 768px) {
+        @content;
+    }
+}
+@mixin mobileView {
+    @media (max-width: 767px) {
+        @content;
+    }
+}
+@mixin xSmallMobileView {
+    @media (max-width: 479px) {
+        @content;
+    }
 }
