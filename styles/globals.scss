@@ -34,9 +34,15 @@ a {
   color: $secondary-color;
   background: $dark-gray;
 }
-.container, .container-fluid, .container-xxl, .container-xl, .container-lg, .container-md, .container-sm{
-  padding-left:1.5rem; /* Spacing */
-  padding-right:1.5rem;
+.container,
+.container-fluid,
+.container-xxl,
+.container-xl,
+.container-lg,
+.container-md,
+.container-sm {
+  padding-left: 1.5rem; /* Spacing */
+  padding-right: 1.5rem;
 }
 
 h1,
@@ -69,10 +75,10 @@ h5 {
 .lightBg {
   background: $white-smoke;
 }
-.text-black{
+.text-black {
   color: $primary-color;
 }
-.text-white{
+.text-white {
   color: $secondary-color;
 }
 .main {
@@ -148,7 +154,7 @@ h5 {
   }
 }
 /* Navbar Custom Style Starts */
-.lcNav.navbar {  
+.lcNav.navbar {
   background-image: url(../public/assets/images/Header-Bg.png);
   background-repeat: no-repeat;
   background-size: cover;
@@ -156,12 +162,12 @@ h5 {
   background-color: $primary-color;
   position: relative;
   z-index: 2;
-  padding:.5rem;
+  padding: 0.5rem;
   justify-content: flex-start;
-  .navbar-brand img{
-    @include mobileView{
+  .navbar-brand img {
+    @include mobileView {
       width: 5rem !important;
-      margin-left:1rem!important;
+      margin-left: 1rem !important;
     }
   }
   .navbar-nav {
@@ -170,13 +176,38 @@ h5 {
       text-transform: uppercase;
       font-size: 1.5rem;
       padding: 0 1.5rem;
-      @include mobileView{
+      @include mobileView {
         padding: 1rem 0;
-        border-top:0.1rem solid $semi-black;
+        border-top: 0.1rem solid $semi-black;
+      }
+    }
+    .lc-dropDownMenu{
+      .dropdown-menu{
+        background: $primary-color;
+        width:27rem;
+        padding:0;        
+        border-radius: 0 0 0.5rem 0.5rem;
+        @include tabletview{
+          margin-top:1rem;
+        }
+        .dropdown-item{
+          color:$white;
+          font-size: 1.3rem;
+          text-transform: uppercase;
+          white-space: normal;
+          padding: 1.2rem 2rem;
+          &:hover, &:focus, &.active{
+            background: $semi-black;
+          }
+        }
+        .dropdown-divider{
+          margin:0;
+          border-top:1px solid $dark-gray;
+        }
       }
     }
   }
-  .navbar-toggler-icon{
+  .navbar-toggler-icon {
     width: 3rem;
     height: 3rem;
   }
@@ -218,8 +249,8 @@ h5 {
         justify-content: center;
         text-align: center;
       }
-      @include xSmallMobileView{
-        padding:0;
+      @include xSmallMobileView {
+        padding: 0;
       }
       span:last-child {
         @include mobileView {

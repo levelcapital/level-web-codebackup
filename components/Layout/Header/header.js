@@ -1,10 +1,19 @@
 import Image from 'next/image'
 import Navbar from 'react-bootstrap/Navbar'
+import NavDropdown from 'react-bootstrap/NavDropdown';
 import { Container, Nav } from "react-bootstrap";
 import classNames from "classnames";
-import styles from './header.module.scss'
+import styles from './header.module.scss';
+import {useState} from 'react';
 
 export default function Header({ children }) {
+    const [show, setShow] = useState(false);
+    const showDropdown = (e) => {
+        setShow(!show);
+    }
+    const hideDropdown = e => {
+        setShow(false);
+    }
     return (
         <header className={classNames(styles.lcMainHeader, "sticky-top")}>
             <Container className={classNames(styles.maxWidth100, "position-relative")}>
@@ -13,7 +22,14 @@ export default function Header({ children }) {
                     <Navbar.Brand href="/"><Image src="/assets/images/level-logo-icon.png" alt="Level Capital" width={65} height={65} /></Navbar.Brand>
                     <Navbar.Collapse id="responsive-navbar-nav">
                         <Nav className="me-auto">
-                            <Nav.Link href="/our-loans">Our Loans</Nav.Link>
+                            <NavDropdown title="Our Loans" role="menuitem" className="lc-dropDownMenu" renderMenuOnMount={true}
+                             show={show} onMouseEnter={showDropdown} onMouseLeave={hideDropdown}
+                             >
+                                <NavDropdown.Item href="/our-loans#vertical-construction-loan">Vertical Construction Loans</NavDropdown.Item>
+                                <NavDropdown.Divider /><NavDropdown.Item href="/our-loans#lot-acquisition-loan">Lot Acquisition Loans</NavDropdown.Item>
+                                <NavDropdown.Divider /><NavDropdown.Item href="/our-loans#bridge-to-construction-loan">Bridge To Construction Loans</NavDropdown.Item>
+                                <NavDropdown.Divider /><NavDropdown.Item href="/our-loans#multi-family-vertical-construction-loan">Multi-Family Vertical Construction Loans</NavDropdown.Item>
+                            </NavDropdown>
                             <Nav.Link href="/your-team">Your Team</Nav.Link>
                             <Nav.Link href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank">Builder Application</Nav.Link>
                             <Nav.Link href="https://levelcapital.force.com/elevate/s/ws-get-started" target="_blank">Broker Login</Nav.Link>
