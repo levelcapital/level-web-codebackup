@@ -1,0 +1,42 @@
+@import "../../../styles/common/variables";
+@import "../../../styles/common/mixins";
+
+.lcHeaderBannerSection {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    .lcOverlayContent {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-wrap: wrap;
+        @include xSmallMobileView{
+            background: $secondary-color;
+            padding:1rem;
+            max-width:90%;
+            top:2.5rem;
+            border-radius: .6rem;
+        }
+        .lcHeroBannerCaption {         
+            h3 {
+                font-size: 4.2rem;
+                font-family: $font-black;
+                margin-bottom: 1.5rem;
+                @include ipadView {
+                    font-size: 2.5rem;
+                    margin-bottom: 1rem;
+                }             
+                @include xSmallMobileView {
+                    font-size: 2.2rem;
+                }
+            }
+            @include xSmallMobileView{
+                .lcButtonRow{
+                    display: flex;
+                }
+            }
+        }
+    }
+}

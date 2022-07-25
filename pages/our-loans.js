@@ -2,16 +2,150 @@ import Head from 'next/head'
 import Image from 'next/image'
 import Header from "../components/Layout/Header/header"
 import Footer from "../components/Layout/Footer/footer"
+import HeroBanner from "../components/Layout/HeroBanner/heroBanner"
+import { Col, Row, Container, Figure, ListGroup } from "react-bootstrap";
+import styles from "../styles/OurLoans.module.scss"
+import classNames from "classnames";
 
 export default function OurLoans() {
     return (
         <>
             <Head>
                 <title>Our Loans</title>
-                <meta name="description" content="Level Capital Your Private Portfolio Lender" />               
+                <meta name="description" content="Level Capital Your Private Portfolio Lender" />
             </Head>
             <main className="main">
-              <h2>Our Loans</h2>
+                <HeroBanner />
+                <Container fluid className="px-0">
+                    <section id="vertical-construction-loan" className="primaryBg lcSectionSpacer">
+                        <Container>
+                            {/* Vertical Construction Loan Section Starts */}
+                            <Row xs={1} md={1} xl={2} className="py-5">
+                                <Col className={classNames(styles.lcLoanType)}>
+                                    <h2>Vertical Construction Loan</h2>
+                                    <Figure className={classNames(styles.lcLoanInfo, "d-flex", "align-items-center", "flex-wrap", "flex-md-nowrap")}>
+                                        <Figure.Image
+                                            width={180}
+                                            height={180}
+                                            alt="Vertical Construction Loan"
+                                            src="/assets/images/Vertical-Construction-Loans-Icon.png"
+                                        />
+                                        <Figure.Caption className={classNames(styles.lcLoanDetail, "text-white")}>
+                                            With permits in hand a builder can count on a fast and efficient loan closing, responsive and flexible draw administration with a team that creates raving fans.
+                                        </Figure.Caption>
+                                    </Figure>
+                                </Col>
+                                <Col className={classNames("text-white")}>
+                                    <div className={classNames(styles.lcLoanParameters, "h-100")}>
+                                        <h3>Loan Parameters</h3>
+                                        <ul className={styles.listItems}>
+                                            <li><label>Loan Limit:</label> <span>Maximum loan amount vary by market</span></li>
+                                            <li><label>Loan Term:</label> <span>6-24 months</span></li>
+                                            <li><label>Property Type:</label> <span>Single Family Residential (attached and detached) Single Family Townhouse</span></li>
+                                        </ul>
+                                    </div>
+                                </Col>
+                            </Row>
+                            {/* Vertical Construction Loan Section End */}
+
+                        </Container>
+                    </section>
+                
+                    {/* Lot Acquisition Loan */}
+                    <section id="lot-acquisition-loan" className="secondaryBg lcSectionSpacer">
+                        <Container>
+                            <Row xs={1} md={1} xl={2} className="py-5">
+                                <Col className={classNames(styles.lcLoanType)}>
+                                    <h2>Lot Acquisition Loan</h2>
+                                    <Figure className={classNames(styles.lcLoanInfo, "d-flex", "align-items-center", "flex-wrap", "flex-md-nowrap")}>
+                                        <Figure.Image
+                                            width={180}
+                                            height={180}
+                                            alt="Lot Acquisition Loan"
+                                            src="/assets/images/Lot-Acquisition-Loans.png"
+                                        />
+                                        <Figure.Caption className={classNames(styles.lcLoanDetail, "text-black")}>
+                                            Financing is offered to purchase developed and permitted lots.
+                                        </Figure.Caption>
+                                    </Figure>
+                                </Col>
+                                <Col className={classNames("text-black")}>
+                                    <div className={classNames(styles.lcLoanParameters, "h-100")}>
+                                        <h3>Loan Parameters</h3>
+                                        <ul className={styles.listItems}>
+                                            <li><label>Loan Limit: </label> <span>Maximum loan amounts vary by market</span></li>
+                                            <li><label>Loan Term: </label> <span>6-12 months</span></li>
+                                            <li><label>Property Type: </label> <span>Zoned residential</span></li>
+                                        </ul>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Container>
+                    </section>
+                    {/* Lot Acquisition Loan */}
+                        {/* Bridge to Construction Loan Starts */}
+                        <section id="bridge-to-construction-loan" className="primaryBg lcSectionSpacer">
+                        <Container>
+                            <Row xs={1} md={1} xl={2} className="py-5">
+                                <Col className={classNames(styles.lcLoanType)}>
+                                    <h2>Bridge to Construction Loans</h2>
+                                    <Figure className={classNames(styles.lcLoanInfo, "d-flex", "align-items-center", "flex-wrap", "flex-md-nowrap")}>
+                                        <Figure.Image
+                                            width={180}
+                                            height={180}
+                                            alt="Bridge to Construction Loans"
+                                            src="/assets/images/Bridge-to-Construction-Loans-Icon.png"
+                                        />
+                                        <Figure.Caption className={classNames(styles.lcLoanDetail, "text-white")}>
+                                            Urban in-fill creates great opportunities for the experienced builder and a fast approval and close can produce a competitive advantage on a deal by deal basis.
+                                        </Figure.Caption>
+                                    </Figure>
+                                </Col>
+                                <Col className={classNames("text-white")}>
+                                    <div className={classNames(styles.lcLoanParameters, "h-100")}>
+                                        <h3>Loan Parameters</h3>
+                                        <ul className={styles.listItems}>
+                                            <li><label>Loan Limit: </label> <span>Maximum loan amounts vary by market</span></li>
+                                            <li><label>Loan Term: </label> <span>6-12 months</span></li>
+                                            <li><label>Property Type: </label> <span>Flexible/Residential Zoning</span></li>
+                                        </ul>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Container>
+                    </section>
+                    {/* Bridge to Construction Loan End */}
+                    {/* Bridge to Construction Loan Starts */}
+                    <section id="multi-family-vertical-construction-loan" className="secondaryBg lcSectionSpacer">
+                        <Container>
+                            <Row xs={1} md={1} xl={2} className="py-5">
+                                <Col className={classNames(styles.lcLoanType)}>
+                                    <h2>Multi-Family Vertical Construction Loan</h2>
+                                    <Figure className={classNames(styles.lcLoanInfo, "d-flex", "align-items-center", "flex-wrap", "flex-md-nowrap")}>
+                                        <Figure.Image
+                                            width={180}
+                                            height={180}
+                                            alt="Multi-Family Vertical Construction Loan"
+                                            src="/assets/images/Multi-Family-Vertical-Construction-Loans.png"
+                                        />
+                                        <Figure.Caption className={classNames(styles.lcLoanDetail, "text-black")}>
+                                            Begin building that multi-family apartment portfolio. Level Capital offers loans for construction of small multi-family projects on a case-by-case basis.
+                                        </Figure.Caption>
+                                    </Figure>
+                                </Col>
+                                <Col className={classNames("text-black")}>
+                                    <div className={classNames(styles.lcLoanParameters, "h-100")}>
+                                        <h3>Loan Parameters</h3>
+                                        <ul className={styles.listItems}>
+                                            <li><label>Loan Limit: </label> <span>Maximum loan amounts vary by market</span></li>
+                                        </ul>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Container>
+                    </section>
+                    {/* Bridge to Construction Loan End */}
+                </Container>
             </main>
         </>
     )

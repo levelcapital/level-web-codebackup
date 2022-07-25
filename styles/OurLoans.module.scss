@@ -1,0 +1,43 @@
+@import "../styles/common/variables";
+@import "../styles/common/mixins";
+
+.lcLoanType {
+    .lcLoanInfo {
+        padding: 2rem 0;
+        .lcLoanDetail {
+            font-size: 1.8rem;
+            line-height: 3.3rem;
+        }
+    }
+}
+.lcLoanParameters {
+    border: 0.2rem solid;
+    border-radius: 0.8rem;
+    padding: 3rem;
+    .listItems {
+        padding: 0;
+        list-style-type: none;
+        font-size: 1.6rem;
+        li {
+            display: flex;
+            margin: 2rem 0 1rem;
+            @include xSmallMobileView{
+                flex-direction: column;
+            }
+            label {
+                width: 22%;
+                display: flex;
+                @include xSmallMobileView{
+                    width:100%;
+                }
+            }
+            span{
+                display: flex;
+                width:78%;
+                @include xSmallMobileView{
+                    width:100%;
+                }
+            }
+        }
+    }
+}
