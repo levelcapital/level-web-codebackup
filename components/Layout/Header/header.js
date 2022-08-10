@@ -24,7 +24,7 @@ export default function Header({ children }) {
                         <Nav className="me-auto">
                             <NavDropdown title="Our Loans" role="menuitem" className="lc-dropDownMenu"
                              show={show} onMouseEnter={showDropdown} onMouseLeave={hideDropdown}>
-                                <NavDropdown.Item href="/our-loans">Vertical Construction Loans</NavDropdown.Item>
+                                <NavDropdown.Item href="/our-loans#vertical-construction-loan">Vertical Construction Loans</NavDropdown.Item>
                                 <NavDropdown.Divider /><NavDropdown.Item href="/our-loans#lot-acquisition-loan">Lot Acquisition Loans</NavDropdown.Item>
                                 <NavDropdown.Divider /><NavDropdown.Item href="/our-loans#bridge-to-construction-loan">Bridge To Construction Loans</NavDropdown.Item>
                                 <NavDropdown.Divider /><NavDropdown.Item href="/our-loans#multi-family-vertical-construction-loan">Multi-Family Vertical Construction Loans</NavDropdown.Item>

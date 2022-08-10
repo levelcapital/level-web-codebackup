@@ -14,10 +14,10 @@ export default function OurLoans() {
                 <title>Our Loans</title>
                 <meta name="description" content="Level Capital Your Private Portfolio Lender" />
             </Head>
-            <main className="main">
+            <main className="main"  id="vertical-construction-loan">
                 <HeroBanner />
                 <Container fluid className="px-0">
-                    <section id="vertical-construction-loan" className="primaryBg lcSectionSpacer">
+                    <section className="primaryBg lcSectionSpacer">
                         <Container>
                             {/* Vertical Construction Loan Section Starts */}
                             <Row xs={1} md={1} xl={2} className="py-5">
@@ -88,7 +88,7 @@ export default function OurLoans() {
                         <Container>
                             <Row xs={1} md={1} xl={2} className="py-5">
                                 <Col className={classNames(styles.lcLoanType)}>
-                                    <h2>Bridge to Construction Loans</h2>
+                                    <h2>Bridge to Construction Loan</h2>
                                     <Figure className={classNames(styles.lcLoanInfo, "d-flex", "align-items-center", "flex-wrap", "flex-md-nowrap")}>
                                         <Figure.Image
                                             width={180}

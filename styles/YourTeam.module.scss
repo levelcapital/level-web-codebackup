@@ -1,0 +1,58 @@
+@import "../styles/common/variables";
+@import "../styles/common/mixins";
+
+.lcHeaderBannerSection {
+    position: relative;
+    display: flex;
+}
+.lcShortInfo {
+    font-size: 2rem;
+    color: $light-gray;
+    padding: 2rem 0;
+    line-height: 3rem;
+}
+.lcMediumFont {
+    color: $secondary-color;
+    font-size: 2.8rem;
+    line-height: 4.2rem;
+}
+.borderLeft1x {
+    border-left: 0.1rem solid $btn-gray;
+    @include ipadView {
+        border-left: 0;
+    }
+}
+/* Filter by category for Teams */
+.lcTeamFilter {
+    ul {
+        text-align: center;
+        font-size: 1.7rem;
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        border-bottom: 0.1rem solid $btn-gray;
+        margin: 1rem 1.5rem 3rem;
+        li {
+            text-align: center;
+            margin:0 2.5rem;
+            padding: 0 .5rem .5rem .5rem;
+            font-weight: 700;
+            font-size: 1.8rem;
+            cursor: pointer;
+            position: relative;
+            margin-bottom: -.2rem;
+            color: $btn-gray;
+            transition: 0.3s;
+            text-transform: uppercase;
+            &.active{
+                border-bottom: .4rem solid $primary-color;
+                font-weight: 700;
+                color:$primary-color;
+            }
+            &:last-child{
+                margin-right: 0;
+            }
+        }
+    }
+}
+
