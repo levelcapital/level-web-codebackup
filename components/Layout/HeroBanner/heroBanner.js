@@ -1,9 +1,12 @@
 import Image from 'next/image'
-import { Container, Button } from "react-bootstrap";
+import { Container, Button, Modal } from "react-bootstrap";
 import styles from './heroBanner.module.scss'
 import headerBannerImg from '../../../public/assets/images/subPageHeaderBanner.png'
+import { useState } from 'react';
+import ConsultationForm from "../ConsultationForm/consultationForm"
 
 export default function Header({ children }) {
+    const [modalShow, setModalShow] = useState(false);
     return (
         <section className={styles.lcHeaderBannerSection}>
             <Image src={headerBannerImg} className="img-fluid" alt="Level Capital" width={1920} height={400} />
@@ -11,11 +14,34 @@ export default function Header({ children }) {
                 <div className={styles.lcHeroBannerCaption}>
                     <h3>Construction Loans for <br /> Home Builders</h3>
                     <div className={styles.lcButtonRow}>
-                        <Button size="lg" href="#" className="lc-primaryBtn text-uppercase" variant="dark">Schedule A Consultation</Button>{' '}
+                        <Button onClick={() => setModalShow(true)} size="lg" className="lc-primaryBtn text-uppercase" variant="dark">Schedule A Consultation</Button>{' '}
                         <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase mx-4" variant="dark">Apply Now</Button>{' '}
                     </div>
+                    <MoreInfoModal
+                        show={modalShow}
+                        onHide={() => setModalShow(false)}
+                    />
                 </div>
             </Container>
         </section>
     )
+}
+function MoreInfoModal(props) {
+    return (
+        <Modal
+            {...props}
+            size="md"
+            aria-labelledby="contained-modal-title-vcenter"
+            centered
+            className="lcCustomModal lcConsultingFormModal"
+        >
+            <Modal.Header closeButton>
+                
+            </Modal.Header>
+            <Modal.Body>             
+               <ConsultationForm />
+            </Modal.Body>
+          
+        </Modal>
+    );
 }
