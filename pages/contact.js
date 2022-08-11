@@ -1,17 +1,63 @@
 import Head from 'next/head'
 import Image from 'next/image'
+import Link from 'next/link'
 import Header from "../components/Layout/Header/header"
 import Footer from "../components/Layout/Footer/footer"
+import classNames from "classnames";
+import { Col, Row, Container } from "react-bootstrap";
+import styles from "../styles/Contact.module.scss";
+import bannerImg from "./../public/assets/images/contact-banner.png"
+import lobbyImg from "./../public/assets/images/level-capital-lobby.png"
 
 export default function Contact() {
     return (
         <>
             <Head>
                 <title>Level Capital : Contact</title>
-                <meta name="description" content="Level Capital Your Private Portfolio Lender" />               
+                <meta name="description" content="Level Capital Your Private Portfolio Lender" />
             </Head>
             <main className="main">
-              <h2>Contact</h2>
+                <section className={styles.lcHeaderBannerSection}>
+                    <Image src={bannerImg} alt="Level Capital" />
+                </section>
+                <Container fluid className="px-0">
+                    <section className="secondaryBg lcSectionSpacer">
+                        <Container className={styles.whiteSmokeBg}>
+                            <Row className="justify-content-md-center align-items-lg-center">
+                                <Col xs={12} lg={5} className="pe-md-5 pb-5 pb-md-0">
+                                    <div className={classNames(styles.contactInfo, "pe-md-5", "text-lg-end")}>
+                                        <h5>Washington Contact:</h5>
+                                        <p>Level Capital, LLC</p>
+                                        <p>11250 Kirkland Way, Suite 100 <br /> Kirkland, WA 98033</p>
+                                        <p className={styles.phoneNo}><Link href="tel:4254062277"><a className="lcHyperlink">425-406-2277</a></Link></p>
+                                        <p className={styles.emailId}><Link href="mailto:info@levelcapital.com"><a className="lcHyperlink">info@levelcapital.com</a></Link></p>
+                                    </div>
+                                    <div className={classNames(styles.borderBtm, "my-5", "float-lg-end")}></div>
+                                    <div className={classNames(styles.contactInfo, "pe-md-5", "text-lg-end")}>
+                                        <h5>Arizona Contact:</h5>
+                                        <p>Level Capital, LLC</p>
+                                        <p>3561 E. Sunrise Drive, Suite 100 <br /> Tucson, AZ 85718</p>
+                                        <p className={styles.phoneNo}><Link href="tel:9288135965"><a className="lcHyperlink">928-813-5965</a></Link></p>
+                                        <p className={styles.emailId}><Link href="mailto:info@levelcapital.com"><a className="lcHyperlink">info@levelcapital.com</a></Link></p>
+                                    </div>
+                                </Col>
+                                <Col xs={12} lg={6} className="pe-md-5 pb-5 pb-md-0">
+                                    <div className="pe-md-5">
+                                        <Image src={lobbyImg} alt="Level Capital" />
+                                    </div>
+                                </Col>
+                            </Row>
+                            <Row className="justify-content-md-center">
+                                <Col xs={12} lg={8}>
+                                       <div className={styles.contactBtmNote}>
+                                           <span className={styles.badge}>For a listing of key personnel, go to YOUR TEAM page <Link href="/your-team">here.</Link></span>
+                                           <p>Proud members of the NMLS – National Mortgage Licensing System 1916531</p>
+                                        </div> 
+                                </Col>
+                            </Row>
+                        </Container>
+                    </section>
+                </Container>
             </main>
         </>
     )
