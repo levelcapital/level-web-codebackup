@@ -516,26 +516,26 @@ h5 {
       }
     }
     .modal-body {
-      padding:3rem;
-      @include mobileView{
+      padding: 3rem;
+      @include mobileView {
         padding: 2rem;
       }
       p {
-        color: $semi-black; 
-        margin-bottom: 1.8rem;      
+        color: $semi-black;
+        margin-bottom: 1.8rem;
       }
       .lcProfileInfo {
-        align-items:self-start;  
-        margin-bottom: 0;     
-        .figure-caption{
+        align-items: self-start;
+        margin-bottom: 0;
+        .figure-caption {
           padding-left: 3rem;
-          @include tabletview{
-            padding:1.5rem;
+          @include tabletview {
+            padding: 1.5rem;
           }
         }
-      } 
+      }
     }
-    .modal-footer{
+    .modal-footer {
       padding-right: 3rem;
     }
     .btn-dark {
@@ -544,34 +544,65 @@ h5 {
     }
   }
 }
-.lcCustomModal.lcConsultingFormModal{
-  .modal-dialog{
+.lcCustomModal.lcConsultingFormModal {
+  .modal-dialog {
     max-width: 55rem;
   }
-  .modal-content{
-    .modal-header{
-      padding:0;
+  .modal-content {
+    .modal-header {
+      padding: 0;
       background: transparent;
-      border:0 none;
-      .btn-close{
+      border: 0 none;
+      .btn-close {
         position: absolute;
-        right:-1.5rem;
-        top:-1.5rem;
-        border:.1rem solid;
+        right: -1.5rem;
+        top: -1.5rem;
+        border: 0.1rem solid;
         z-index: 1;
       }
     }
-    .modal-body{
-      padding:2rem 2rem;
-      .lcConsultationFormContainer{
-        border:.15rem solid $primary-color;
-        border-top:.6rem solid $primary-color;
+    .modal-body {
+      padding: 2rem 2rem;
+      .lcConsultationFormContainer {
+        border: 0.15rem solid $primary-color;
+        border-top: 0.6rem solid $primary-color;
         background: $white-smoke;
       }
     }
-    .btn-dark{
+    .btn-dark {
       font-size: 1.8rem;
     }
   }
 }
 /* Custom Modal Popup End */
+/* Website Terms of Use Page Styles Starts */
+.lc_websiteContent_container {
+  h2{
+    font-size: 2.5rem;
+    padding-bottom: 2rem;
+  }
+  h3 {
+    font-size: 2.1rem;
+    padding-top: 2.1rem;
+    padding-bottom: 1rem;
+  }
+  p {
+    padding-bottom: 1rem;
+    strong {
+      color: $primary-color;
+    }
+  }
+  .lc_listItem {
+    font-size: 1.7rem;
+    color: $font-color;
+    li {
+      padding-bottom: 1rem;
+      margin-left: 2rem;
+      padding-left: 1rem;
+    }
+  }
+  .lc_listPoint{
+    list-style-type: decimal;   
+  }
+}
+/* Website Terms of Use Page Styles Starts */
