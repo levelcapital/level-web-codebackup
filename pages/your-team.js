@@ -35,7 +35,7 @@ function MoreInfoModal(props) {
                             height={300} alt="Level Capital" />
                     </div>
                     <div>
-                        {description.map(item => <p>{item}</p>)}
+                        {description.map((item,i) => <p key={i.toString()}>{item}</p>)}
                         <p><strong>Email:</strong> <Link href={`mailto:${email}`}><a className="lcHyperlink">{email}</a></Link></p>
                         {phone && <p><strong>Direct: </strong>{phone}</p>}
                         {cell && <p><strong>Cell: </strong>{cell}</p>}
@@ -134,7 +134,7 @@ export default function YourTeam() {
                                 <Row xs={1} sm={2} md={3} lg={4} xl={5} className="g-4">
                                     {teamList.map(item => {
                                         return (
-                                            <Col>
+                                            <Col key={item.orderId}>
                                                 <TeamCard info={item} />
                                             </Col>
                                         )
