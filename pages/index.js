@@ -1,13 +1,11 @@
 import Head from 'next/head'
 import Image from 'next/image'
-import Button from 'react-bootstrap/Button'
 import classNames from "classnames";
-import Script from 'next/script'
 import styles from '../styles/Home.module.scss'
 import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
 import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm';
-import { Container, Col, Row, Tabs, Tab, TabContainer } from "react-bootstrap";
+import { Container, Col, Row, Tabs, Tab, TabContainer, Button } from "react-bootstrap";
 
 
 export default function Home() {
@@ -242,7 +240,7 @@ export default function Home() {
             <Container>
               <Row>
                 <Col md={12} className="text-center">
-                  <h2>Google Reviews</h2>
+                  <h2>Testimonials</h2>
                 </Col>
                 <Col md={6} lg={6} xl={3}>
                   <div className={styles.lcTestimonialsCard}>
@@ -250,8 +248,7 @@ export default function Home() {
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
                     </div>
                     <div className={styles.lcTestimonialsContent}>
-                      <div className={styles.lcTestimonialsSubHead}>
-                        <h4>Testimonial</h4>
+                      <div className={styles.lcTestimonialsSubHead}>                      
                         <h6>Eugene Labunsky</h6>
                         <div className={classNames("d-flex", "flex-column", "align-items-center")}>
                           <Image src="/assets/images/review-line-shape.svg" alt="Level Capital" width={100} height={20} />
@@ -268,8 +265,7 @@ export default function Home() {
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
                     </div>
                     <div className={styles.lcTestimonialsContent}>
-                      <div className={styles.lcTestimonialsSubHead}>
-                        <h4>Testimonial</h4>
+                      <div className={styles.lcTestimonialsSubHead}>                        
                         <h6>Brodie Calder</h6>
                         <div className={classNames("d-flex", "flex-column", "align-items-center")}>
                           <Image src="/assets/images/review-line-shape.svg" alt="Level Capital" width={100} height={20} />
@@ -286,8 +282,7 @@ export default function Home() {
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
                     </div>
                     <div className={styles.lcTestimonialsContent}>
-                      <div className={styles.lcTestimonialsSubHead}>
-                        <h4>Testimonial</h4>
+                      <div className={styles.lcTestimonialsSubHead}>                        
                         <h6> Jim Stryker</h6>
                         <div className={classNames("d-flex", "flex-column", "align-items-center")}>
                           <Image src="/assets/images/review-line-shape.svg" alt="Level Capital" width={100} height={20} />
@@ -304,9 +299,8 @@ export default function Home() {
                       <Image src="/assets/images/logo-circle-icon.png" alt="Level Capital" width={80} height={80} />
                     </div>
                     <div className={styles.lcTestimonialsContent}>
-                      <div className={styles.lcTestimonialsSubHead}>
-                        <h4>Testimonial</h4>
-                        <h6>Devon hughes</h6>
+                      <div className={styles.lcTestimonialsSubHead}>                       
+                        <h6>Devon Hughes</h6>
                         <div className={classNames("d-flex", "flex-column", "align-items-center")}>
                           <Image src="/assets/images/review-line-shape.svg" alt="Level Capital" width={100} height={20} />
                           <Image src="/assets/images/star.svg" alt="Level Capital" width={150} height={40} />

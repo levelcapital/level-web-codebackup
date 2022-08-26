@@ -439,6 +439,13 @@ h5 {
 /* Custom Profile Card Starts */
 .lcProfileCard {
   transition: 0.5s;
+  @media only screen and (max-width:575px) {  
+      max-width:30rem;
+      margin: 1rem auto;    
+  }
+  .cardImg{
+    display: flex;
+  }
   .card-body {
     background: $primary-color;
     color: $secondary-color;
@@ -446,9 +453,11 @@ h5 {
     text-align: center;
     .card-text {
       color: $btn-gray;
-      font-size: 1.8rem;
+      font-size: 1.5rem;
       color: $light-gray;
       margin-bottom: 0;
+      line-height: normal;
+      min-height: 3.3rem;
     }
     .card-img-overlay {
       position: absolute;
@@ -504,6 +513,10 @@ h5 {
         .designation {
           font-size: 1.5rem;
           margin-left: 0.5rem;
+          @include xSmallMobileView{
+            display: block;
+            margin-left: 0;
+          }
         }
       }
       .btn-close {
@@ -527,6 +540,17 @@ h5 {
       .lcProfileInfo {
         align-items: self-start;
         margin-bottom: 0;
+        .profileImg{         
+          flex: 0 0 30rem;
+          margin-right: 2rem;
+          float: left;
+          margin-bottom: 2rem;
+          @include tabletview {
+            margin:1rem auto;
+            float: none;
+            text-align: center;
+          }
+        }
         .figure-caption {
           padding-left: 3rem;
           @include tabletview {
