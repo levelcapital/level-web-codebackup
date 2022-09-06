@@ -66,8 +66,11 @@ h5 {
 }
 .lcHyperlink {
   color: $semi-black;
+  text-decoration: underline;
+  cursor: pointer;
   &:hover {
     text-decoration: underline;
+    color: #0a58ca;
   }
 }
 .primaryBg {
@@ -439,6 +442,7 @@ h5 {
 /* Custom Profile Card Starts */
 .lcProfileCard {
   transition: 0.5s;
+  cursor:pointer;
   @media only screen and (max-width:575px) {  
       max-width:30rem;
       margin: 1rem auto;    

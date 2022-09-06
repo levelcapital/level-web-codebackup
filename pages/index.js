@@ -224,7 +224,7 @@ export default function Home() {
             <Container>
               <Row>
               <Col md={12} lg={6}>
-                  <Image src="/assets/images/LC-UpdatedMap.png" className="img-fluid" alt="Level Capital" width={600} height={325} />
+                  <Image src="/assets/images/UpdatedMap_9_1_22.png" className="img-fluid" alt="Level Capital" width={600} height={325} />
                 </Col>
                 <Col md={12} lg={6}>
                   <h2 className="pb-4">LEVEL CAPITAL IS GROWING BY LEAPS AND BOUNDS</h2>

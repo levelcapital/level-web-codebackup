@@ -14,7 +14,7 @@ import teamsData from '../data/team.json'
 
 function MoreInfoModal(props) {
     const { data } = props || {}
-    const { name, designation, photo, description, email, phone, cell } = data || {}
+    const { name, designation, photo, description, email, emailMask, phone, cell } = data || {}
     return (
         <Modal
             {...props}
@@ -36,10 +36,14 @@ function MoreInfoModal(props) {
                     </div>
                     <div>
                         {description.map((item,i) => <p key={i.toString()}>{item}</p>)}
-                        <p><strong>Email:</strong> <Link href={`mailto:${email}`}><a className="lcHyperlink">{email}</a></Link></p>
+                        <p><strong>Email:&nbsp;</strong>
+                         {/* <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.')}}><span>{email}</span> </a> */}
+                         <a className="lcHyperlink" href={`mailto:${email}`}><span>{email}</span> </a>
+                        </p>         
                         {phone && <p><strong>Direct: </strong>{phone}</p>}
                         {cell && <p><strong>Cell: </strong>{cell}</p>}
                     </div>
+                   
                 </div>
 
             </Modal.Body>
@@ -52,20 +56,16 @@ function MoreInfoModal(props) {
 function TeamCard(props) {
     const [modalShow, setModalShow] = useState(false);
     const { info } = props || {}
-    const { name, designation, photo, email } = info || {}
+    const { name, designation, photo} = info || {}
     return (
         <>
-            <div className="lcProfileCard card">
+            <div onClick={() => setModalShow(true)} className="lcProfileCard card">
                 <section className="cardImg">
                     <Image src={`/assets/images/team/${photo}`} width={300} height={300} alt="Level Capital Team" />
                 </section>
                 <section className="card-body">
                     <div className="card-title h5">{name}</div>
-                    <div className="card-text">{designation}</div>
-                    <div className="card-img-overlay">
-                        <Image onClick={() => setModalShow(true)} src={newWindow} className="iconPrimaryBg" alt="Popup Icon" width={50} height={50} />
-                        <a className="card-link" href={`mailto:${email}`}> <Image src={envelope} alt="Email Icon" className="iconPrimaryBg" width={50} height={50} /> </a>
-                    </div>
+                    <div className="card-text">{designation}</div>                  
                 </section>
             </div>
             <MoreInfoModal

@@ -42,7 +42,7 @@ export default function DMCA() {
                                         Kirkland, WA 98033 <br />
                                         United States
                                     </p>
-                                    <p>By e-mail: <Link href="mailto:jeff@levelcapital.com">jeff@levelcapital.com</Link></p>
+                                    <p>By e-mail: <Link href="mailto:counsel@levelcapital.com"><span className="lcHyperlink">counsel@levelcapital.com</span></Link></p>
                                     <p>If you give notice of copyright infringement by e-mail, an agent may begin investigating the alleged copyright infringement; however, we must receive your signed statement by mail or as an attachment to your e-mail before we are required to take any action. This information should not be construed as legal advice. We recommend you seek independent legal counsel before filing a notification or counter-notification. For further information about the DMCA, please visit the website of the United States Copyright Office at: http://www.copyright.gov/.</p>
                                 </Col>
                             </Row>
