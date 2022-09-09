@@ -40,8 +40,8 @@ export default function OurLoans() {
                                         <h3>Loan Parameters</h3>
                                         <ul className={styles.listItems}>
                                             <li><label>Loan Limit:</label> <span>Maximum loan amount vary by market</span></li>
-                                            <li><label>Loan Term:</label> <span>6-24 months</span></li>
-                                            <li><label>Property Type:</label> <span>Single Family Residential (attached and detached) Single Family Townhouse</span></li>
+                                            <li><label>Loan Term:</label> <span>6 to 18 months</span></li>
+                                            <li><label>Property Type:</label> <span>Single Family Residential/Townhouse <br /> (attached and detached)</span></li>
                                         </ul>
                                     </div>
                                 </Col>
@@ -74,7 +74,7 @@ export default function OurLoans() {
                                         <h3>Loan Parameters</h3>
                                         <ul className={styles.listItems}>
                                             <li><label>Loan Limit: </label> <span>Maximum loan amounts vary by market</span></li>
-                                            <li><label>Loan Term: </label> <span>6-12 months</span></li>
+                                            <li><label>Loan Term: </label> <span>6 to 12 months</span></li>
                                             <li><label>Property Type: </label> <span>Zoned residential</span></li>
                                         </ul>
                                     </div>
@@ -106,7 +106,7 @@ export default function OurLoans() {
                                         <h3>Loan Parameters</h3>
                                         <ul className={styles.listItems}>
                                             <li><label>Loan Limit: </label> <span>Maximum loan amounts vary by market</span></li>
-                                            <li><label>Loan Term: </label> <span>6-12 months</span></li>
+                                            <li><label>Loan Term: </label> <span>6 to 12 months</span></li>
                                             <li><label>Property Type: </label> <span>Flexible/Residential Zoning</span></li>
                                         </ul>
                                     </div>

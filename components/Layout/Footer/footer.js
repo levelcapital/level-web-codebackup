@@ -46,6 +46,9 @@ export default function Footer(){
               </Link>
               </li>
             </ul>
+            <section className="text-center">
+                    <Image src="/assets/images/nahb-logo.png" alt="Level Capital" width={98} height={68} />
+                </section>
           </section>
         </Container>
       </footer>

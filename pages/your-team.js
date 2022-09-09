@@ -36,9 +36,9 @@ function MoreInfoModal(props) {
                     </div>
                     <div>
                         {description.map((item,i) => <p key={i.toString()}>{item}</p>)}
-                        <p><strong>Email:&nbsp;</strong>
-                         {/* <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.')}}><span>{email}</span> </a> */}
-                         <a className="lcHyperlink" href={`mailto:${email}`}><span>{email}</span> </a>
+                        <p><strong>Email:&nbsp;</strong>    
+                        <a className="lcHyperlink" href={`mailto:${email}`}>{email}</a>                     
+                         {/* <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.')}}>{email}</a> */}
                         </p>         
                         {phone && <p><strong>Direct: </strong>{phone}</p>}
                         {cell && <p><strong>Cell: </strong>{cell}</p>}

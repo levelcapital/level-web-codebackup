@@ -8,7 +8,7 @@ export default function ConsultationForm() {
     const [endDate, setEndDate] = useState(null);
     return (
         <section className="lcConsultationFormContainer order-md-1">
-            <h4>Schedule a Consultation</h4>
+            <h4>Request a Consultation</h4>
             <Form className="lcConsultationForm">
                 <Row className="mb-4">
                     <Form.Group as={Col} controlId="firstName">
@@ -74,9 +74,11 @@ export default function ConsultationForm() {
                     <Form.Group as={Col} controlId="gCaptcha">
                         <span>Google Captcha</span>
                     </Form.Group>
-                    <Button as={Col} className="lc-primaryBtn text-uppercase" variant="dark" type="submit">
-                        Book Now
-                    </Button>
+                    <Form.Group as={Col} controlId="submitBtn">
+                        <Button className="lc-primaryBtn text-uppercase" variant="dark" type="submit">
+                        SUBMIT
+                        </Button>
+                    </Form.Group>
                 </Row>
             </Form>
         </section>

@@ -55,7 +55,7 @@
 }
 .lcHeroBannerFormSection {
     position: absolute;
-    right: 0;
+    right: 5rem;
     top: 10%;
     width: 100%;
     max-width: 55rem;
@@ -70,6 +70,14 @@
         right: 0;
         top: 0;
     }
+}
+.lcIconBadge{
+    position: absolute;
+    right: -3.5rem;
+    top: -5rem;
+    -webkit-transform: rotate(20deg);   
+    -ms-transform: rotate(20deg);  
+        transform: rotate(20deg);
 }
 .lcWelcomeSection {
     .lcWelcomeBlock {
@@ -269,12 +277,18 @@
         border-radius: 0.6rem;
         transition: 0.5s;
         padding-top: 6rem;
+        @include mobileView{
+            min-height: auto;
+        }
         p {
             font-size: 1.6rem;
             margin-bottom: 0;
             color: $secondary-color;
             position: relative;
             line-height: 2.5rem;
+            @include mobileView{
+                margin-bottom: 1rem;
+            }
             &:before,
             &:after {
                 content: "";
@@ -297,3 +311,44 @@
         }
     }
 }
+.scrollBtmArrow{
+    width: 0;
+    height: 0;
+    border-width: 2rem 3rem 0 3rem;
+    border-color: $dark-gray transparent transparent transparent;
+    border-style: solid;
+    position: absolute;
+    text-align: center;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+}
+.animated {
+	-webkit-animation-duration: 2s;
+	animation-duration: 2s;
+	-webkit-animation-fill-mode: both;
+	animation-fill-mode: both;
+	-webkit-animation-timing-function: ease-in;
+	animation-timing-function: ease-in;
+	animation-iteration-count:infinite;
+	-webkit-animation-iteration-count:infinite;
+}
+
+@-webkit-keyframes bounce { 
+    0%, 20%, 50%, 80%, 100% {-webkit-transform: translateY(0);} 
+    40% {-webkit-transform: translateY(-30px);} 
+    60% {-webkit-transform: translateY(-15px);} 
+} 
+
+@keyframes bounce { 
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 
+    40% {transform: translateY(-30px);} 
+    60% {transform: translateY(-15px);} 
+} 
+
+.bounce { 
+    -webkit-animation-name: bounce; 
+    animation-name: bounce; 
+}
+

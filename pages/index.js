@@ -20,28 +20,28 @@ export default function Home() {
         <Container fluid className="px-0">
           {/* Hero Banner with Form Starts   */}
           <section className={styles.lcHeroBannerSection}>
-            <Image src="/assets/images/Level-Capital-Hero-Banner-black-overlay.jpg" className="img-fluid" alt="Level Capital" width={1920} height={873} />
+            <Image src="/assets/images/hero-banner.png" className="img-fluid" alt="Level Capital" width={1920} height={624} />
             <div className={classNames(styles.lcOverlayContent, "container")}>
               <div className={styles.lcHeroBannerCaption}>
                 <div>
                   <h3>Construction Loans for Home Builders</h3>
                   <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase" variant="dark">Apply Now</Button>{' '}
-                </div>
-                <div className={classNames("d-flex", "justify-content-end")}>
-                  <Image src="/assets/images/16-years.svg" className="img-fluid" alt="Level Capital" width={200} height={200} />
-                </div>
+                </div>              
               </div>
               <div className={styles.lcHeroBannerFormSection}>
-                <div className="lcBrandLogo order-md-2">
-                  <Image src="/assets/images/Level-Capital-White-logo.png" className="img-fluid" alt="Level Capital" width={500} height={80} />
+              <div className={classNames("d-flex", "justify-content-end", styles.lcIconBadge)}>
+                  <Image src="/assets/images/16-years.svg" className="img-fluid" alt="Level Capital" width={130} height={130} />
                 </div>
               <ConsultationForm />
               </div>
+              <div>
+                <a href="#our-loans" className={classNames(styles.scrollBtmArrow, styles.bounce, styles.animated)}></a>
+                </div>
             </div>
           </section>
           {/* Hero Banner with Form end   */}
 
-          <section className={classNames(styles.lcWelcomeSection, "lcSectionSpacer", "primaryBg")}>
+          <section id="our-loans" className={classNames(styles.lcWelcomeSection, "lcSectionSpacer", "primaryBg", "pt-5")}>
             <Container>
               <Row>
                 <div className={styles.lcWelcomeBlock}>
@@ -49,7 +49,7 @@ export default function Home() {
                 </div>
                 <Col sm={12}>
                   <Tabs defaultActiveKey="vertical" className={classNames("lcCustomTab", "my-5", "justify-content-between")}>
-                    <Tab eventKey="vertical" title={<><span className="customIcon"> <Image src="/assets/images/Vertical-Construction-Loans-Icon.png" title="Vertical Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Verical <br /> Construction Loan</span> </>}>
+                    <Tab eventKey="vertical" title={<><span className="customIcon"> <Image src="/assets/images/Vertical-Construction-Loans-Icon.png" title="Vertical Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Vertical <br /> Construction Loan</span> </>}>
                       <TabContainer eventKey="vertical">
                         <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Vertical Construction Loan</h5>
                         <p>With permits in hand, a builder can count on a fast and efficient loan closing, responsive and flexible draw administration with a team that creates raving fans.</p>
@@ -64,14 +64,13 @@ export default function Home() {
                           <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Loan Term</label>
-                              <p>12 -18 months</p>
+                              <p>6 to 18 months</p>
                             </div>
                           </Col>
                           <Col sm={12} md={12} lg={4}>
                             <div className={styles.lcLoanParams}>
                               <label>Property Type</label>
-                              <p>Single Family Residential
-                                (attached and detached) Single Family Townhouse</p>
+                              <p>Single Family Residential/Townhouse <br /> (attached and detached)</p>
                             </div>
                           </Col>
                         </Row>

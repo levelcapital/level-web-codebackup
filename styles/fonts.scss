@@ -7,6 +7,7 @@
          url('../public/assets/fonts/lato-regular-webfont.woff') format('woff');
     font-weight: normal;
     font-style: normal;
+    font-display: fallback;
 }
 
 /* Font Bold */
@@ -16,6 +17,7 @@
          url('../public/assets/fonts/lato-bold-webfont.woff') format('woff');
     font-weight: normal;
     font-style: normal;
+    font-display: fallback;
 }
 
 /* Font Italic */
@@ -25,6 +27,7 @@
          url('../public/assets/fonts/lato-italic-webfont.woff') format('woff');
     font-weight: normal;
     font-style: normal;
+    font-display: fallback;
 }
 
 /* Font black*/
@@ -34,4 +37,5 @@
          url('../public/assets/fonts/lato-black-webfont.woff') format('woff');
     font-weight: normal;
     font-style: normal;
+    font-display: fallback;
 }

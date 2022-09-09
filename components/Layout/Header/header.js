@@ -19,7 +19,7 @@ export default function Header({ children }) {
             <Container className={classNames(styles.maxWidth100, "position-relative")}>
                 <Navbar collapseOnSelect expand="lg" variant="dark" className={classNames(styles.maxWidth100, "lcNav", "container")}>
                     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-                    <Navbar.Brand href="/"><Image src="/assets/images/level-logo-icon.png" alt="Level Capital" width={65} height={65} /></Navbar.Brand>
+                    <Navbar.Brand href="/"><Image src="/assets/images/LC_Logo.png" alt="Level Capital" width={146} height={65} /></Navbar.Brand>
                     <Navbar.Collapse id="responsive-navbar-nav">
                         <Nav className="me-auto">
                         <Nav.Link href="/our-loans">Our Loans</Nav.Link>
@@ -32,15 +32,13 @@ export default function Header({ children }) {
                             </NavDropdown> */}
                             <Nav.Link href="/your-team">Your Team</Nav.Link>
                             <Nav.Link href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank">Builder Application</Nav.Link>
-                            <Nav.Link href="https://levelcapital.force.com/elevate/s/ws-get-started" target="_blank">Broker Login</Nav.Link>
-                            <Nav.Link href="https://levelcapital.force.com/elevate/s/login/" target="_blank">Elevate Portal</Nav.Link>
+                            <Nav.Link href="https://levelcapital.force.com/elevate/s/ws-get-started" target="_blank">Broker Portal</Nav.Link>
+                            <Nav.Link href="https://levelcapital.force.com/elevate/s/login/" target="_blank">Elevate Login</Nav.Link>
                             <Nav.Link href="/contact">Contact</Nav.Link>
                         </Nav>
                     </Navbar.Collapse>
                 </Navbar>
-                <section className={styles.lcPartnerLogoSection}>
-                    <Image src="/assets/images/nahb-logo.png" alt="Level Capital" width={98} height={68} />
-                </section>
+               
             </Container>
         </header>
     )

@@ -6,7 +6,7 @@
         "designation":"Partner",
         "photo":"KeithTibbles.jpg",
         "description":["Keith has over 30 years of experience in mortgage and construction lending, serving the industry as a Director of Pacifica Bank, President of the Washington Mortgage Lenders Association, and as an Advisory Board Member for Fannie Mae. He has also served on several task forces for the Mortgage Bankers Association nationally.", "Keith is a lifelong resident of Washington State, where he attended the University of Washington and majored in Business Administration and Finance. Away from work, he spends his time with family and friends as an avid golfer, hiker, and fly fisherman." ],
-        "email":"keith@levelcapital.com", 
+        "email":"keith@levelcapital.com",           
 		"phone": "",
 		"cell":"",
         "category":"Executive"
@@ -27,7 +27,7 @@
 		"name": "Brady Yeager",
         "designation":"Managing Partner, President",
         "photo":"BradyYeager.jpg",
-        "description":["Brady has 21 years of experience in both finance and mortgage lending industries. His experience spans from investment banking, residential retail mortgage and private mortgage lending. He started his career in New York at UBS but returned to the PNW where he opened his own brokerage, which merged with Cobalt Mortgage in 2008. At Cobalt, Brady oversaw $5 billion in production until the company’s assets were acquired by Caliber Home Loans in November 2014. As Divisional Vice President for Caliber, Brady managed 2200 employees, including 900 loan officers in 15 states. In 2020, his division originated and funded over $21 billion in mortgage loans.", "As a Managing Member of Level Capital, Brady oversees client relations, portfolio management, and all origination activities.", "As Divisional Vice President for Caliber, Brady manages 1,500 employees, including 750 loan officers in 15 states. In 2018, his division produced $8 billion in mortgage loans." , "Brady graduated from Washington State University with a degree in Business. He resides in Kirkland with his wife, Sarah, and two daughters, Olivia and Vivian. When not working, he loves to spend time with his family at their beach house. Brady is also involved with supporting the Boys and Girls Club and the Cystic Fibrosis Foundation."],
+        "description":["Brady has 21 years of experience in both finance and mortgage lending industries. His experience spans from investment banking, residential retail mortgage and private mortgage lending. He started his career in New York at UBS but returned to the PNW where he opened his own brokerage, which merged with Cobalt Mortgage in 2008. At Cobalt, Brady oversaw $5 billion in production until the company’s assets were acquired by Caliber Home Loans in November 2014. As Divisional Vice President for Caliber, Brady managed 2200 employees, including 900 loan officers in 15 states. In 2020, his division originated and funded over $21 billion in mortgage loans.","As a Managing Member of Level Capital, Brady oversees client relations, portfolio management, and all origination activities.", "Brady graduated from Washington State University with a degree in Business. He resides in Kirkland with his wife, Sarah, and two daughters, Olivia and Vivian. When not working, he loves to spend time with his family at their beach house. Brady is also involved with supporting the Boys and Girls Club and the Cystic Fibrosis Foundation."],
         "email":"brady@levelcapital.com",
 		"phone": "206-619-4939",
 		"cell":"",
@@ -71,7 +71,7 @@
 		"name": "Todd Britsch",
         "designation":"Sr. VP/Director of Market Research",
         "photo":"ToddBritsch.jpg",
-        "description":["Todd has spent the last 18 years creating custom reporting services for the new construction industry along with consulting with builders, developers, lenders, and other industry professionals. He manages our external and internal market data, plays a key role in risk management, assesses new markets, and monitors the heath of our current lending markets. His unique expertise assists Level Capital’s clients in navigating the ever-changing housing market.","Todd has owned and operated multiple industry-related businesses, fostering his entrepreneurial spirit and setting us apart from other industry lenders. Throughout his career, he has been the Pacific Northwest’s voice and forecaster for the new construction industry.", "'My goal is to protect our clients from making critical mistakes in the ever-changing housing market.'"],
+        "description":["Todd has spent the last 18 years creating custom reporting services for the new construction industry along with consulting with builders, developers, lenders, and other industry professionals. He manages our external and internal market data, plays a key role in risk management, assesses new markets, and monitors the heath of our current lending markets. His unique expertise assists Level Capital’s clients in navigating the ever-changing housing market.","Todd has owned and operated multiple industry-related businesses, fostering his entrepreneurial spirit and setting us apart from other industry lenders. Throughout his career, he has been the Pacific Northwest’s voice and forecaster for the new construction industry.", "“My goal is to protect our clients from making critical mistakes in the ever-changing housing market.”"],
         "email":"todd.britsch@levelcapital.com",
 		"phone": "",
 		"cell":"425-448-4605",
@@ -92,7 +92,7 @@
         "orderId": "9",
 		"name": "Christopher Burke",
         "designation":"SVP Underwriting Manager",
-        "photo":"avatar.jpg",
+        "photo":"ChrisBurke.jpg",
         "description":["Christopher joins us from his previous position at Unity Bank as a First Vice President where he was charged with managing new money underwriting team and overseeing a $2 billion loan portfolio. He received a B.A. in Economics from Kean University with formal credit training through the Risk Management Association (RMA) and TD Bank University.", "As an SVP Underwriting Manager at Level, Christopher is responsible for risk management of our loan portfolio. Outside of work, you’ll find him on the golf course or basketball court, playing with my son Jackson or traveling with world with his wife, Andrea."],
         "email":"cburke@levelcapital.com",
 		"phone": "480-344-5707",
@@ -209,25 +209,25 @@
 		"cell":"",
         "category":"Sales"
     },
-	{
+    {
         "orderId": "20",
-		"name": "Heather Harrison",
-        "designation":"Production Assistant",
-        "photo":"HeatherHarrison.jpg",
-        "description":["Heather is a lifelong Arizona resident and alumni of The University of Arizona. She brings her experience in administrative operations, office management and customer service to Level Capital as a Production Assistant Team Lead. Outside of Level, Heather is actively involved in the arts community and has had a long career as a professional dancer and choreographer. She devotes her free time to building a house with her husband, building LEGO with her young son, and spoiling their sweet golden retriever, Sonny."],
-        "email":"heather@levelcapital.com",
-		"phone": "719-467-6502",
-		"cell":"",
-        "category":"Sales"
-    },
-	{
-        "orderId": "21",
 		"name": "Rileigh Hamilton",
         "designation":"Production Assistant Manager",
         "photo":"RileighHamilton.jpg",
         "description":["Rileigh has been with Level since 2020 and worn various hats in Sales and Operations. She has a passion for the industry and enjoys getting to work directly with our clients. As the Production Assistant Manager, Rileigh has created a growing team of Production Assistants that help our Borrowers and Builders through the application process all the way to funding.","Rileigh graduated from the University of Arizona (Bear Down) but grew up in the Pacific Northwest. Outside of the office you can find her spending time with her family, friends, and dog Luna."],
         "email":"rileigh@levelcapital.com",
 		"phone": "971-369-0567",
+		"cell":"",
+        "category":"Sales"
+    },
+	{
+        "orderId": "21",
+		"name": "Heather Harrison",
+        "designation":"Production Assistant",
+        "photo":"HeatherHarrison.jpg",
+        "description":["Heather is a lifelong Arizona resident and alumni of The University of Arizona. She brings her experience in administrative operations, office management and customer service to Level Capital as a Production Assistant Team Lead. Outside of Level, Heather is actively involved in the arts community and has had a long career as a professional dancer and choreographer. She devotes her free time to building a house with her husband, building LEGO with her young son, and spoiling their sweet golden retriever, Sonny."],
+        "email":"heather@levelcapital.com",
+		"phone": "719-467-6502",
 		"cell":"",
         "category":"Sales"
     },
