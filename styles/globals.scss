@@ -174,28 +174,48 @@ h5 {
   z-index: 2;
   padding: 0.5rem;
   justify-content: flex-start;
-  .navbar-brand img {
-    @include mobileView {
-      width: 5rem !important;
-      margin-left: 1rem !important;
+
+  .navbar-brand {
+    @include ipadView {
+      span {
+        overflow: visible !important;
+        display: block !important;
+      }
+    }
+    img {
+      @include ipadView {
+        width: 8rem !important;
+        height: 3.6rem!important;
+        margin-left: 1.5rem !important;
+      }
     }
   }
   .navbar-nav {
+    @include ipadView {
+      margin-top:1rem;
+    }
     .nav-link {
       color: $secondary-color;
       text-transform: uppercase;
       font-size: 1.5rem;
-      padding: .5rem 1.5rem;      
+      padding: 0.5rem 1.5rem;
       border-radius: 2.5rem;
       line-height: normal;
       margin-left: 1rem;
-      &:hover, &.active{
+      &:hover,
+      &.active {
         background: $secondary-color;
-        color: $primary-color;       
+        color: $primary-color;
       }
-      @include mobileView {
+      @include tabletview {
+        font-size: 1.3rem;
+        padding: 0.5rem 1rem;
+      }
+      @include ipadView {
         padding: 1rem 0;
         border-top: 0.1rem solid $semi-black;
+        margin-left: 0;
+        border-radius: 0;
       }
     }
     .lc-dropDownMenu {
@@ -238,17 +258,21 @@ h5 {
   font-size: 1.8rem;
   font-family: $font-bold;
   border-radius: 2.5rem;
-  transition: color .5s, transform .5s, background-color .5s;
+  transition: color 0.5s, transform 0.5s, background-color 0.5s;
   position: relative;
-  border: 3px solid transparent; 
-  &:hover{
+  border: 3px solid transparent;
+  &:hover {
     background: $secondary-color;
     color: $primary-color;
-    border: 3px solid $primary-color; 
+    border: 3px solid $primary-color;
   }
   @include mobileView {
     padding: 0.5rem 2rem;
     font-size: 1.4rem;
+  }
+  @include xSmallMobileView{
+    padding: 0.3rem 1rem;
+    font-size: 1.3rem;
   }
 }
 /* Button Styles end */
@@ -256,6 +280,9 @@ h5 {
 .lcCustomTab {
   font-size: 2rem;
   border-color: transparent;
+  @include laptopView {
+    font-size: 1.8rem;
+  }
   @include tabletview {
     font-size: 1.5rem;
   }
@@ -352,10 +379,17 @@ h5 {
     padding: 1.5rem;
     margin: 0.2rem;
     text-align: center;
+    @media only screen and (max-width:616px){
+      text-align: left;
+      font-size: 2.3rem;
+    }
   }
   .lcConsultationForm {
     padding: 0 2rem;
     margin: 1.5rem 0 2.5rem;
+    @include xSmallMobileView{
+      padding:0 .7rem;
+    }
     .form-label {
       font-size: 1.7rem;
       font-family: $font-bold;
@@ -377,7 +411,7 @@ h5 {
       font-size: 1.8rem;
       padding: 0.8rem 4rem;
       border-radius: 2.5rem;
-      width:100%;
+      width: 100%;
     }
   }
 }
@@ -420,6 +454,9 @@ h5 {
 /* Section Spacer */
 .lcSectionSpacer {
   padding: 7rem 0;
+  @include ipadView{
+    padding: 4rem 0;
+  }
 }
 .pt-20 {
   padding-top: 20rem;
@@ -458,12 +495,12 @@ h5 {
 /* Custom Profile Card Starts */
 .lcProfileCard {
   transition: 0.5s;
-  cursor:pointer;
-  @media only screen and (max-width:575px) {  
-      max-width:30rem;
-      margin: 1rem auto;    
+  cursor: pointer;
+  @media only screen and (max-width: 575px) {
+    max-width: 30rem;
+    margin: 1rem auto;
   }
-  .cardImg{
+  .cardImg {
     display: flex;
   }
   .card-body {
@@ -471,8 +508,8 @@ h5 {
     color: $secondary-color;
     padding: 1rem;
     text-align: center;
-    @media only screen and (max-width:1439px) {
-      .h5{
+    @media only screen and (max-width: 1439px) {
+      .h5 {
         font-size: 1.7rem;
       }
     }
@@ -539,7 +576,7 @@ h5 {
         .designation {
           font-size: 1.5rem;
           margin-left: 0.5rem;
-          @include xSmallMobileView{
+          @include xSmallMobileView {
             display: block;
             margin-left: 0;
           }
@@ -566,13 +603,13 @@ h5 {
       .lcProfileInfo {
         align-items: self-start;
         margin-bottom: 0;
-        .profileImg{         
+        .profileImg {
           flex: 0 0 30rem;
           margin-right: 2rem;
           float: left;
           margin-bottom: 2rem;
           @include tabletview {
-            margin:1rem auto;
+            margin: 1rem auto;
             float: none;
             text-align: center;
           }
@@ -627,7 +664,7 @@ h5 {
 /* Custom Modal Popup End */
 /* Website Terms of Use Page Styles Starts */
 .lc_websiteContent_container {
-  h2{
+  h2 {
     font-size: 2.5rem;
     padding-bottom: 2rem;
   }
@@ -651,8 +688,8 @@ h5 {
       padding-left: 1rem;
     }
   }
-  .lc_listPoint{
-    list-style-type: decimal;   
+  .lc_listPoint {
+    list-style-type: decimal;
   }
 }
 /* Website Terms of Use Page Styles Starts */

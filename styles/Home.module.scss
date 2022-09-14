@@ -36,6 +36,9 @@
             right: 0;
             padding: 0rem 1.5rem;
         }
+        @include xSmallMobileView{
+            top:1%;
+        }
         h3 {
             font-size: 4.2rem;
             font-family: $font-black;
@@ -78,6 +81,9 @@
     -webkit-transform: rotate(20deg);   
     -ms-transform: rotate(20deg);  
         transform: rotate(20deg);
+        @media only screen and(max-width:616px){
+            right:6px;
+        }
 }
 .lcWelcomeSection {
     .lcWelcomeBlock {
@@ -276,9 +282,15 @@
         min-height: 46rem;
         border-radius: 0.6rem;
         transition: 0.5s;
-        padding-top: 6rem;
+        padding-top: 5rem;
+        @include laptopView{
+            min-height: 50rem;
+        }
         @include mobileView{
             min-height: auto;
+        }
+        @include tabletview{
+            min-height: 40rem;
         }
         p {
             font-size: 1.6rem;

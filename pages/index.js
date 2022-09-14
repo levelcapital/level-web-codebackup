@@ -41,12 +41,12 @@ export default function Home() {
           </section>
           {/* Hero Banner with Form end   */}
 
-          <section id="our-loans" className={classNames(styles.lcWelcomeSection, "lcSectionSpacer", "primaryBg", "pt-5")}>
+          <section id="our-loans" className={classNames(styles.lcWelcomeSection, "lcSectionSpacer", "primaryBg")}>
             <Container>
               <Row>
-                <div className={styles.lcWelcomeBlock}>
+                {/* <div className={styles.lcWelcomeBlock}>
                   <h2>Check out our loans here</h2>
-                </div>
+                </div> */}
                 <Col sm={12}>
                   <Tabs defaultActiveKey="vertical" className={classNames("lcCustomTab", "my-5", "justify-content-between")}>
                     <Tab eventKey="vertical" title={<><span className="customIcon"> <Image src="/assets/images/Vertical-Construction-Loans-Icon.png" title="Vertical Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Vertical <br /> Construction Loan</span> </>}>

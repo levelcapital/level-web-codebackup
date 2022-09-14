@@ -11,6 +11,11 @@
 }
 
 /* Responsive Breakpoints */
+@mixin laptopView {
+    @media (max-width: 1368px) {
+        @content;
+    }
+}
 @mixin smallDesktopView {
     @media (max-width: 1279px) {
         @content;

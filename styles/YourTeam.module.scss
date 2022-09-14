@@ -4,6 +4,8 @@
 .lcHeaderBannerSection {
     position: relative;
     display: flex;
+    width:100%;
+    min-width: 100%;
 }
 .lcShortInfo {
     font-size: 2rem;
@@ -44,6 +46,9 @@
             color: $btn-gray;
             transition: 0.3s;
             text-transform: uppercase;
+            @include xSmallMobileView{
+                margin:0 1.5rem;
+            }
             &.active{
                 border-bottom: .4rem solid $primary-color;
                 font-weight: 700;
