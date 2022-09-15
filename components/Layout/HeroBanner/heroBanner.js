@@ -9,7 +9,7 @@ export default function Header({ children }) {
     const [modalShow, setModalShow] = useState(false);
     return (
         <section className={styles.lcHeaderBannerSection}>
-            <Image src={headerBannerImg} className="img-fluid" alt="Level Capital" width={1920} height={400} />
+            <Image src={headerBannerImg} className="img-fluid" alt="Level Capital" layout="responsive" width={1920} height={400} />
             <Container className={styles.lcOverlayContent}>
                 <div className={styles.lcHeroBannerCaption}>
                     <h3>Construction Loans for <br /> Home Builders</h3>

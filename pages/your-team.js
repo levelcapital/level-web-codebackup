@@ -8,13 +8,15 @@ import { Col, Row, Container, ListGroup, Card, Modal, Button, Figure } from "rea
 import { useEffect, useState } from 'react';
 import classNames from "classnames";
 import bannerImg from "./../public/assets/images/your-team-banner.png"
-import envelope from './../public/assets/images/envelope.png';
-import newWindow from './../public/assets/images/newWindow.png';
 import teamsData from '../data/team.json'
 
 function MoreInfoModal(props) {
     const { data } = props || {}
-    const { name, designation, photo, description, email, emailMask, phone, cell } = data || {}
+    const { name, designation, photo, description, email, emailMask, emailName, emaildomain, phone, cell } = data || {}
+
+    const reset =(e,val) => {
+        setTimeout(()=> {e.target.href = val},0)
+    }
     return (
         <Modal
             {...props}
@@ -37,8 +39,9 @@ function MoreInfoModal(props) {
                     <div>
                         {description.map((item,i) => <p key={i.toString()}>{item}</p>)}
                         <p><strong>Email:&nbsp;</strong>    
-                        <a className="lcHyperlink" href={`mailto:${email}`}>{email}</a>                     
-                         {/* <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.')}}>{email}</a> */}
+                        {/* <a className="lcHyperlink" href={`mailto:${email}`}>{email}</a>  */}
+                        {/* <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.')}}>{email}</a> */}
+                         <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.');reset(e,`mailto:${emailMask}`)}}>{email}</a>
                         </p>         
                         {phone && <p><strong>Direct: </strong>{phone}</p>}
                         {cell && <p><strong>Cell: </strong>{cell}</p>}
@@ -94,7 +97,7 @@ export default function YourTeam() {
             </Head>
             <main className="main">
                 <section className={styles.lcHeaderBannerSection}>
-                    <Image src={bannerImg} alt="Level Capital" />
+                    <Image src={bannerImg} className="img-fluid" layout="responsive" width={1920} height={400} alt="Level Capital" />
                 </section>
                 <Container fluid className="px-0">
                     <section className="primaryBg lcSectionSpacer">

@@ -4,6 +4,7 @@ import classNames from "classnames";
 import styles from '../styles/Home.module.scss'
 import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
+import bannerImg from "./../public/assets/images/hero-banner.png"
 import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm';
 import { Container, Col, Row, Tabs, Tab, TabContainer, Button } from "react-bootstrap";
 
@@ -20,7 +21,7 @@ export default function Home() {
         <Container fluid className="px-0">
           {/* Hero Banner with Form Starts   */}
           <section className={styles.lcHeroBannerSection}>
-            <Image src="/assets/images/hero-banner.png" className="img-fluid" alt="Level Capital" width={1920} height={624} />
+            <Image src={bannerImg} className="img-fluid" layout="responsive" alt="Level Capital" width={1920} height={624} />
             <div className={classNames(styles.lcOverlayContent, "container")}>
               <div className={styles.lcHeroBannerCaption}>
                 <div>

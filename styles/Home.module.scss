@@ -3,8 +3,10 @@
 
 .lcHeroBannerSection {
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
+    span{
+        display: block!important;
+        width: 100%!important;
+    }
     @include smallDesktopView {      
         background: $primary-color;
     }

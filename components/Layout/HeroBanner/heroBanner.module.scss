@@ -6,6 +6,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    width:100%;
+    span{
+        display: block!important;
+        width:100%!important;
+    }
     .lcOverlayContent {
         position: absolute;
         left: 0;

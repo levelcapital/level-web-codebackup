@@ -18,7 +18,7 @@ export default function Contact() {
             </Head>
             <main className="main">
                 <section className={styles.lcHeaderBannerSection}>
-                    <Image src={bannerImg} alt="Level Capital" />
+                    <Image src={bannerImg} layout="responsive" className="img-fluid" alt="Level Capital" />
                 </section>
                 <Container fluid className="px-0">
                     <section className="secondaryBg lcSectionSpacer">

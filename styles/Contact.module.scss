@@ -3,7 +3,12 @@
 
 .lcHeaderBannerSection {
     position: relative;
-    display: flex;
+    display: block;
+    width:100%;
+    span{
+        display: block!important;
+        width:100%!important;
+    }
 }
 .whiteSmokeBg{
     background: $white-smoke;

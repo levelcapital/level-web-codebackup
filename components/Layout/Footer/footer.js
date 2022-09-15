@@ -1,8 +1,10 @@
 import { Container } from "react-bootstrap";
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from "next/router";
 
 export default function Footer(){
+  const router = useRouter();  
     return(
         <footer className="footer lcSectionSpacer">
         <Container className="d-flex justify-content-between flex-wrap">
@@ -14,19 +16,19 @@ export default function Footer(){
             </div>
             <div className="lc-footerLinks mb-0">
               <ul>
-                <li><Link href="/"><a>Home</a></Link></li>
-                <li><Link href="/our-loans"><a>Our Loans</a></Link></li>
-                <li><Link href="/your-team"><a>Your Team</a></Link></li>
+                <li className={router.pathname == "/" ? "active-link" : ""}><Link href="/"><a>Home</a></Link></li>
+                <li className={router.pathname == "/our-loans" ? "active-link" : ""}><Link href="/our-loans"><a>Our Loans</a></Link></li>
+                <li className={router.pathname == "/your-team" ? "active-link" : ""}><Link href="/your-team"><a>Your Team</a></Link></li>
                 <li><Link href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank"><a>Builder Application</a></Link></li>
                 <li><Link href="https://levelcapital.force.com/elevate/s/ws-get-started" target="_blank"><a>Broker Login</a></Link></li>
                 <li><Link href="https://levelcapital.force.com/elevate/s/login/" target="_blank"><a>Elevate Portal</a></Link></li>
-                <li><Link href="/contact"><a>Contact</a></Link></li>
+                <li className={router.pathname == "/contact" ? "active-link" : ""}><Link href="/contact"><a>Contact</a></Link></li>
               </ul>
             
               <ul>
-                <li><Link href="/website-terms-of-use"><a>Terms of Use </a></Link></li>
-                <li><Link href="/privacy-policy"><a>Privacy Policy</a></Link></li>
-                <li><Link href="/dmca"><a>DMCA </a></Link></li>
+                <li className={router.pathname == "/website-terms-of-use" ? "active-link" : ""}><Link href="/website-terms-of-use"><a>Terms of Use </a></Link></li>
+                <li className={router.pathname == "/privacy-policy" ? "active-link" : ""}><Link href="/privacy-policy"><a>Privacy Policy</a></Link></li>
+                <li className={router.pathname == "/dmca" ? "active-link" : ""}><Link href="/dmca"><a>DMCA </a></Link></li>
                 <li>NMLS 1916531</li>
               </ul>
             </div>
