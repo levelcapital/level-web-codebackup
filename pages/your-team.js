@@ -12,7 +12,7 @@ import teamsData from '../data/team.json'
 
 function MoreInfoModal(props) {
     const { data } = props || {}
-    const { name, designation, photo, description, email, emailMask, emailName, emaildomain, phone, cell } = data || {}
+    const { name, designation, photo, description, email, emailMask, emailName, emailDomain, phone, cell } = data || {}
 
     const reset =(e,val) => {
         setTimeout(()=> {e.target.href = val},0)
@@ -41,8 +41,9 @@ function MoreInfoModal(props) {
                         <p><strong>Email:&nbsp;</strong>    
                         {/* <a className="lcHyperlink" href={`mailto:${email}`}>{email}</a>  */}
                         {/* <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.')}}>{email}</a> */}
-                         <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.');reset(e,`mailto:${emailMask}`)}}>{email}</a>
-                        </p>         
+                         <a className="lcHyperlink" href={`mailto:${emailMask}`} onClick={(e) => { e.target.href = e.target.href.replace(/AT/,'@').replace(/DOT/,'.');reset(e,`mailto:${emailMask}`)}}>{emailName}<span className="lc_emailSymbol"></span>{emailDomain}</a>
+                        </p> 
+                             
                         {phone && <p><strong>Direct: </strong>{phone}</p>}
                         {cell && <p><strong>Cell: </strong>{cell}</p>}
                     </div>

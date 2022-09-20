@@ -697,3 +697,7 @@ h5 {
   }
 }
 /* Website Terms of Use Page Styles Starts */
+/* adding email symbol '@' by content code */
+.lc_emailSymbol::before{
+  content: "\0040";
+}
