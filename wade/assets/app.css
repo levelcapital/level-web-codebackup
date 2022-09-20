@@ -1,0 +1,102 @@
+body {
+    background-color: rgb(0, 0, 0);
+    height:100vh; 
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+#app {
+    width: 100%;
+    margin: 5% 0% 10%;
+}
+
+h1.display-7 {
+    font-size: calc(1.125rem + 1.5vw);
+    font-weight: 300;
+    line-height: 1.0;
+}
+
+@media (min-width: 1199.98px) and (max-width: 3000px) {
+    h1.display-7 {
+        font-size: 2.1rem;
+    }
+}
+
+/* @media (min-width: 1px) {#app {background-size: 120%;}}
+@media (min-width: 576px) {#app {background-size: 110%;}}
+@media (min-width: 768px) {#app {background-size: 110%;}}
+@media (min-width: 992px) {#app {background-size: 95%;}}
+@media (min-width: 1200px) {#app {background-size: 80%;}}
+@media (min-width: 1400px) {#app {background-size: 70%;}}
+@media (min-width: 1600px) {#app {background-size: 60%;}}
+@media (min-width: 1800px) {#app {background-size: 55%;}}
+@media (min-width: 2000px) {#app {background-size: 50%;}}
+@media (min-width: 2200px) {#app {background-size: 40%;}} */
+
+@media (min-width: 1px) {body {background-size: 120%;}}
+@media (min-width: 576px) {body {background-size: 110%;}}
+@media (min-width: 768px) {body {background-size: 110%;}}
+@media (min-width: 992px) {body {background-size: 95%;}}
+@media (min-width: 1200px) {body {background-size: 80%;}}
+@media (min-width: 1400px) {body {background-size: 70%;}}
+@media (min-width: 1600px) {body {background-size: 60%;}}
+@media (min-width: 1800px) {body {background-size: 55%;}}
+@media (min-width: 2000px) {body {background-size: 50%;}}
+@media (min-width: 2200px) {body {background-size: 40%;}}
+
+#header .col {
+    width: 100%;
+}
+
+#header .container {
+    padding-top: 20px;
+    padding-bottom: 0px;
+    max-width: 500px;
+}
+
+
+#contact .contact-box {
+    background-color: #ffffff;
+    backdrop-filter: blur(1.5rem);
+    border-radius: 10px;
+    padding: 0px 20px 10px;
+    max-width: 700px;
+    margin: 0 auto;
+    height: fit-content;
+}
+
+.btn-general {
+    border: 0;
+    border-radius: 10px;
+    padding: 1em 3em;
+    font-weight: 700;
+    letter-spacing: .1em;
+    background-color: #000000;
+    color: white;
+    height: 40px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+button[type=submit].btn-general:focus,
+button[type=submit].btn-general:hover,
+input[type=submit].btn-general:hover,
+input[type=button].btn-general:hover,
+a.btn-general:hover {
+    color: #ffffff;
+    background-color: #494949;
+}
+
+.alert-tcpa {
+    color: #41464b;
+    background-color: #f8f9fa;
+    border-color: #ced4da;
+}
+.alert-tcpa div small {
+    font-size: .8em;
+}
