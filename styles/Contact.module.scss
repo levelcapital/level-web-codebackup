@@ -23,8 +23,11 @@
         margin-right: 3rem;        
     }
     .contactBtmNote{
-        padding-top: 7rem;
+        padding-top: 5rem;
         text-align: center;
+        @include mobileView{
+            padding-top: 1rem;
+        }
         .badge{
             background: $primary-color;
             padding: 1rem 3.5rem;
@@ -54,6 +57,10 @@
         color: $primary-color;
         padding-top: 1.2rem;
         font-size: 1.8rem;
+        @include mobileView{
+            font-size: 1.6rem;
+            padding-top: .5rem;
+        }
     }
     .phoneNo, .emailId{
         font-size: 2rem;

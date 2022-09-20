@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Header from "../components/Layout/Header/header"
 import Footer from "../components/Layout/Footer/footer"
 import classNames from "classnames";
-import { Col, Row, Container } from "react-bootstrap";
+import { Col, Row, Container, Button } from "react-bootstrap";
 import styles from "../styles/Contact.module.scss";
 import bannerImg from "./../public/assets/images/contact-banner.png"
 import lobbyImg from "./../public/assets/images/level-capital-lobby.png"
@@ -49,9 +49,9 @@ export default function Contact() {
                             </Row>
                             <Row className="justify-content-md-center">
                                 <Col xs={12} lg={8}>
-                                       <div className={styles.contactBtmNote}>
-                                           <span className={styles.badge}>For a listing of key personnel, go to YOUR TEAM page <Link href="/your-team">here.</Link></span>
-                                           <p>Proud members of the NMLS – National Mortgage Licensing System 1916531</p>
+                                       <div className={styles.contactBtmNote}>                                            
+                                            <Button size="lg" href="/your-team" className="lc-primaryBtn" variant="dark">Click here for a list of key personnel</Button>{' '}
+                                           <p className="mt-5">Proud members of the NMLS – National Mortgage Licensing System 1916531</p>
                                         </div> 
                                 </Col>
                             </Row>
