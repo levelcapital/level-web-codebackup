@@ -696,7 +696,10 @@ h5 {
     list-style-type: decimal;
   }
 }
-/* Website Terms of Use Page Styles Starts */
+/* Website Terms of Use Page Styles End */
+.lc-fontMedium{
+  font-size: 2rem!important;
+}
 /* adding email symbol '@' by content code */
 .lc_emailSymbol::before{
   content: "\0040";

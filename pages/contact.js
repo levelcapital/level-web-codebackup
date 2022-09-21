@@ -50,7 +50,7 @@ export default function Contact() {
                             <Row className="justify-content-md-center">
                                 <Col xs={12} lg={8}>
                                        <div className={styles.contactBtmNote}>                                            
-                                            <Button size="lg" href="/your-team" className="lc-primaryBtn" variant="dark">Click here for a list of key personnel</Button>{' '}
+                                            <Button size="lg" href="/your-team" className="lc-primaryBtn lc-fontMedium" variant="dark">Click here for a list of key personnel</Button>{' '}
                                            <p className="mt-5">Proud members of the NMLS – National Mortgage Licensing System 1916531</p>
                                         </div> 
                                 </Col>
