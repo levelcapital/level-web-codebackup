@@ -107,7 +107,7 @@ export default function YourTeam() {
                                 <Col xs={12} md={7} className="pe-md-5 pb-5 pb-md-0">
                                     <div className="pe-md-5">
                                         <h2>MEET THE LEVEL CAPITAL TEAM</h2>
-                                        <p className={styles.lcShortInfo}>Level capital was founded in 2011 by Keith Tibbles, Ernie Gehre, and Brady Yeager. As partners, Tibbles, Gehre, and Yeager have founded several nationally and regionally recognized companies:</p>
+                                        <p className={styles.lcShortInfo}>Level Capital was founded in 2011 by Keith Tibbles, Ernie Gehre, and Brady Yeager. As partners, Tibbles, Gehre, and Yeager have founded several nationally and regionally recognized companies:</p>
                                         <ListGroup variant="flush" className="lcListItems">
                                             <ListGroup.Item>Cobalt Mortgage in 2002 – a premier national mortgage banker</ListGroup.Item>
                                             <ListGroup.Item>CardTapp Inc. in 2012 – a leading mobile technology company</ListGroup.Item>
