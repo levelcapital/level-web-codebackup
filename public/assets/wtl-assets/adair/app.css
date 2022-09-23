@@ -1,0 +1,108 @@
+body {
+    background-color: #245d38;
+    height:100vh; 
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+#app {
+    width: 100%;
+}
+
+h1.display-7 {
+    font-size: calc(1.125rem + 1.5vw);
+    font-weight: 300;
+    line-height: 1.0;
+}
+
+.row .col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 1199.98px) and (max-width: 3000px) {
+    h1.display-7 {
+        font-size: 2.1rem;
+    }
+}
+
+@media (min-width: 1px) {body {background-size: 120%;}}
+@media (min-width: 576px) {body {background-size: 110%;}}
+@media (min-width: 768px) {body {background-size: 110%;}}
+@media (min-width: 992px) {body {background-size: 95%;}}
+@media (min-width: 1200px) {body {background-size: 80%;}}
+@media (min-width: 1400px) {body {background-size: 70%;}}
+@media (min-width: 1600px) {body {background-size: 60%;}}
+@media (min-width: 1800px) {body {background-size: 55%;}}
+@media (min-width: 2000px) {body {background-size: 50%;}}
+@media (min-width: 2200px) {body {background-size: 40%;}}
+
+#header .col {
+    width: 100%;
+}
+
+#header .container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    max-width: 600px;
+}
+
+#header .col .logo-divider {
+    background-color: rgb(255, 255, 255);
+    max-width: 1px;
+    padding: 0px;
+    margin: 0px;
+}
+
+#header .col .level-logo {
+    margin-left: 10px;
+}
+
+
+#contact .contact-box {
+    background: linear-gradient(to right bottom, rgb(218, 218, 218),
+            rgba(255, 255, 255, 0.877));
+    border-radius: 10px;
+    padding: 32px 22px 10px;
+    max-width: 600px;
+    margin: 0 auto;
+    height: fit-content;
+}
+
+
+.btn-adair {
+    border: 2px solid #f7b334;
+    border-radius: 4px;
+    padding: 5px 20px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    background-color: transparent;
+    color: #121618;
+    height: 40px;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+
+button[type=submit].btn-adair:focus,
+button[type=submit].btn-adair:hover,
+input[type=submit].btn-adair:hover,
+input[type=button].btn-adair:hover,
+button.btn-adair:hover {
+    color: #ffffff;
+    background-color: #f7b334;
+    border: none;
+}
+
+.alert-tcpa {
+    color: #41464b;
+    background-color: #ffffff;
+    border-color: #ced4da;
+}
+.alert-tcpa div small {
+    font-size: .8em;
+}

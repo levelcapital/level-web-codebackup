@@ -1,0 +1,114 @@
+body {
+    background-color: #ffffff;
+    height:100vh;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+#app {
+    width: 100%;
+}
+
+.row {
+    align-items: center;
+    justify-content: center;
+}
+
+h1.display-7 {
+    font-size: calc(1.125rem + 1.5vw);
+    font-weight: 300;
+    line-height: 1.0;
+}
+
+@media (min-width: 1199.98px) and (max-width: 3000px) {
+    h1.display-7 {
+        font-size: 2.1rem;
+    }
+}
+
+#header .col {
+    width: 100%;
+}
+
+#header .container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    max-width: 600px;
+}
+
+#header .col .logo-divider {
+    background-color: rgb(75, 75, 75);
+    max-width: 1px;
+    padding: 0px;
+    margin: 0px;
+    height: 65px;
+}
+
+#header .col .level-logo {
+    margin-left: 10px;
+}
+
+
+#contact .contact-box {
+    background-color: #f1f3f5;
+    border-radius: 10px;
+    padding: 32px 22px 10px;
+    max-width: 600px;
+    margin: 0 auto;
+    height: fit-content;
+}
+
+#footer .container {
+    padding: 30px;
+    max-width: 600px;
+}
+
+#footer .col {
+    color: #4e7d90;
+}
+
+.btn-civic {
+    font-family: Josefin Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    font-weight: 400;
+    /* color: #4873a4; color: #000; */
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-color: transparent;
+    border: 2px solid #4873a4;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 0;
+    transition:color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out
+}
+
+button[type=submit].btn-civic:focus {
+    outline: 0;
+    box-shadow:0 0 0 .2rem rgba(72, 115, 164, .5)
+}
+
+button[type=submit].btn-civic:hover,
+input[type=submit].btn-civic:hover,
+input[type=button].btn-civic:hover,
+a.btn-civic:hover {
+    color: #fff;
+    background-color: #4873a4;
+    border-color:#4873a4;
+    text-decoration:none;
+}
+
+.alert-tcpa {
+    color: #41464b;
+    background-color: #ffffff;
+    border-color: #ced4da;
+}
+.alert-tcpa div small {
+    font-size: .8em;
+}

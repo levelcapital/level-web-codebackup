@@ -14,7 +14,7 @@ export default function Header({ children }) {
                 <div className={styles.lcHeroBannerCaption}>
                     <h3>Construction Loans for <br /> Home Builders</h3>
                     <div className={styles.lcButtonRow}>
-                        <Button onClick={() => setModalShow(true)} size="lg" className="lc-primaryBtn text-uppercase" variant="dark">Schedule A Consultation</Button>{' '}
+                        <Button onClick={() => setModalShow(true)} size="lg" className="lc-primaryBtn text-uppercase" variant="dark">REQUEST A CONSULTATION</Button>{' '}
                         <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase mx-4" variant="dark">Apply Now</Button>{' '}
                     </div>
                     <MoreInfoModal

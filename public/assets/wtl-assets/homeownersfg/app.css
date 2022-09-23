@@ -1,0 +1,133 @@
+body {
+    background-color: #ffffff;
+    height:100vh; 
+    /* background-position: 50% 20%;
+    background-repeat: no-repeat;
+    background-attachment:fixed; */
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+#app {
+    width: 100%;
+}
+
+.row {
+    align-items: center;
+    justify-content: center;
+}
+
+h1.display-7 {
+    font-size: calc(1.125rem + 1.5vw);
+    font-weight: 300;
+    line-height: 1.0;
+}
+
+@media (min-width: 1199.98px) and (max-width: 3000px) {
+    h1.display-7 {
+        font-size: 2.1rem;
+    }
+}
+
+/* @media (min-width: 1px) {#app {background-size: 120%;}}
+@media (min-width: 576px) {#app {background-size: 110%;}}
+@media (min-width: 768px) {#app {background-size: 110%;}}
+@media (min-width: 992px) {#app {background-size: 95%;}}
+@media (min-width: 1200px) {#app {background-size: 80%;}}
+@media (min-width: 1400px) {#app {background-size: 70%;}}
+@media (min-width: 1600px) {#app {background-size: 60%;}}
+@media (min-width: 1800px) {#app {background-size: 55%;}}
+@media (min-width: 2000px) {#app {background-size: 50%;}}
+@media (min-width: 2200px) {#app {background-size: 40%;}} */
+
+@media (min-width: 1px) {body {background-size: 120%;}}
+@media (min-width: 576px) {body {background-size: 110%;}}
+@media (min-width: 768px) {body {background-size: 110%;}}
+@media (min-width: 992px) {body {background-size: 95%;}}
+@media (min-width: 1200px) {body {background-size: 80%;}}
+@media (min-width: 1400px) {body {background-size: 70%;}}
+@media (min-width: 1600px) {body {background-size: 60%;}}
+@media (min-width: 1800px) {body {background-size: 55%;}}
+@media (min-width: 2000px) {body {background-size: 50%;}}
+@media (min-width: 2200px) {body {background-size: 40%;}}
+
+#header .col {
+    width: 100%;
+}
+
+#header .container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    max-width: 600px;
+}
+
+#header .col .logo-divider {
+    background-color: rgb(75, 75, 75);
+    max-width: 1px;
+    padding: 0px;
+    margin: 0px;
+    height: 65px;
+}
+
+#header .col .level-logo {
+    margin-left: 10px;
+}
+
+
+#contact .contact-box {
+    /* background-color: #ddddddef; */
+    /* background: linear-gradient(to right bottom, rgb(212, 212, 212),
+            rgba(243, 243, 243, 0.877)); */
+    background-color: #d9e3eb;
+    /* backdrop-filter: blur(1.5rem); */
+    border-radius: 10px;
+    padding: 32px 22px 10px;
+    max-width: 600px;
+    margin: 0 auto;
+    height: fit-content;
+}
+
+#footer .container {
+    /* background-color: #0c3258; */
+    padding: 30px;
+    max-width: 600px;
+}
+
+#footer .col {
+    color: #4e7d90;
+}
+
+.btn-homeowners {
+    border: 0;
+    padding: 1em 3em;
+    font-weight: 700;
+    letter-spacing: .1em;
+    background-color: #134b86;
+    color: white;
+    height: 40px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+button[type=submit].btn-homeowners:focus,
+button[type=submit].btn-homeowners:hover,
+input[type=submit].btn-homeowners:hover,
+input[type=button].btn-homeowners:hover,
+a.btn-homeowners:hover {
+    color: #ffffff;
+    background-color: #50759c;
+}
+
+.alert-tcpa {
+    color: #41464b;
+    background-color: #ffffff;
+    border-color: #ced4da;
+}
+.alert-tcpa div small {
+    font-size: .8em;
+}
