@@ -7,9 +7,10 @@ import Footer from '../components/Layout/Footer/footer';
 import bannerImg from "./../public/assets/images/hero-banner.png"
 import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm';
 import { Container, Col, Row, Tabs, Tab, TabContainer, Button } from "react-bootstrap";
-
+import dynamic from 'next/dynamic'
 
 export default function Home() {
+  const Tabs = dynamic(import('react-bootstrap').then(mod => mod.Tabs), { ssr: false }) // disable ssr
   return (
     <div className={styles.container}>
       <Head>

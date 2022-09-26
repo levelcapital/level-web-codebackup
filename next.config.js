@@ -8,8 +8,8 @@ const nextConfig = {
           destination: '/Web-to-Lead/adair/index.html',
         },
         {
-          source: '/civic-dev',
-          destination: '/Web-to-Lead/civic-dev/index.html',
+          source: '/civic',
+          destination: '/Web-to-Lead/civic/index.html',
         },
         {
           source: '/homeownersfg',
@@ -24,8 +24,8 @@ const nextConfig = {
           destination: '/Web-to-Lead/movementmortgage/index.html',
         },
         {
-          source: '/summit-referral-dev',
-          destination: '/Web-to-Lead/summit-referral-dev/index.html',
+          source: '/summit-referral',
+          destination: '/Web-to-Lead/summit-referral/index.html',
         },
         {
           source: '/wade',

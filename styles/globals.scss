@@ -135,7 +135,7 @@ h5 {
         padding-right: 2rem;
         position: relative;
         font-size: 1.6rem;
-        &.active-link{
+        &.active-link {
           text-decoration: underline;
           color: $light-gray;
         }
@@ -189,14 +189,14 @@ h5 {
     img {
       @include ipadView {
         width: 8rem !important;
-        height: 3.6rem!important;
+        height: 3.6rem !important;
         margin-left: 1.5rem !important;
       }
     }
   }
   .navbar-nav {
     @include ipadView {
-      margin-top:1rem;
+      margin-top: 1rem;
     }
     .nav-link {
       color: $secondary-color;
@@ -274,7 +274,7 @@ h5 {
     padding: 0.5rem 2rem;
     font-size: 1.4rem;
   }
-  @include xSmallMobileView{
+  @include xSmallMobileView {
     padding: 0.3rem 1rem;
     font-size: 1.3rem;
   }
@@ -369,7 +369,7 @@ h5 {
 /* Tabs styles end */
 /* Consultation Form Styles Starts */
 .lcConsultationFormContainer {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.8);
   box-shadow: 0 4px 2px rgba(174, 174, 174, 0.2);
   width: 100%;
   border-radius: 0.6rem;
@@ -383,16 +383,34 @@ h5 {
     padding: 1.5rem;
     margin: 0.2rem;
     text-align: center;
-    @media only screen and (max-width:616px){
+    @media only screen and (max-width: 616px) {
       text-align: left;
       font-size: 2.3rem;
+    }
+    @media only screen and (max-width: 419px) {
+      font-size: 2rem;
+      max-width: 65%;
     }
   }
   .lcConsultationForm {
     padding: 0 2rem;
     margin: 1.5rem 0 2.5rem;
-    @include xSmallMobileView{
-      padding:0 .7rem;
+    @include xSmallMobileView {
+      padding: 0 0.7rem;
+    }
+    .lcFormRow {
+      margin-bottom: 1.5rem;
+      .invalid-feedback {
+        font-size: 1.4rem;
+      }
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type=number] {
+        -moz-appearance: textfield;
+      }
     }
     .form-label {
       font-size: 1.7rem;
@@ -403,11 +421,16 @@ h5 {
     .form-select {
       padding: 0.8rem;
       font-size: 1.6rem;
-      margin: 0 0 1rem;
       &:focus {
-        box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.25);
+        box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.25);
         border-color: $primary-color;
       }
+    }
+    &.was-validated .form-control:valid,
+    &.form-control.is-valid,
+    &.was-validated .form-select:valid:not([multiple]):not([size]) {
+      background-image: none;
+      border-color: transparent;
     }
     .btn-dark {
       text-transform: uppercase;
@@ -420,6 +443,20 @@ h5 {
   }
 }
 /* Custom Date Picker Style Starts */
+.react-datepicker__input-container{
+  &::before{
+    content: "";
+    background:url(../public/assets/images/date.png) no-repeat;
+    display: inline-block;
+    width:2.4rem;
+    height: 2.4rem;
+    position: absolute;
+    top:10px;
+    right:7px;
+    z-index: 1;
+    opacity: .7;
+  }
+}
 .react-datepicker.lcDatePicker {
   font-size: 1.4rem;
   font-family: $font-regular;
@@ -458,7 +495,7 @@ h5 {
 /* Section Spacer */
 .lcSectionSpacer {
   padding: 7rem 0;
-  @include ipadView{
+  @include ipadView {
     padding: 4rem 0;
   }
 }
@@ -697,10 +734,10 @@ h5 {
   }
 }
 /* Website Terms of Use Page Styles End */
-.lc-fontMedium{
-  font-size: 2rem!important;
+.lc-fontMedium {
+  font-size: 2rem !important;
 }
 /* adding email symbol '@' by content code */
-.lc_emailSymbol::before{
+.lc_emailSymbol::before {
   content: "\0040";
 }
