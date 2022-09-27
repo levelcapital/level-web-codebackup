@@ -33,7 +33,7 @@ const nextConfig = {
         },
         {
           source: '/referral-program',
-          destination: '/',
+          destination: '/index.js',
         },
       ]
     },
