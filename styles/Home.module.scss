@@ -84,7 +84,15 @@
     -ms-transform: rotate(20deg);  
         transform: rotate(20deg);
         @media only screen and(max-width:616px){
-            right:6px;
+            right:0px;
+            top:-3rem;
+        }
+        img{
+            @media only screen and(max-width:616px) {
+                width:7.5rem!important;
+                height:7.5rem!important;
+                min-width: auto!important;
+            }
         }
 }
 .lcWelcomeSection {
@@ -337,6 +345,9 @@
     right: 0;
     bottom: 0;
     margin: auto;
+    @include mobileView{
+        bottom: -5rem;
+    }
 }
 .animated {
 	-webkit-animation-duration: 2s;

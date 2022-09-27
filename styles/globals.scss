@@ -188,8 +188,8 @@ h5 {
     }
     img {
       @include ipadView {
-        width: 8rem !important;
-        height: 3.6rem !important;
+        width: auto !important;
+        height: auto !important;
         margin-left: 1.5rem !important;
       }
     }
@@ -386,11 +386,7 @@ h5 {
     @media only screen and (max-width: 616px) {
       text-align: left;
       font-size: 2.3rem;
-    }
-    @media only screen and (max-width: 419px) {
-      font-size: 2rem;
-      max-width: 65%;
-    }
+    }   
   }
   .lcConsultationForm {
     padding: 0 2rem;
@@ -408,7 +404,7 @@ h5 {
         -webkit-appearance: none;
         margin: 0;
       }
-      input[type=number] {
+      input[type="number"] {
         -moz-appearance: textfield;
       }
     }
@@ -443,24 +439,24 @@ h5 {
   }
 }
 /* Custom Date Picker Style Starts */
-.react-datepicker__input-container{
-  &::before{
+.react-datepicker__input-container {
+  &::before {
     content: "";
-    background:url(../public/assets/images/date.png) no-repeat;
+    background: url(../public/assets/images/date.png) no-repeat;
     display: inline-block;
-    width:2.4rem;
+    width: 2.4rem;
     height: 2.4rem;
     position: absolute;
-    top:1rem;
-    right:.7rem;
+    top: 1rem;
+    right: 0.7rem;
     z-index: 1;
-    opacity: .7;
-    @media only screen and (max-width:399px){
-      width:1.5rem;
-      height:1.5rem;
+    opacity: 0.7;
+    @media only screen and (max-width: 399px) {
+      width: 1.5rem;
+      height: 1.5rem;
       background-size: 100%;
-      top:1.5rem;
-      right:.3rem
+      top: 1.5rem;
+      right: 0.3rem;
     }
   }
 }
@@ -747,4 +743,19 @@ h5 {
 /* adding email symbol '@' by content code */
 .lc_emailSymbol::before {
   content: "\0040";
+}
+/* Custom 404 Page Styles Starts */
+.custom404 {
+  min-height: calc(100vh - 397px);
+  h2 {
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    label {
+      background: $primary-color;
+      padding: 0.5rem 1.5rem;
+      color: $secondary-color;
+      margin-right: 1rem;
+      font-size: 3rem;
+    }
+  }
 }

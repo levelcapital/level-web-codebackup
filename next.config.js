@@ -31,6 +31,10 @@ const nextConfig = {
           source: '/wade',
           destination: '/Web-to-Lead/wade/index.html',
         },
+        {
+          source: '/referral-program',
+          destination: '/',
+        },
       ]
     },
   }
