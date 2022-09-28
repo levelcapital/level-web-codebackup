@@ -140,8 +140,22 @@
 		"cell":"",
         "category":"Executive"
     },
-	{
+    {
         "orderId": "11",
+		"name": "Jill Duke",
+        "designation":"SVP Secondary Marketing & Investor Relations",
+        "photo":"avatar.jpg",
+        "description":["Jill Duke has 20 years’ experience mortgage lending in Correspondent, Wholesale and Retail Channels. Throughout her career in mortgage lending, she has lead teams in Operations, Risk, Quality Control, Post Closing and Product Development for Regional and National Banks as well as National Non-Bank Mortgage Lenders. She has spent the last 3 years in new construction and renovation lending.","Jill grew up in Peoria, Illinois and currently resides in the Dallas-Fort Worth area. Outside of business, she loves to spend time with her family, friends, and German Shorthaired Pointer."],
+        "email":"",
+        "emailName": "",
+        "emailDomain":"", 
+        "emailMask":"",
+		"phone": "",
+		"cell":"",
+        "category":"Executive"
+    },
+	{
+        "orderId": "12",
 		"name": "Isaac Stocks",
         "designation":"Advisor",
         "photo":"IsaacStocks.jpg",
@@ -155,7 +169,7 @@
         "category":"Executive"
     },
 	{
-        "orderId": "12",
+        "orderId": "13",
 		"name": "Tom Young",
         "designation":"Advisor",
         "photo":"TomYoung.jpg",
@@ -169,7 +183,7 @@
         "category":"Executive"
     },
 	{
-        "orderId": "13",
+        "orderId": "14",
 		"name": "Jason Zwicker",
         "designation":"Sales/Portfolio Manager",
         "photo":"JasonZwicker.jpg",
@@ -183,7 +197,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "14",
+        "orderId": "15",
 		"name": "Ryan Leopold",
         "designation":"Portfolio Manager",
         "photo":"RyanLeopold.jpg",
@@ -197,7 +211,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "15",
+        "orderId": "16",
 		"name": "Dean Mix",
         "designation":"Portfolio Manager",
         "photo":"DeanMix.jpg",
@@ -211,7 +225,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "16",
+        "orderId": "17",
 		"name": "Eric Miller",
         "designation":"Portfolio Manager",
         "photo":"EricMiller.jpg",
@@ -225,7 +239,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "17",
+        "orderId": "18",
 		"name": "Anthony Ewing",
         "designation":"Wholesale Sales Manager",
         "photo":"AnthonyEwing.jpg",
@@ -239,7 +253,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "18",
+        "orderId": "19",
 		"name": "Dylan Pruitt",
         "designation":"Wholesale Portfolio Manager",
         "photo":"DylanPruitt.jpg",
@@ -253,7 +267,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "19",
+        "orderId": "20",
 		"name": "Nate Barbee",
         "designation":"Wholesale Portfolio Manager",
         "photo":"NateBarbee.jpg",
@@ -267,7 +281,7 @@
         "category":"Sales"
     },
     {
-        "orderId": "20",
+        "orderId": "21",
 		"name": "Rileigh Hamilton",
         "designation":"Production Assistant Manager",
         "photo":"RileighHamilton.jpg",
@@ -281,7 +295,7 @@
         "category":"Sales"
     },
 	{
-        "orderId": "21",
+        "orderId": "22",
 		"name": "Heather Harrison",
         "designation":"Production Assistant",
         "photo":"HeatherHarrison.jpg",
@@ -295,7 +309,7 @@
         "category":"Sales"
     },
     {
-        "orderId": "22",
+        "orderId": "23",
 		"name": "Alex Ruane",
         "designation":"Production Assistant",
         "photo":"avatar.jpg",
