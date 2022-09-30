@@ -46,7 +46,7 @@
       <div id="contact" class="row">
         <div class="col p-0">
           <form id="contact-form" action=https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8 method="POST">
-            <input type=hidden name='captcha_settings' value='{"keyname":"reCAPTCHAv2","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'>
+            <input type=hidden name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'>
             <input type="hidden" id="oid" name="oid" value="00D3F000000rHGX">
             <!-- UAT 00D3F000000rHGX -->
             <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
@@ -221,7 +221,7 @@
                     </div>
                   </div>
                   <div class="mb-3 mt-5">
-                    <div id="recaptcha" class="g-recaptcha" data-sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" data-callback="captcha_filled" data-expired-callback="captcha_expired"></div>
+                      <div id="recaptcha" class="g-recaptcha" data-sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" data-callback="captcha_filled" data-expired-callback="captcha_expired"></div>
                     <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="">
                   </div>
                   <div class="mb-3 text-center">
@@ -245,6 +245,7 @@
           document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems);
         }
       }
+      
       setInterval(timestamp, 500);
     </script>
     <script src=https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js></script>
