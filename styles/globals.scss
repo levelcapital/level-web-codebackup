@@ -759,3 +759,30 @@ h5 {
     }
   }
 }
+/* Global Page Loader Styles Starts */
+.lc-spinner-wrapper{
+  position: fixed;
+  z-index: 9999;
+  top: 50%;
+  left: 50%;
+  background-color: rgba(0,0,0,.5);
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  .spinner{
+    background:$secondary-color;
+    padding:1rem;
+    &::before{
+      content: "";
+      background: url(../public/assets/images/LC.gif) no-repeat;      
+      width:12rem;
+      height:12rem;
+      display: block;
+      background-size: 100%;
+    }
+  }
+}
+/* Global Page Loader Styles End */
