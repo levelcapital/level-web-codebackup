@@ -242,15 +242,15 @@ export default function ConsultationForm() {
 
             <input type="hidden" name="debug" value="1" ></input>                            
             <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
-            <label for="first_name">First Name</label><input  id="first_name" maxlength="40" name="first_name" size="20" type="text" /><br />
+            <label htmlFor="first_name">First Name</label><input  id="first_name" maxlength="40" name="first_name" size="20" type="text" /><br />
 
-            <label for="last_name">Last Name</label><input  id="last_name" maxlength="80" name="last_name" size="20" type="text" /><br />
+            <label htmlFor="last_name">Last Name</label><input  id="last_name" maxlength="80" name="last_name" size="20" type="text" /><br />
 
-            <label for="email">Email</label><input  id="email" maxlength="80" name="email" size="20" type="text" /><br />
+            <label htmlFor="email">Email</label><input  id="email" maxlength="80" name="email" size="20" type="text" /><br />
 
-            <label for="phone">Phone</label><input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br />
+            <label htmlFor="phone">Phone</label><input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br />
 
-            <label for="company">Company</label><input  id="company" maxlength="40" name="company" size="20" type="text" /><br />
+            <label htmlFor="company">Company</label><input  id="company" maxlength="40" name="company" size="20" type="text" /><br />
 
             Site State:<select  id="00N2E00000JAJNh" name="00N2E00000JAJNh" title="Site State"><option value="">--None--</option><option value="AL">AL</option>
             <option value="AK">AK</option>
@@ -307,7 +307,7 @@ export default function ConsultationForm() {
 
             Potential Funding Date:<span class="dateInput dateOnlyInput"><input  id="00N2E00000J9pb2" name="00N2E00000J9pb2" size="12" type="text" /></span><br />
 
-            <label for="description">Description</label><textarea name="description"></textarea><br />
+            <label htmlFor="description">Description</label><textarea name="description"></textarea><br />
 
             <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange}/>
             <input type="submit" name="submit" />
