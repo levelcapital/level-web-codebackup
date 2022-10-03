@@ -42,14 +42,14 @@ validate.addField('#referral-first-name', [
     .addField('#referral-last-name', [
         { rule: 'required', errorMessage: ' ' },
         { rule: 'maxLength', value: 255 }])
-    .addField('#referral-nmls', [
-        { rule: 'required', errorMessage: ' ' },
-        { rule: 'number', errorMessage: 'NMLS is invalid' },
-        { rule: 'maxLength', value: 12 }])
-    .addField('#referral-email', [
-        { rule: 'required', errorMessage: ' ' },
-        { rule: 'email', errorMessage: 'Email is invalid' },
-        { rule: 'maxLength', value: 80 }])
+    // .addField('#referral-nmls', [
+    //     { rule: 'required', errorMessage: ' ' },
+    //     { rule: 'number', errorMessage: 'NMLS is invalid' },
+    //     { rule: 'maxLength', value: 12 }])
+    // .addField('#referral-email', [
+    //     { rule: 'required', errorMessage: ' ' },
+    //     { rule: 'email', errorMessage: 'Email is invalid' },
+    //     { rule: 'maxLength', value: 80 }])
     // .addField('#referral-phone', [
     //     { rule: 'maxLength', value: 40 },
     //     { rule: 'customRegexp', value: /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/, errorMessage: 'Phone number is invalid' }])
