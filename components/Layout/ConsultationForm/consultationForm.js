@@ -242,15 +242,15 @@ export default function ConsultationForm() {
 
             <input type="hidden" name="debug" value="1" ></input>                            
             <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
-            <label htmlFor="first_name">First Name</label><input  id="first_name" maxlength="40" name="first_name" size="20" type="text" /><br />
+            <label htmlFor="first_name">First Name</label><input  id="first_name" maxLength="40" name="first_name" size="20" type="text" /><br />
 
-            <label htmlFor="last_name">Last Name</label><input  id="last_name" maxlength="80" name="last_name" size="20" type="text" /><br />
+            <label htmlFor="last_name">Last Name</label><input  id="last_name" maxLength="80" name="last_name" size="20" type="text" /><br />
 
-            <label htmlFor="email">Email</label><input  id="email" maxlength="80" name="email" size="20" type="text" /><br />
+            <label htmlFor="email">Email</label><input  id="email" maxLength="80" name="email" size="20" type="text" /><br />
 
-            <label htmlFor="phone">Phone</label><input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br />
+            <label htmlFor="phone">Phone</label><input  id="phone" maxLength="40" name="phone" size="20" type="text" /><br />
 
-            <label htmlFor="company">Company</label><input  id="company" maxlength="40" name="company" size="20" type="text" /><br />
+            <label htmlFor="company">Company</label><input  id="company" maxLength="40" name="company" size="20" type="text" /><br />
 
             Site State:<select  id="00N2E00000JAJNh" name="00N2E00000JAJNh" title="Site State"><option value="">--None--</option><option value="AL">AL</option>
             <option value="AK">AK</option>
@@ -305,7 +305,7 @@ export default function ConsultationForm() {
             <option value="WY">WY</option>
             </select><br />
 
-            Potential Funding Date:<span class="dateInput dateOnlyInput"><input  id="00N2E00000J9pb2" name="00N2E00000J9pb2" size="12" type="text" /></span><br />
+            Potential Funding Date:<span className="dateInput dateOnlyInput"><input  id="00N2E00000J9pb2" name="00N2E00000J9pb2" size="12" type="text" /></span><br />
 
             <label htmlFor="description">Description</label><textarea name="description"></textarea><br />
 
