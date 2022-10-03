@@ -1,27 +1,100 @@
 import { Col, Row, Form, Button } from "react-bootstrap";
 import React, { useState } from "react";
 import DatePicker from "react-datepicker";
+import ReCAPTCHA from "react-google-recaptcha";
 import "react-datepicker/dist/react-datepicker.css";
+
 
 export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
+    const recaptchaRef = React.createRef();
 
-    const handleSubmit = (event) => {
+    // const handleSubmit = (event) => {
+    //     event.preventDefault();
+    //     // Execute the reCAPTCHA when the form is submitted
+    //     recaptchaRef.current.execute();
+    //   };
+      
+    const onReCAPTCHAChange = (captchaCode) => {
+        // If the reCAPTCHA code is null or undefined indicating that
+        // the reCAPTCHA was expired then return early
+        if(!captchaCode) {
+            return;
+        }
+        // Else reCAPTCHA was executed successfully so proceed with the 
+        // alert
+        alert(`Hey, test`);
+        // Reset the reCAPTCHA so that it can be executed again if user 
+        // submits another email.
+        recaptchaRef.current.reset();
+    }
+      
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
         const form = event.currentTarget;
         if (form.checkValidity() === false) {
-            event.preventDefault();
             event.stopPropagation();
+        }else{
+            event.stopPropagation();
+            recaptchaRef.current.execute();
+            document.getElementsByTagName("form").submit();
+
+            // // Get data from the form.
+            // const data = {
+            //     firstName: event.target.firstName.value,
+            //     lastName: event.target.lastName.value,
+            //     email: event.target.email.value,
+            //     phone: event.target.phone.value,
+            //     company: event.target.company.value,
+            //     //closeIn: event.target.closeIn.value,
+            //     state: event.target.state.value,
+            //     oid: event.target.oid.value,
+            //     recordType: event.target.recordType.value
+            // }
+        
+            // // Send the data to the server in JSON format.
+            // const JSONdata = JSON.stringify(data)
+        
+            // // API endpoint where we send form data.
+            // const endpoint = 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8'
+        
+            // // Form the request for sending data to the server.
+            // const options = {
+            //     // The method is POST because we are sending data.
+            //     method: 'POST',
+            //     // Tell the server we're sending JSON.
+            //     headers: {
+            //     'Content-Type': 'application/json',
+            //     },
+            //     // Body of the request is the JSON data we created above.
+            //     body: JSONdata,
+            // }
+        
+            // // Send the form data to our forms API on Vercel and get a response.
+            // const response = await fetch(endpoint, options)
+        
+            // // Get the response data from server as JSON.
+            // // If server returns the name submitted, that means the form works.
+            // const result = await response.json()
+            // alert(`Is this your full name: ${result.data}`)
+
+
         }
 
-        setValidated(true);
+        //setValidated(true);
     };
 
     return (
         <section className="lcConsultationFormContainer order-md-1">
             <h4>Request a Consultation</h4>
-            <Form noValidate validated={validated} onSubmit={handleSubmit} className="lcConsultationForm">
+            <button onClick={handleSubmit}>CLick</button>
+            {/* <Form method="POST" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" noValidate validated={validated} className="lcConsultationForm">
+                <input type="hidden" id="oid" name="oid" value="00D3F000000rHGX" />
+                <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU" />
                 <Row className="lcFormRow">
                     <Form.Group as={Col} controlId="firstName">
                         <Form.Label>First Name</Form.Label>
@@ -40,14 +113,14 @@ export default function ConsultationForm() {
                 </Row>
 
                 <Row className="lcFormRow">
-                    <Form.Group as={Col} controlId="formGridEmail">
+                    <Form.Group as={Col} controlId="email">
                         <Form.Label>Email Address</Form.Label>
                         <Form.Control type="email" placeholder="Email Address *" required />
                         <Form.Control.Feedback type="invalid">
                             Please provide valid email.
                         </Form.Control.Feedback>
                     </Form.Group>
-                    <Form.Group as={Col} controlId="formGridPassword">
+                    <Form.Group as={Col} controlId="phone">
                         <Form.Label>Phone Number</Form.Label>
                         <Form.Control type="number" placeholder="Phone Number *" required />
                         <Form.Control.Feedback type="invalid">
@@ -82,7 +155,7 @@ export default function ConsultationForm() {
 
                     </Form.Group>
 
-                    <Form.Group as={Col} controlId="formGridState">
+                    <Form.Group as={Col} controlId="state">
                         <Form.Label>State</Form.Label>
                         <Form.Select defaultValue="State">
                             <option>State</option>
@@ -158,7 +231,90 @@ export default function ConsultationForm() {
                         </Button>
                     </Form.Group>
                 </Row>
-            </Form>
+            </Form> */}
+
+        <form action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+
+            <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' />
+            <input type="hidden" name="oid" value="00D3F000000rHGX" />
+            <input type="hidden" name="retURL" value="http://" />
+
+
+            <input type="hidden" name="debug" value="1" ></input>                            
+            <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
+            <label for="first_name">First Name</label><input  id="first_name" maxlength="40" name="first_name" size="20" type="text" /><br />
+
+            <label for="last_name">Last Name</label><input  id="last_name" maxlength="80" name="last_name" size="20" type="text" /><br />
+
+            <label for="email">Email</label><input  id="email" maxlength="80" name="email" size="20" type="text" /><br />
+
+            <label for="phone">Phone</label><input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br />
+
+            <label for="company">Company</label><input  id="company" maxlength="40" name="company" size="20" type="text" /><br />
+
+            Site State:<select  id="00N2E00000JAJNh" name="00N2E00000JAJNh" title="Site State"><option value="">--None--</option><option value="AL">AL</option>
+            <option value="AK">AK</option>
+            <option value="AZ">AZ</option>
+            <option value="AR">AR</option>
+            <option value="CA">CA</option>
+            <option value="CO">CO</option>
+            <option value="CT">CT</option>
+            <option value="DE">DE</option>
+            <option value="DC">DC</option>
+            <option value="FL">FL</option>
+            <option value="GA">GA</option>
+            <option value="HI">HI</option>
+            <option value="ID">ID</option>
+            <option value="IL">IL</option>
+            <option value="IN">IN</option>
+            <option value="IA">IA</option>
+            <option value="KS">KS</option>
+            <option value="KY">KY</option>
+            <option value="LA">LA</option>
+            <option value="ME">ME</option>
+            <option value="MD">MD</option>
+            <option value="MA">MA</option>
+            <option value="MI">MI</option>
+            <option value="MN">MN</option>
+            <option value="MS">MS</option>
+            <option value="MO">MO</option>
+            <option value="MT">MT</option>
+            <option value="NE">NE</option>
+            <option value="NV">NV</option>
+            <option value="NH">NH</option>
+            <option value="NJ">NJ</option>
+            <option value="NM">NM</option>
+            <option value="NY">NY</option>
+            <option value="NC">NC</option>
+            <option value="ND">ND</option>
+            <option value="OH">OH</option>
+            <option value="OK">OK</option>
+            <option value="OR">OR</option>
+            <option value="PA">PA</option>
+            <option value="RI">RI</option>
+            <option value="SC">SC</option>
+            <option value="SD">SD</option>
+            <option value="TN">TN</option>
+            <option value="TX">TX</option>
+            <option value="UT">UT</option>
+            <option value="VT">VT</option>
+            <option value="VA">VA</option>
+            <option value="WA">WA</option>
+            <option value="WV">WV</option>
+            <option value="WI">WI</option>
+            <option value="WY">WY</option>
+            </select><br />
+
+            Potential Funding Date:<span class="dateInput dateOnlyInput"><input  id="00N2E00000J9pb2" name="00N2E00000J9pb2" size="12" type="text" /></span><br />
+
+            <label for="description">Description</label><textarea name="description"></textarea><br />
+
+            <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange}/>
+            <input type="submit" name="submit" />
+
+        </form>
+
+
         </section>
     );
 }
