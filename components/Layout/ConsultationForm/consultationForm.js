@@ -240,8 +240,8 @@ export default function ConsultationForm() {
             <input type="hidden" name="retURL" value="http://" />
 
 
-            <input type="hidden" name="debug" value="1" ></input>                            
-            <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
+            <input type="hidden" name="debug" value="1" />                            
+            <input type="hidden" name="debugEmail" value="shrivaths.kulkarni@levelcapital.com" />
             <label htmlFor="first_name">First Name</label><input  id="first_name" maxLength="40" name="first_name" size="20" type="text" /><br />
 
             <label htmlFor="last_name">Last Name</label><input  id="last_name" maxLength="80" name="last_name" size="20" type="text" /><br />
