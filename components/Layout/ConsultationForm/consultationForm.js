@@ -314,7 +314,7 @@ export default function ConsultationForm() {
             Potential Funding Date:<span className="dateInput dateOnlyInput"><input  id="00N2E00000J9pb2" name="00N2E00000J9pb2" size="12" type="text" /></span><br />
 
             <label htmlFor="description">Description</label><textarea name="description"></textarea><br />
-            <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value=""></input>
+            <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="1"></input>
             <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange} verifyCallback={verifyCallback}/>
             <input type="submit" name="submit" />
 
