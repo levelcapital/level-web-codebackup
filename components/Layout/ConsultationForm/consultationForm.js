@@ -17,7 +17,7 @@ export default function ConsultationForm() {
     //     recaptchaRef.current.execute();
     //   };
 
-    const verifyCallback = (recaptchaToken) {
+    const verifyCallback = (recaptchaToken) => {
         // Here you will get the final recaptchaToken!!!  
         document.getElementById('recaptcha_filled').value = "1";
         
