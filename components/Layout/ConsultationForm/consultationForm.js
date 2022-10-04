@@ -1,7 +1,7 @@
 import { Col, Row, Form, Button } from "react-bootstrap";
 import React, { useState } from "react";
 import DatePicker from "react-datepicker";
-import ReCAPTCHA from "react-google-recaptcha";
+//import ReCAPTCHA from "react-google-recaptcha";
 import "react-datepicker/dist/react-datepicker.css";
 
 
@@ -9,7 +9,7 @@ export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
-    const recaptchaRef = React.createRef();
+    //const recaptchaRef = React.createRef();
 
     // const handleSubmit = (event) => {
     //     event.preventDefault();
@@ -17,19 +17,19 @@ export default function ConsultationForm() {
     //     recaptchaRef.current.execute();
     //   };
       
-    const onReCAPTCHAChange = (captchaCode) => {
-        // If the reCAPTCHA code is null or undefined indicating that
-        // the reCAPTCHA was expired then return early
-        if(!captchaCode) {
-            return;
-        }
-        // Else reCAPTCHA was executed successfully so proceed with the 
-        // alert
-        alert(`Hey, test`);
-        // Reset the reCAPTCHA so that it can be executed again if user 
-        // submits another email.
-        recaptchaRef.current.reset();
-    }
+    // const onReCAPTCHAChange = (captchaCode) => {
+    //     // If the reCAPTCHA code is null or undefined indicating that
+    //     // the reCAPTCHA was expired then return early
+    //     if(!captchaCode) {
+    //         return;
+    //     }
+    //     // Else reCAPTCHA was executed successfully so proceed with the 
+    //     // alert
+    //     alert(`Hey, test`);
+    //     // Reset the reCAPTCHA so that it can be executed again if user 
+    //     // submits another email.
+    //     recaptchaRef.current.reset();
+    // }
       
 
     const handleSubmit = async (event) => {
@@ -40,7 +40,7 @@ export default function ConsultationForm() {
             event.stopPropagation();
         }else{
             event.stopPropagation();
-            recaptchaRef.current.execute();
+            //recaptchaRef.current.execute();
             document.getElementsByTagName("form").submit();
 
             // // Get data from the form.
@@ -235,7 +235,7 @@ export default function ConsultationForm() {
 
         <form action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
 
-            <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' />
+            {/* <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' /> */}
             <input type="hidden" name="oid" value="00D3F000000rHGX" />
             <input type="hidden" name="retURL" value="http://" />
 
@@ -309,7 +309,7 @@ export default function ConsultationForm() {
 
             <label htmlFor="description">Description</label><textarea name="description"></textarea><br />
 
-            <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange}/>
+            {/* <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange}/> */}
             <input type="submit" name="submit" />
 
         </form>
