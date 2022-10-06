@@ -445,9 +445,9 @@ h5 {
         border-color: $primary-color;
       }
     }
-    .was-validated .form-control:valid,
+    &.was-validated .form-control:valid,
     .form-control.is-valid,
-    .was-validated .form-select:valid:not([multiple]):not([size]) {
+    &.was-validated .form-select:valid:not([multiple]):not([size]) {
       background-image: none;
       border-color: transparent;
     }
