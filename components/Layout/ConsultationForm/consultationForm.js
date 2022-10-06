@@ -48,7 +48,7 @@ export default function ConsultationForm() {
             event.preventDefault();
         } else {
             event.stopPropagation();         
-            recaptchaRef.current.execute();
+           // recaptchaRef.current.execute();
             document.getElementsByTagName("form").submit();
 
             // // Get data from the form.
@@ -340,10 +340,11 @@ export default function ConsultationForm() {
                     </Col>
                 </Row>
                 <Row className="lcFormRow align-items-center">
-                    <Col>
+                    {/* <Col>
                         <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="1"></input>
                         <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange} verifyCallback={verifyCallback} />
-                    </Col>
+                    </Col> */}
+                    <Col>&nbsp;</Col>
                     <Col>
                         <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
                     </Col>
