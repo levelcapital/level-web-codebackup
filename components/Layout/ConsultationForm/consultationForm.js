@@ -244,7 +244,7 @@ export default function ConsultationForm() {
                 <Col>
                     {/* <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' /> */}
                     <input type="hidden" name="oid" value="00D3F000000rHGX" />
-                    <input type="hidden" id="retURL" name="retURL" value="" />                    
+                    <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" />                    
                     <input type="hidden" name="debug" value="1" />                            
                     <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
                 </Col>
