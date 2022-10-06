@@ -9,6 +9,7 @@ export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
+  
     //const recaptchaRef = React.createRef();
 
     // const handleSubmit = (event) => {
@@ -20,13 +21,13 @@ export default function ConsultationForm() {
     const verifyCallback = (recaptchaToken) => {
         // Here you will get the final recaptchaToken!!!  
         document.getElementById('recaptcha_filled').value = "1";
-        
+
     }
-      
+
     const onReCAPTCHAChange = (captchaCode) => {
         // If the reCAPTCHA code is null or undefined indicating that
         // the reCAPTCHA was expired then return early
-        if(!captchaCode) {
+        if (!captchaCode) {
             return;
         }
         // Else reCAPTCHA was executed successfully so proceed with the 
@@ -36,7 +37,7 @@ export default function ConsultationForm() {
         // submits another email.
         recaptchaRef.current.reset();
     }
-      
+
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -44,8 +45,9 @@ export default function ConsultationForm() {
         const form = event.currentTarget;
         if (form.checkValidity() === false) {
             event.stopPropagation();
-        }else{
-            event.stopPropagation();
+            event.preventDefault();
+        } else {
+            event.stopPropagation();         
             recaptchaRef.current.execute();
             document.getElementsByTagName("form").submit();
 
@@ -61,13 +63,13 @@ export default function ConsultationForm() {
             //     oid: event.target.oid.value,
             //     recordType: event.target.recordType.value
             // }
-        
+
             // // Send the data to the server in JSON format.
             // const JSONdata = JSON.stringify(data)
-        
+
             // // API endpoint where we send form data.
             // const endpoint = 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8'
-        
+
             // // Form the request for sending data to the server.
             // const options = {
             //     // The method is POST because we are sending data.
@@ -79,10 +81,10 @@ export default function ConsultationForm() {
             //     // Body of the request is the JSON data we created above.
             //     body: JSONdata,
             // }
-        
+
             // // Send the form data to our forms API on Vercel and get a response.
             // const response = await fetch(endpoint, options)
-        
+
             // // Get the response data from server as JSON.
             // // If server returns the name submitted, that means the form works.
             // const result = await response.json()
@@ -97,7 +99,6 @@ export default function ConsultationForm() {
     return (
         <section className="lcConsultationFormContainer order-md-1">
             <h4>Request a Consultation</h4>
-            <button onClick={handleSubmit}>CLick</button>
             {/* <Form method="POST" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" noValidate validated={validated} className="lcConsultationForm">
                 <input type="hidden" id="oid" name="oid" value="00D3F000000rHGX" />
                 <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU" />
@@ -238,87 +239,119 @@ export default function ConsultationForm() {
                     </Form.Group>
                 </Row>
             </Form> */}
-
-        <form action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
-
-            <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' />
-            <input type="hidden" name="oid" value="00D3F000000rHGX" />
-            <input type="hidden" name="retURL" value="http://" />
-
-
-            <input type="hidden" name="debug" value="1" />                            
-            <input type="hidden" name="debugEmail" value="shrivaths.kulkarni@levelcapital.com" />
-            <label htmlFor="first_name">First Name</label><input  id="first_name" maxLength="40" name="first_name" size="20" type="text" /><br />
-
-            <label htmlFor="last_name">Last Name</label><input  id="last_name" maxLength="80" name="last_name" size="20" type="text" /><br />
-
-            <label htmlFor="email">Email</label><input  id="email" maxLength="80" name="email" size="20" type="text" /><br />
-
-            <label htmlFor="phone">Phone</label><input  id="phone" maxLength="40" name="phone" size="20" type="text" /><br />
-
-            <label htmlFor="company">Company</label><input  id="company" maxLength="40" name="company" size="20" type="text" /><br />
-
-            Site State:<select  id="00N2E00000JAJNh" name="00N2E00000JAJNh" title="Site State"><option value="">--None--</option><option value="AL">AL</option>
-            <option value="AK">AK</option>
-            <option value="AZ">AZ</option>
-            <option value="AR">AR</option>
-            <option value="CA">CA</option>
-            <option value="CO">CO</option>
-            <option value="CT">CT</option>
-            <option value="DE">DE</option>
-            <option value="DC">DC</option>
-            <option value="FL">FL</option>
-            <option value="GA">GA</option>
-            <option value="HI">HI</option>
-            <option value="ID">ID</option>
-            <option value="IL">IL</option>
-            <option value="IN">IN</option>
-            <option value="IA">IA</option>
-            <option value="KS">KS</option>
-            <option value="KY">KY</option>
-            <option value="LA">LA</option>
-            <option value="ME">ME</option>
-            <option value="MD">MD</option>
-            <option value="MA">MA</option>
-            <option value="MI">MI</option>
-            <option value="MN">MN</option>
-            <option value="MS">MS</option>
-            <option value="MO">MO</option>
-            <option value="MT">MT</option>
-            <option value="NE">NE</option>
-            <option value="NV">NV</option>
-            <option value="NH">NH</option>
-            <option value="NJ">NJ</option>
-            <option value="NM">NM</option>
-            <option value="NY">NY</option>
-            <option value="NC">NC</option>
-            <option value="ND">ND</option>
-            <option value="OH">OH</option>
-            <option value="OK">OK</option>
-            <option value="OR">OR</option>
-            <option value="PA">PA</option>
-            <option value="RI">RI</option>
-            <option value="SC">SC</option>
-            <option value="SD">SD</option>
-            <option value="TN">TN</option>
-            <option value="TX">TX</option>
-            <option value="UT">UT</option>
-            <option value="VT">VT</option>
-            <option value="VA">VA</option>
-            <option value="WA">WA</option>
-            <option value="WV">WV</option>
-            <option value="WI">WI</option>
-            <option value="WY">WY</option>
-            </select><br />
-
-            Potential Funding Date:<span className="dateInput dateOnlyInput"><input  id="00N2E00000J9pb2" name="00N2E00000J9pb2" size="12" type="text" /></span><br />
-
-            <label htmlFor="description">Description</label><textarea name="description"></textarea><br />
-            <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="1"></input>
-            <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange} verifyCallback={verifyCallback}/>
-            <input type="submit" name="submit" />
-
-        </form>
+             <form className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">              
+                <Row className="lcFormRow">
+                <Col>
+                    <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' />
+                    <input type="hidden" name="oid" value="00D3F000000rHGX" />
+                    <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" />                    
+                    <input type="hidden" name="debugEmail" value="" />
+                </Col>
+                </Row>
+                <Row className="lcFormRow">
+                    <Col>
+                        <label htmlFor="first_name">First Name</label>
+                        <input id="first_name" maxLength="40" className="form-control" name="first_name" placeholder="First Name *" size="20" type="text" required />
+                    </Col>
+                    <Col>
+                        <label htmlFor="last_name">Last Name</label>
+                        <input id="last_name" maxLength="80" className="form-control" name="last_name" placeholder="Last Name *" size="20" type="text" required />
+                    </Col>
+                </Row>
+                <Row className="lcFormRow">
+                    <Col>
+                        <label htmlFor="email">Email</label>
+                        <input id="email" className="form-control" maxLength="80" name="email"  placeholder="Email Address *" size="20" type="email" required />
+                    </Col>
+                    <Col>
+                        <label htmlFor="phone">Phone</label>
+                        <input id="phone" className="form-control" maxLength="40" name="phone" placeholder="Phone Number *" size="20" type="number" required />
+                    </Col>
+                </Row>
+                <Row className="lcFormRow">
+                    <Col>
+                        <label htmlFor="company">Company</label>
+                        <input id="company" className="form-control" maxLength="40" name="company" placeholder="Company *" size="20" type="text" required />
+                    </Col>
+                </Row>
+                <Row className="lcFormRow">
+                    <Col>
+                        <span className="dateInput dateOnlyInput">
+                            <input id="00N2E00000J9pb2" className="form-control" name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="date" /></span>
+                    </Col>
+                    <Col>
+                        <select id="00N2E00000JAJNh" className="form-select" name="00N2E00000JAJNh" title="Site State"><option value="state">State</option><option value="AL">AL</option>
+                            <option value="AK">AK</option>
+                            <option value="AZ">AZ</option>
+                            <option value="AR">AR</option>
+                            <option value="CA">CA</option>
+                            <option value="CO">CO</option>
+                            <option value="CT">CT</option>
+                            <option value="DE">DE</option>
+                            <option value="DC">DC</option>
+                            <option value="FL">FL</option>
+                            <option value="GA">GA</option>
+                            <option value="HI">HI</option>
+                            <option value="ID">ID</option>
+                            <option value="IL">IL</option>
+                            <option value="IN">IN</option>
+                            <option value="IA">IA</option>
+                            <option value="KS">KS</option>
+                            <option value="KY">KY</option>
+                            <option value="LA">LA</option>
+                            <option value="ME">ME</option>
+                            <option value="MD">MD</option>
+                            <option value="MA">MA</option>
+                            <option value="MI">MI</option>
+                            <option value="MN">MN</option>
+                            <option value="MS">MS</option>
+                            <option value="MO">MO</option>
+                            <option value="MT">MT</option>
+                            <option value="NE">NE</option>
+                            <option value="NV">NV</option>
+                            <option value="NH">NH</option>
+                            <option value="NJ">NJ</option>
+                            <option value="NM">NM</option>
+                            <option value="NY">NY</option>
+                            <option value="NC">NC</option>
+                            <option value="ND">ND</option>
+                            <option value="OH">OH</option>
+                            <option value="OK">OK</option>
+                            <option value="OR">OR</option>
+                            <option value="PA">PA</option>
+                            <option value="RI">RI</option>
+                            <option value="SC">SC</option>
+                            <option value="SD">SD</option>
+                            <option value="TN">TN</option>
+                            <option value="TX">TX</option>
+                            <option value="UT">UT</option>
+                            <option value="VT">VT</option>
+                            <option value="VA">VA</option>
+                            <option value="WA">WA</option>
+                            <option value="WV">WV</option>
+                            <option value="WI">WI</option>
+                            <option value="WY">WY</option>
+                        </select>
+                    </Col>
+                </Row>
+                <Row className="lcFormRow">
+                    <Col>
+                        <label htmlFor="description">Description</label><textarea className="form-control" placeholder="What would you like to discuss?" name="description"></textarea>
+                    </Col>
+                </Row>
+                <Row className="lcFormRow align-items-center">
+                    <Col>
+                        <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="1"></input>
+                        <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange} verifyCallback={verifyCallback} />
+                    </Col>
+                    <Col>
+                        <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
+                    </Col>
+                </Row>
+            </form>
+          <div id="thank-you" className="lcFormSuccessMsg d-none">
+                <span>Thank you for requesting a consultation with Level Capital. We will review your information and reach out to you!</span>
+            </div>
 
 
         </section>

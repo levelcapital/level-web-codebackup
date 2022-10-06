@@ -391,11 +391,34 @@ h5 {
   .lcConsultationForm {
     padding: 0 2rem;
     margin: 1.5rem 0 2.5rem;
+    margin-top:0;
     @include xSmallMobileView {
       padding: 0 0.7rem;
     }
     .lcFormRow {
       margin-bottom: 1.5rem;
+      label{
+        display: none;
+      }
+      textarea.form-control{
+        height: 4.2rem;
+        resize: none;
+      }
+      input[type="date"]::before {
+        color: #999999;
+        content: attr(placeholder);
+      }
+      input[type="date"] {
+        color: #ffffff;
+      }
+      input[type="date"]:focus,
+      input[type="date"]:valid {
+        color: #666666;
+      }
+      input[type="date"]:focus::before,
+      input[type="date"]:valid::before {
+        content: "" !important;
+      }
       .invalid-feedback {
         font-size: 1.4rem;
       }
