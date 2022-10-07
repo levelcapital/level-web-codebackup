@@ -74,7 +74,7 @@
 				<form id="contact-form"
 					action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
 
-					<input type=hidden name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'>
+					<!-- <input type=hidden name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'> -->
 					<input type="hidden" id="oid" name="oid" value="00D3F000000rHGX">
 					<!-- UAT 00D3F000000rHGX PROD 00D2E0000012vq0 -->
 					<input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
@@ -86,7 +86,7 @@
 					<input type="hidden" id="referral-org-nmls" name="00N6R00000JGGo2" value="39179">
 					<input type="hidden" id="referral-company" name="00N6R00000J8BB6" value="Movement Mortgage">
 					<!-- <input type="hidden" id="debug" name="debug" value="1">
-					<input type="hidden" id="debugEmail" name="debugEmail" value="aaron@levelcapital.com"> -->
+					<input type="hidden" id="debugEmail" name="debugEmail" value="deployments@levelcapital.com"> -->
 
 					<div class="container mb-4">
 						<div class="contact-box">
@@ -283,10 +283,10 @@
 			</div>
 		</div> -->
 	</div>
-	<script src="https://www.google.com/recaptcha/api.js"></script>
+	<!-- <script src="https://www.google.com/recaptcha/api.js"></script>
 	<script>
 		function timestamp() { var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") { var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value); elems["ts"] = JSON.stringify(new Date().getTime()); document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); } } setInterval(timestamp, 500); 
-	</script>
+	</script> -->
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/movementmortgage/app.js"></script>
 </body>

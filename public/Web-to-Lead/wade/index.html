@@ -36,8 +36,8 @@
 					action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST"><!--onsubmit="check_captcha"-->
 
 					<!-- recaptcha -->
-					<input type=hidden name='captcha_settings'
-						value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'>
+					<!-- <input type=hidden name='captcha_settings'
+						value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'> -->
 
 					<!-- salesforce info -->
 					<input type="hidden" id="oid" name="oid" value="00D3F000000rHGX">
@@ -46,8 +46,8 @@
 					<input type="hidden" id="referral-first-name" name="00N6R00000JJohT" value="Wade">
 					<input type="hidden" id="referral-last-name" name="00N6R00000JJohU" value="Stewart">
 					<input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/wade#thankyou">
-					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead">
-
+					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead"> 
+					<input type="hidden" id="lead_source" name="lead_source" value="Wade Stewart">
 					<!-- Referral Company Information -->
 					<!-- <input type="hidden" id="referral-company" name="00N6R00000J8BB6" value="Wade Stewart">
 					<input type="hidden" id="referral-org-nmls" name="00N6R00000JGGo2" value="988327"> -->
@@ -58,7 +58,8 @@
 					<input type="hidden" id="referral-email" name="00N2E00000HFO2n"
 						value="wade.stewart@gmail.com">
 					<input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Retail Loan Officer">
-
+					<!-- <input type="hidden" name="debug" value="1" />
+					<input type="hidden" name="debugEmail" value="deployments@levelcapital.com" /> -->
 					<!-- debug info -->
 					<!-- <input type="hidden" id="debug" name="debug" value="1">
 						<input type="hidden" id="debugEmail" name="debugEmail" value="aaron@levelcapital.com"> -->
@@ -228,13 +229,13 @@
 										voice and text messages to the phone numbers you provided above. Accepting this consent is not required to obtain any good or service.</small>
 									</div>
 								</div>
-								<div class="mb-3 mt-5">
+								<!-- <div class="mb-3 mt-5">
 									<div id="recaptcha" class="g-recaptcha"
 										data-sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
 										data-callback="captcha_filled" data-expired-callback="captcha_expired">
 									</div>
 									<input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="">
-								</div>
+								</div> -->
 								<div class="mb-3 text-center">
 									<input type="submit" id="btn-submit" class="btn-general" value="SUBMIT">
 								</div>
@@ -245,10 +246,10 @@
 			</div>
 		</div>
 	</div>
-	<script src="https://www.google.com/recaptcha/api.js"></script>
+	<!-- <script src="https://www.google.com/recaptcha/api.js"></script>
 	<script>
 		function timestamp() { var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") { var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value); elems["ts"] = JSON.stringify(new Date().getTime()); document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); } } setInterval(timestamp, 500); 
-	</script>
+	</script> -->
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/wade/app.js"></script>
 </body>
