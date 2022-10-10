@@ -252,36 +252,8 @@
 		"cell":"",
         "category":"Sales"
     },
-	{
-        "orderId": "19",
-		"name": "Dylan Pruitt",
-        "designation":"Wholesale Portfolio Manager",
-        "photo":"DylanPruitt.jpg",
-        "description":["Dylan has been with Level Capital since 2020, working as a Portfolio Manager on the Wholesale team. After graduating from the University of Washington’s Foster School of Business with a major in Finance, he started work in the construction lending space and has been there ever since. Dylan believes in delivering dependable service and creating long-term partnerships with builders across the country.","Dylan grew up a Washington native, born in Kirkland and currently living in Seattle. Outside of work, he loves to go on runs through Washington’s beautiful trails, ski the slopes at Alpental, and listen to live music of all types."],
-        "email":"dylan@levelcapital.com",
-        "emailName": "dylan",
-        "emailDomain":"levelcapital.com", 
-        "emailMask":"dylanATlevelcapitalDOTcom",
-		"phone": "206-498-7258",
-		"cell":"",
-        "category":"Sales"
-    },
-	{
-        "orderId": "20",
-		"name": "Nate Barbee",
-        "designation":"Wholesale Portfolio Manager",
-        "photo":"NateBarbee.jpg",
-        "description":["Nate joined the team as a Wholesale Portfolio Manager. He was a two time Academic All-American and All-Big 12 conference athletically at the University of Kansas where he was on the golf team and obtained his degree in Business Management. He played golf professionally for six years, winning 13 events at the professional level. He is excited to translate his efforts on the golf course over to the lending industry.","Outside of the office Nate enjoys hiking, camping, fly fishing, and paddle boarding."],
-        "email":"nate@levelcapital.com",
-        "emailName": "nate",
-        "emailDomain":"levelcapital.com", 
-        "emailMask":"nateATlevelcapitalDOTcom",
-		"phone": "712-490-4622",
-		"cell":"",
-        "category":"Sales"
-    },
     {
-        "orderId": "21",
+        "orderId": "19",
 		"name": "Rileigh Hamilton",
         "designation":"Production Assistant Manager",
         "photo":"RileighHamilton.jpg",
@@ -291,34 +263,6 @@
         "emailDomain":"levelcapital.com", 
         "emailMask":"rileighATlevelcapitalDOTcom",
 		"phone": "971-369-0567",
-		"cell":"",
-        "category":"Sales"
-    },
-	{
-        "orderId": "22",
-		"name": "Heather Harrison",
-        "designation":"Production Assistant",
-        "photo":"HeatherHarrison.jpg",
-        "description":["Heather is a lifelong Arizona resident and alumni of The University of Arizona. She brings her experience in administrative operations, office management and customer service to Level Capital as a Production Assistant Team Lead. Outside of Level, Heather is actively involved in the arts community and has had a long career as a professional dancer and choreographer. She devotes her free time to building a house with her husband, building LEGO with her young son, and spoiling their sweet golden retriever, Sonny."],
-        "email":"heather@levelcapital.com",
-        "emailName": "heather",
-        "emailDomain":"levelcapital.com", 
-        "emailMask":"heatherATlevelcapitalDOTcom",
-		"phone": "719-467-6502",
-		"cell":"",
-        "category":"Sales"
-    },
-    {
-        "orderId": "23",
-		"name": "Alex Ruane",
-        "designation":"Production Assistant",
-        "photo":"avatar.jpg",
-        "description":["Bio coming soon."],
-        "email":"alex@levelcapital.com",
-        "emailName": "alex",
-        "emailDomain":"levelcapital.com",
-        "emailMask":"alexATlevelcapitalDOTcom", 
-		"phone": "480-648-1949",
 		"cell":"",
         "category":"Sales"
     }
