@@ -75,12 +75,10 @@
 					action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
 
 					<!-- <input type=hidden name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'> -->
-					<input type="hidden" id="oid" name="oid" value="00D3F000000rHGX">
-					<!-- UAT 00D3F000000rHGX PROD 00D2E0000012vq0 -->
+					<input type="hidden" id="oid" name="oid" value="">
 					<input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
 					<input type="hidden" id="lead_source" name="lead_source" value="Movement Mortgage">
-					<input type="hidden" id="retURL" name="retURL"
-						value="https://level-web.herokuapp.com/movementmortgage#thankyou">
+					<input type="hidden" id="retURL" name="retURL" value="">
 					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead">
 					<input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Retail Loan Officer">
 					<input type="hidden" id="referral-org-nmls" name="00N6R00000JGGo2" value="39179">
@@ -289,6 +287,12 @@
 	</script> -->
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/movementmortgage/app.js"></script>
+	<script type="module">
+        import { oid, retURLmovementmortg } from "./../../assets/wtl-assets/appparams.js";
+        
+        document.getElementById("oid").value = oid;//assign the oid on load
+		document.getElementById("retURL").value = retURLmovementmortg;//assign the URL on load
+    </script>
 </body>
 
 </html>
