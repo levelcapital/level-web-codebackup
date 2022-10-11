@@ -40,7 +40,7 @@
 						value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'> -->
 
 					<!-- salesforce info -->
-					<input type="hidden" id="oid" name="oid" value="00D3F000000rHGX">
+					<input type="hidden" id="oid" name="oid" value="">
 					<!-- UAT 00D3F000000rHGX PROD 00D2E0000012vq0 -->
 					<input type="hidden" id="recordType" name="recordType" value="0122E000000KfhcQAC">
 					<input type="hidden" id="referral-first-name" name="00N6R00000JJohT" value="Wade">
@@ -252,6 +252,11 @@
 	</script> -->
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/wade/app.js"></script>
+    <script type="module">
+        import { oid } from "./../../assets/wtl-assets/appparams.js";
+        //assign the oid on load
+        document.getElementById("oid").value = oid;
+    </script>
 </body>
 
 </html>
