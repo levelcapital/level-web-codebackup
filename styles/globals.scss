@@ -403,22 +403,7 @@ h5 {
       textarea.form-control{
         height: 4.2rem;
         resize: none;
-      }
-      input[type="date"]::before {
-        color: #999999;
-        content: attr(placeholder);
-      }
-      input[type="date"] {
-        color: #ffffff;
-      }
-      input[type="date"]:focus,
-      input[type="date"]:valid {
-        color: #666666;
-      }
-      input[type="date"]:focus::before,
-      input[type="date"]:valid::before {
-        content: "" !important;
-      }
+      }    
       .invalid-feedback {
         font-size: 1.4rem;
       }

@@ -9,9 +9,13 @@ export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
-  
+    const [myValue, setMyValue] = useState("");    
     //const recaptchaRef = React.createRef();
 
+    const handleChange = event => {
+        // console.log(event.target.value);
+        setMyValue(event.target.value);
+    };
     // const handleSubmit = (event) => {
     //     event.preventDefault();
     //     // Execute the reCAPTCHA when the form is submitted
@@ -40,16 +44,16 @@ export default function ConsultationForm() {
 
 
     const handleSubmit = async (event) => {
-        event.preventDefault();
+       // event.preventDefault();
 
         const form = event.currentTarget;
         if (form.checkValidity() === false) {
             event.stopPropagation();
             event.preventDefault();
         } else {
-            event.stopPropagation();         
+          //  event.stopPropagation();         
            // recaptchaRef.current.execute();
-            document.getElementsByTagName("form").submit();
+         //   document.getElementsByTagName("form").submit();
 
             // // Get data from the form.
             // const data = {
@@ -93,7 +97,7 @@ export default function ConsultationForm() {
 
         }
 
-        //setValidated(true);
+        setValidated(true);
     };
 
     return (
@@ -239,14 +243,14 @@ export default function ConsultationForm() {
                     </Form.Group>
                 </Row>
             </Form> */}
-             <form className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">              
+             <Form noValidate validated={validated} onSubmit={handleSubmit} className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">              
                 <Row className="lcFormRow">
                 <Col>
                     {/* <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' /> */}
                     <input type="hidden" name="oid" value="00D3F000000rHGX" />
                     <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" />                    
-                    <input type="hidden" name="debug" value="1" />                            
-                    <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
+                    {/* <input type="hidden" name="debug" value="1" />                            
+                    <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" /> */}
                 </Col>
                 </Row>
                 <Row className="lcFormRow">
@@ -278,10 +282,13 @@ export default function ConsultationForm() {
                 <Row className="lcFormRow">
                     <Col>
                         <span className="dateInput dateOnlyInput">
-                            <input id="00N2E00000J9pb2" className="form-control" name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="date" /></span>
+                            <input id="00N2E00000J9pb2" className="form-control" onFocus={(e) => e.target.placeholder = "MM/DD/YYYY"} onBlur={(e) => e.target.placeholder = "Need to Close In"} name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="text" />
+                        </span>
                     </Col>
                     <Col>
-                        <select id="00N2E00000JAJNh" className="form-select" name="00N2E00000JAJNh" title="Site State"><option value="state">State</option><option value="AL">AL</option>
+                        <select value={myValue} onChange={handleChange} id="00N2E00000JAJNh" className="form-select" name="00N2E00000JAJNh" title="Site State" required>
+                        <option disabled={true} value="">State</option>
+                            <option value="AL">AL</option>
                             <option value="AK">AK</option>
                             <option value="AZ">AZ</option>
                             <option value="AR">AR</option>
@@ -350,7 +357,7 @@ export default function ConsultationForm() {
                         <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
                     </Col>
                 </Row>
-            </form>
+            </Form>
           <div id="thank-you" className="lcFormSuccessMsg d-none">
                 <span>Thank you for requesting a consultation with Level Capital. We will review your information and reach out to you!</span>
             </div>

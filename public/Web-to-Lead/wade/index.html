@@ -41,11 +41,10 @@
 
 					<!-- salesforce info -->
 					<input type="hidden" id="oid" name="oid" value="">
-					<!-- UAT 00D3F000000rHGX PROD 00D2E0000012vq0 -->
 					<input type="hidden" id="recordType" name="recordType" value="0122E000000KfhcQAC">
 					<input type="hidden" id="referral-first-name" name="00N6R00000JJohT" value="Wade">
 					<input type="hidden" id="referral-last-name" name="00N6R00000JJohU" value="Stewart">
-					<input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/wade#thankyou">
+					<input type="hidden" id="retURL" name="retURL" value="">
 					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead"> 
 					<input type="hidden" id="lead_source" name="lead_source" value="Wade Stewart">
 					<!-- Referral Company Information -->
@@ -55,12 +54,8 @@
 					<!-- Referral Contact Information -->
 					<input type="hidden" id="referral-name" name="00N2E00000HFO2d" value="Wade Stewart">
 					<!-- <input type="hidden" id="referral-nmls" name="00N6R00000JS8R6" value="988327"> -->
-					<input type="hidden" id="referral-email" name="00N2E00000HFO2n"
-						value="wade.stewart@gmail.com">
+					<input type="hidden" id="referral-email" name="00N2E00000HFO2n" value="wade.stewart@gmail.com">
 					<input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Retail Loan Officer">
-					<!-- <input type="hidden" name="debug" value="1" />
-					<input type="hidden" name="debugEmail" value="deployments@levelcapital.com" /> -->
-					<!-- debug info -->
 					<!-- <input type="hidden" id="debug" name="debug" value="1">
 						<input type="hidden" id="debugEmail" name="debugEmail" value="aaron@levelcapital.com"> -->
 
@@ -253,9 +248,10 @@
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/wade/app.js"></script>
     <script type="module">
-        import { oid } from "./../../assets/wtl-assets/appparams.js";
-        //assign the oid on load
-        document.getElementById("oid").value = oid;
+        import { oid, retURLwade } from "./../../assets/wtl-assets/appparams.js";
+
+        document.getElementById("oid").value = oid; //assign the oid on load
+		document.getElementById("retURL").value = retURLwade; //assign the URL on load
     </script>
 </body>
 

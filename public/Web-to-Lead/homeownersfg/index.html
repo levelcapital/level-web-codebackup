@@ -53,12 +53,10 @@
 					action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
 
 					<!-- <input type=hidden name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}'> -->
-					<input type="hidden" id="oid" name="oid" value="00D3F000000rHGX">
-					<!-- UAT 00D3F000000rHGX PROD 00D2E0000012vq0 -->
+					<input type="hidden" id="oid" name="oid" value="">
 					<input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
 					<input type="hidden" id="lead_source" name="lead_source" value="Homeowners Financial Group">
-					<input type="hidden" id="retURL" name="retURL"
-						value="https://level-web.herokuapp.com/homeownersfg#thankyou">
+					<input type="hidden" id="retURL" name="retURL" value="">
 					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead">
 					<input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Retail Loan Officer">
 					<input type="hidden" id="referral-org-nmls" name="00N6R00000JGGo2" value="93718">
@@ -242,16 +240,6 @@
 				</form>
 			</div>
 		</div>
-		<!-- <div id="footer" class="row">
-			<div class="col p-0">
-				<div class="container">
-					<div class="row p-0 fw-light">
-						<div class="col-6">&nbsp;</div>
-						<div class="col-6">&nbsp;</div>
-					</div>
-				</div>
-			</div>
-		</div> -->
 	</div>
 	<!-- <script src="https://www.google.com/recaptcha/api.js"></script>
 	<script>
@@ -259,6 +247,12 @@
 	</script> -->
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/homeownersfg/app.js"></script>
+	<script type="module">
+        import { oid, retURLhoFG } from "./../../assets/wtl-assets/appparams.js";
+        
+        document.getElementById("oid").value = oid;//assign the oid on load
+		document.getElementById("retURL").value = retURLhoFG;//assign the URL on load
+    </script>
 </body>
 
 </html>
