@@ -36,9 +36,7 @@ export default function Home() {
                   <Image src="/assets/images/16-years.svg" className="img-fluid" alt="Level Capital" width={130} height={130} />
                 </div>
                 {/* <ConsultationForm /> */}
-                Test......
                 <Webtolead />
-                Test......
               </div>
               <div>
                 <a href="#our-loans" className={classNames(styles.scrollBtmArrow, styles.bounce, styles.animated)}></a>
