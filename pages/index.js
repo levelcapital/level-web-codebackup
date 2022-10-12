@@ -5,12 +5,16 @@ import styles from '../styles/Home.module.scss'
 import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
 import bannerImg from "./../public/assets/images/hero-banner.png"
-import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm';
+//import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm1';
 import { Container, Col, Row, Tabs, Tab, TabContainer, Button } from "react-bootstrap";
 import dynamic from 'next/dynamic'
 
+
 export default function Home() {
   const Tabs = dynamic(import('react-bootstrap').then(mod => mod.Tabs), { ssr: false }) // disable ssr
+  const ConsultationForm = dynamic(() => import('../components/Layout/ConsultationForm/consultationForm'), {
+    ssr: false,
+  })
   return (
     <div className={styles.container}>
       <Head>
