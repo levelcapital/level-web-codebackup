@@ -6,7 +6,6 @@ import Header from '../components/Layout/Header/header';
 import Footer from '../components/Layout/Footer/footer';
 import bannerImg from "./../public/assets/images/hero-banner.png"
 import ConsultationForm from '../components/Layout/ConsultationForm/consultationForm';
-import Webtolead from '../components/Layout/Webtolead/Webtolead';
 import { Container, Col, Row, Tabs, Tab, TabContainer, Button } from "react-bootstrap";
 import dynamic from 'next/dynamic'
 
@@ -35,8 +34,7 @@ export default function Home() {
               <div className={classNames("d-flex", "justify-content-end", styles.lcIconBadge)}>
                   <Image src="/assets/images/16-years.svg" className="img-fluid" alt="Level Capital" width={130} height={130} />
                 </div>
-                <ConsultationForm />
-                <Webtolead />
+                <ConsultationForm />              
               </div>
               <div>
                 <a href="#our-loans" className={classNames(styles.scrollBtmArrow, styles.bounce, styles.animated)}></a>
