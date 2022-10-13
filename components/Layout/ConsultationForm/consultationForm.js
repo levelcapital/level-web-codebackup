@@ -56,7 +56,7 @@ export default function ConsultationForm() {
         } else {
             let date = new Date();
             // Cookies.set("token", date, { expires:new Date(new Date().getTime() + 1 * 60 * 1000), maxAge: date + (date.getTime() + (60 * 1000)) });
-            Cookies.set("token", date, { expires: new Date(new Date().getTime() + 2 * 60 * 1000) });
+            Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) });
             setCookie(Cookies.get('token'));
         }       
         setValidated(true);
