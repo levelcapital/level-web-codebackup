@@ -82,6 +82,8 @@ export default function ConsultationForm() {
                             <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
+                            <input type="hidden" id="debug" name="debug" value="1" />
+				            <input type="hidden" id="debugEmail" name="debugEmail" value="shrivaths.kulkarni@levelcapital.com"></input>
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
