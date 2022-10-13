@@ -64,14 +64,9 @@ export default function ConsultationForm() {
                             <input type="hidden" name="oid" value="00D3F000000rHGX" />
                             <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
-<<<<<<< HEAD
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
                             {/* <input type="hidden" name="debug" value="1" />                            
                             <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />*/}
-=======
-                            <input type="hidden" id="debug" name="debug" value="1" />
-				            <input type="hidden" id="debugEmail" name="debugEmail" value="shrivaths.kulkarni@levelcapital.com"></input>
->>>>>>> 6787e08d792dc047a35fa22f63f244654e95b0fd
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
