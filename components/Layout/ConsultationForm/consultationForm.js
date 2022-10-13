@@ -1,65 +1,49 @@
 import { Col, Row, Form, Button } from "react-bootstrap";
-import React, { useState, useEffect } from "react";
-import DatePicker from "react-datepicker";
-import ReCAPTCHA from "react-google-recaptcha";
-import "react-datepicker/dist/react-datepicker.css";
+import React, { useState, useEffect, useRef } from "react";
 import { useCookies } from "react-cookie"
 import Cookies from "js-cookie";
-
 
 export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
+    const ref = useRef();
     const [myValue, setMyValue] = useState("");
     const [cookie, setCookie] = useCookies(["user"])
+    const [needToCloseIn, setNeedToCloseIn] = useState("");
     //const recaptchaRef = React.createRef();
-
-    const handleChange = event => {
-        // console.log(event.target.value);
-        setMyValue(event.target.value);
-    };
-    // const handleSubmit = (event) => {
-    //     event.preventDefault();
-    //     // Execute the reCAPTCHA when the form is submitted
-    //     recaptchaRef.current.execute();
-    //   };
-
-    const verifyCallback = (recaptchaToken) => {
-        // Here you will get the final recaptchaToken!!!  
-        document.getElementById('recaptcha_filled').value = "1";
-
-    }
-
-    const onReCAPTCHAChange = (captchaCode) => {
-        // If the reCAPTCHA code is null or undefined indicating that
-        // the reCAPTCHA was expired then return early
-        if (!captchaCode) {
-            return;
+    
+    const handleChange = event => {         
+        if(event.target.name==='tobeclosed'){
+            let dateArray=event.target.value.split('-');            
+            if(dateArray.length===3){
+                let yyyy=dateArray[0];
+                let mm=dateArray[1];
+                let dd=dateArray[2];; 
+                let formatedDate=mm+'/'+dd+'/'+yyyy;
+                console.log('formatedDate '+formatedDate);
+                setNeedToCloseIn(formatedDate);
+            }
+            
+        }else{      
+            setMyValue(event.target.value);
         }
-        // Else reCAPTCHA was executed successfully so proceed with the 
-        // alert
-        alert(`Hey, test`);
-        // Reset the reCAPTCHA so that it can be executed again if user 
-        // submits another email.
-        recaptchaRef.current.reset();
-    }
-
+        
+    };
 
     const handleSubmit = async (event) => {
         // event.preventDefault();
-
         const form = event.currentTarget;
-        if (form.checkValidity() === false) {
-            event.stopPropagation();
-            event.preventDefault();
-        } else {
+        if (form.checkValidity() === false) {           
+            event.stopPropagation();   
+            event.preventDefault();       
+        } else {       
             let date = new Date();
             // Cookies.set("token", date, { expires:new Date(new Date().getTime() + 1 * 60 * 1000), maxAge: date + (date.getTime() + (60 * 1000)) });
             Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) });
-            setCookie(Cookies.get('token'));
+            setCookie(Cookies.get('token')); 
         }       
-        setValidated(true);
+       
     };
     React.useEffect(() => {
         renderForm();
@@ -73,15 +57,16 @@ export default function ConsultationForm() {
                 </div>);
         } else {
             return (
-                <Form noValidate validated={validated} onSubmit={handleSubmit} className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
-                        <Col>
-                            {/* <input type="hidden" name='captcha_settings' value='{"keyname":"reCaptch_v2_9_30_2022","fallback":"true","orgId":"00D3F000000rHGX","ts":""}' /> */}
+                        <Col>                         
                             <input type="hidden" name="oid" value="00D3F000000rHGX" />
-                            <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" />
-                            <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
+                            <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
+                            <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
+                            {/* <input type="hidden" name="debug" value="1" />                            
+                            <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />*/}
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
@@ -113,7 +98,12 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow">
                         <Col>
                             <span className="dateInput dateOnlyInput">
-                                <input id="00N2E00000J9pb2" className="form-control" onFocus={(e) => e.target.placeholder = "MM/DD/YYYY"} onBlur={(e) => e.target.placeholder = "Need to Close In"} name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="text" />
+                            <input id="00N2E00000J9pb2"  name="00N2E00000J9pb2" value={needToCloseIn}  type="hidden" />
+                                <input  className="form-control" ref={ref}
+                                  onFocus={() => (ref.current.type = "date")}
+                                    onBlur={() => (ref.current.type = "text")}
+                                     onChange={handleChange}  name="tobeclosed"  placeholder="Need to Close In" size="12" type="text" />
+                              {/* <input id="00N2E00000J9pb2" className="form-control" onFocus={(e) => e.target.placeholder = "MM/DD/YYYY"} onBlur={(e) => e.target.placeholder = "Need to Close In"} name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="text" /> */}
                             </span>
                         </Col>
                         <Col>
@@ -178,11 +168,7 @@ export default function ConsultationForm() {
                             <label htmlFor="description">Description</label><textarea className="form-control" placeholder="What would you like to discuss?" name="description"></textarea>
                         </Col>
                     </Row>
-                    <Row className="lcFormRow align-items-center">
-                        {/* <Col>
-                        <input type="hidden" id="recaptcha_filled" name="recaptcha_filled" value="1"></input>
-                        <ReCAPTCHA size="normal" sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54" onChange={onReCAPTCHAChange} verifyCallback={verifyCallback} />
-                    </Col> */}
+                    <Row className="lcFormRow align-items-center">                  
                         <Col>&nbsp;</Col>
                         <Col>
                             <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
