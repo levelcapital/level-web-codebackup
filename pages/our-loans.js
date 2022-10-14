@@ -31,7 +31,7 @@ export default function OurLoans() {
                                             src="/assets/images/Vertical-Construction-Loans-Icon.png"
                                         />
                                         <Figure.Caption className={classNames(styles.lcLoanDetail, "text-white")}>
-                                            With permits in hand a builder can count on a fast and efficient loan closing, responsive and flexible draw administration with a team that creates raving fans.
+                                            With permits in hand a builder can count on a fast and efficient loan closing, responsive, and flexible draw administration with a team that creates raving fans.
                                         </Figure.Caption>
                                     </Figure>
                                 </Col>
@@ -97,7 +97,7 @@ export default function OurLoans() {
                                             src="/assets/images/Bridge-to-Construction-Loans-Icon.png"
                                         />
                                         <Figure.Caption className={classNames(styles.lcLoanDetail, "text-white")}>
-                                            Urban in-fill creates great opportunities for the experienced builder and a fast approval and close can produce a competitive advantage on a deal by deal basis.
+                                            Urban in-fill creates great opportunities for the experienced builder and a fast approval and close can produce a competitive advantage on a case-by-case basis.
                                         </Figure.Caption>
                                     </Figure>
                                 </Col>

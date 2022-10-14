@@ -94,7 +94,7 @@ export default function YourTeam() {
         <>
             <Head>
                 <title>Your Team</title>
-                <meta name="description" content="Level Capital Your Private Portfolio Lender" />
+                <meta name="description" content="Your management team includes many experienced professionals with dozens of years of financial service and real estate experience." />
             </Head>
             <main className="main">
                 <section className={styles.lcHeaderBannerSection}>

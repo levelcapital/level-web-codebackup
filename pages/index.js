@@ -58,7 +58,7 @@ export default function Home() {
                     <Tab eventKey="vertical" title={<><span className="customIcon"> <Image src="/assets/images/Vertical-Construction-Loans-Icon.png" title="Vertical Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Vertical <br /> Construction Loan</span> </>}>
                       <TabContainer eventKey="vertical">
                         <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Vertical Construction Loan</h5>
-                        <p>With permits in hand, a builder can count on a fast and efficient loan closing, responsive and flexible draw administration with a team that creates raving fans.</p>
+                        <p>With permits in hand, a builder can count on a fast and efficient loan closing, responsive, and flexible draw administration with a team that creates raving fans.</p>
                         <h6>Loan Parameters:</h6>
                         <Row>
                           <Col sm={12} md={12} lg={4}>
@@ -112,7 +112,7 @@ export default function Home() {
                     <Tab eventKey="bridge" title={<><span className="customIcon"> <Image src="/assets/images/Bridge-to-Construction-Loans-Icon.png" title="Bridge To Construction Loan" alt="Level Capital" width={100} height={100} /> </span> <span> Bridge To <br /> Construction Loan</span> </>}>
                       <TabContainer eventKey="bridge">
                       <h5 className={classNames("d-block", "d-md-none", "mb-4")}>Bridge To Construction Loan</h5>
-                        <p>Urban in-fill creates great opportunities for the experienced builder and a fast approval and close can produce a competitive advantage on a deal by deal basis.</p>
+                        <p>Urban in-fill creates great opportunities for the experienced builder and a fast approval and close can produce a competitive advantage on a case-by-case basis.</p>
                         <h6>Loan Parameters:</h6>
                         <Row>
                           <Col sm={12} md={12} lg={4}>
@@ -233,7 +233,7 @@ export default function Home() {
                 </Col>
                 <Col md={12} lg={6}>
                   <h2 className="pb-4">LEVEL CAPITAL IS GROWING BY LEAPS AND BOUNDS</h2>
-                  <p>If we aren’t in your state today, check back often as we are expanding quickly by adding new cities, counties and states to our innovative lending packages.</p>
+                  <p>If we aren’t in your state today, check back often as we are expanding quickly by adding new cities, counties, and states to our innovative lending packages.</p>
                   <p>Are you ready to hammer out the details? </p>
                   <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+14254062277" variant="dark">CALL US TODAY 425-406-2277</Button>{' '}
                 </Col>

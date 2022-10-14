@@ -84,7 +84,7 @@ export default function TermsOfUse() {
                             
                                 <h3>CONTACT INFORMATION</h3>
                                 <p><strong>Address</strong>: 11250 Kirkland Way, Suite 100, Kirkland, WA 98033</p>
-                                <p><strong>Email</strong>: <Link href="mailto:counsel@levelcapital.com"><span className="lcHyperlink">counsel@levelcapital.com</span></Link></p>
+                                <p><strong>Email</strong>: <Link href="mailto:counsel@levelcapital.com" passHref><span className="lcHyperlink">counsel@levelcapital.com</span></Link></p>
                             </Col>
                         </Row>
                         </Container>
