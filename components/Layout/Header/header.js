@@ -19,9 +19,9 @@ export default function Header({ children }) {
                         <Nav className="me-auto">
                         <Nav.Link className={router.pathname == "/our-loans" ? "active-link" : ""} href="/our-loans">Our Loans</Nav.Link>                     
                         <Nav.Link className={router.pathname == "/your-team" ? "active-link" : ""} href="/your-team">Your Team</Nav.Link>
-                        <Nav.Link href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank">Builder Application</Nav.Link>
-                        <Nav.Link href="https://levelcapital.force.com/elevate/s/ws-get-started" target="_blank">Broker Portal</Nav.Link>
-                        <Nav.Link href="https://levelcapital.force.com/elevate/s/login/" target="_blank">Elevate Login</Nav.Link>
+                        <Nav.Link href="https://leveltech.my.site.com/elevate/s/getstarted" target="_blank">Builder Application</Nav.Link>
+                        <Nav.Link href="https://leveltech.my.site.com/elevate/s/ws-get-started" target="_blank">Broker Portal</Nav.Link>
+                        <Nav.Link href="https://leveltech.my.site.com/elevate/s/login/" target="_blank">Elevate Login</Nav.Link>
                         <Nav.Link className={router.pathname == "/contact" ? "active-link" : ""} href="/contact">Contact</Nav.Link>
                         </Nav>
                     </Navbar.Collapse>

@@ -39,8 +39,8 @@ export default function ConsultationForm() {
             event.preventDefault();       
         } else {       
             let date = new Date();
-            // Cookies.set("token", date, { expires:new Date(new Date().getTime() + 1 * 60 * 1000), maxAge: date + (date.getTime() + (60 * 1000)) });
-            Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) });
+            //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+            Cookies.set("token", date, { expires: 3}); //for 3 days
             setCookie(Cookies.get('token')); 
         }       
        
@@ -57,12 +57,12 @@ export default function ConsultationForm() {
                 </div>);
         } else {
             return (
-                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
-                            <input type="hidden" name="oid" value="00D3F000000rHGX" />
-                            <input type="hidden" id="retURL" name="retURL" value="https://level-web.herokuapp.com/" /> 
+                            <input type="hidden" name="oid" value="00D2E0000012vq0" />
+                            <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
                             {/* <input type="hidden" name="debug" value="1" />                            

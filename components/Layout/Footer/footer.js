@@ -19,9 +19,9 @@ export default function Footer(){
                 <li className={router.pathname == "/" ? "active-link" : ""}><Link href="/"><a>Home</a></Link></li>
                 <li className={router.pathname == "/our-loans" ? "active-link" : ""}><Link href="/our-loans"><a>Our Loans</a></Link></li>
                 <li className={router.pathname == "/your-team" ? "active-link" : ""}><Link href="/your-team"><a>Your Team</a></Link></li>
-                <li><Link href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank"><a>Builder Application</a></Link></li>
-                <li><Link href="https://levelcapital.force.com/elevate/s/ws-get-started" target="_blank"><a>Broker Portal</a></Link></li>
-                <li><Link href="https://levelcapital.force.com/elevate/s/login/" target="_blank"><a>Elevate Login</a></Link></li>
+                <li><Link href="https://leveltech.my.site.com/elevate/s/getstarted" target="_blank"><a>Builder Application</a></Link></li>
+                <li><Link href="https://leveltech.my.site.com/elevate/s/ws-get-started" target="_blank"><a>Broker Portal</a></Link></li>
+                <li><Link href="https://leveltech.my.site.com/elevate/s/login/" target="_blank"><a>Elevate Login</a></Link></li>
                 <li className={router.pathname == "/contact" ? "active-link" : ""}><Link href="/contact"><a>Contact</a></Link></li>
               </ul>
             
