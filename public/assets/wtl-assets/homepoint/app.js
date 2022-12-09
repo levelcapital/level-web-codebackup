@@ -84,8 +84,8 @@ validate.addField('#referral-company', [
         { rule: 'required', errorMessage: ' ' }])
     .addField('#project_details', [
         { rule: 'required', errorMessage: ' ' }])
-    // .addField('#recaptcha_filled', [
-    //     { rule: 'required', errorMessage: 'reCAPTCHA required' }])
+    .addField('#recaptcha_filled', [
+        { rule: 'required', errorMessage: 'reCAPTCHA required' }])
     .onSuccess((event) => {
         form.submit();
     });
