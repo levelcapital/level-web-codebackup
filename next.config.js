@@ -35,6 +35,10 @@ const nextConfig = {
           source: '/referral-program',
           destination: '/index.js',
         },
+        {
+          source: '/test',
+          destination: '/Web-to-Lead/test/testfile.html',
+        }
       ]
     },
   }
