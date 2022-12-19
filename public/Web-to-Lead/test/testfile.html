@@ -32,6 +32,13 @@
         </script> 
         <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	    <script src="./../../assets/wtl-assets/wade/app.js"></script>
+
+        <script type="module">
+            import { oid, retURLwade } from "./../../assets/wtl-assets/appparams.js";
+    
+            document.getElementById("oid").value = oid; //assign the oid on load
+            document.getElementById("retURL").value = retURLwade; //assign the URL on load
+        </script>
     </head>  
     
     
@@ -40,8 +47,10 @@
     <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
     
     <input type=hidden name='captcha_settings' value='{"keyname":"reCAPTCHAv2_09_12_2022","fallback":"true","orgId":"00D2E0000012vq0","ts":""}'>
-    <input type=hidden name="oid" value="00D2E0000012vq0">
-    <input type=hidden name="retURL" value="http://">
+    <input type="hidden" id="oid" name="oid" value="">
+	<input type="hidden" id="retURL" name="retURL" value="">
+    <!-- <input type=hidden name="oid" value="00D2E0000012vq0">
+    <input type=hidden name="retURL" value="http://"> -->
     <input type="hidden" id="recordType" name="recordType" value="0122E000000KfhcQAC">
     <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead"> 
 	<input type="hidden" id="lead_source" name="lead_source" value="Wade Stewart">
