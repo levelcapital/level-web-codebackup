@@ -251,20 +251,6 @@
 		"phone": "206-229-4567",
 		"cell":"",
         "category":"Sales"
-    },
-    {
-        "orderId": "19",
-		"name": "Rileigh Hamilton",
-        "designation":"Production Assistant Manager",
-        "photo":"RileighHamilton.jpg",
-        "description":["Rileigh has been with Level since 2020 and worn various hats in Sales and Operations. She has a passion for the industry and enjoys getting to work directly with our clients. As the Production Assistant Manager, Rileigh has created a growing team of Production Assistants that help our Borrowers and Builders through the application process all the way to funding.","Rileigh graduated from the University of Arizona (Bear Down) but grew up in the Pacific Northwest. Outside of the office you can find her spending time with her family, friends, and dog Luna."],
-        "email":"rileigh@levelcapital.com",
-        "emailName": "rileigh",
-        "emailDomain":"levelcapital.com", 
-        "emailMask":"rileighATlevelcapitalDOTcom",
-		"phone": "971-369-0567",
-		"cell":"",
-        "category":"Sales"
     }
 ]
 }
