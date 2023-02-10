@@ -251,6 +251,20 @@
 		"phone": "206-229-4567",
 		"cell":"",
         "category":"Sales"
+    },
+    {
+        "orderId": "19",
+		"name": "Robert Maglio",
+        "designation":"SVP of Servicing",
+        "photo":"RobertMaglio.png",
+        "description":["Rob has been in the mortgage servicing industry for over 20 years.  He started his career in originations.   Rob has 8 years of experience in commercial servicing.  Prior to joining Level Capital, Rob was at Fay Servicing where he was responsible for standing up their commercial servicing platform and growing it to over 13k loans serviced.","Rob resides in Lakeland, Florida.  When not working, he loves spending time with his family, and traveling."],
+        "email":"robert@levelcapital.com",
+        "emailName": "robert",
+        "emailDomain":"levelcapital.com", 
+        "emailMask":"robertATlevelcapitalDOTcom",
+		"phone": "928-589-1049",
+		"cell":"",
+        "category":"Executive"
     }
 ]
 }
