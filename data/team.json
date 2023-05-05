@@ -73,7 +73,7 @@
 	{
         "orderId": "6",
 		"name": "Lisa Wagenheim",
-        "designation":"General Counsel, Lending Operations",
+        "designation":"Legal Operations Consultant",
         "photo":"LisaWagenheim.jpg",
         "description":["Lisa advises the Level Capital team on legal and regulatory matters impacting lending operations. Lisa joined Level Capital after spending 15 years advising large, non-bank mortgage lenders on the legal and regulatory requirements under federal and state consumer financial protection laws." , "Lisa received both her undergraduate and law degrees at the University of Arizona and a master's degree at the University of Washington. When not working, Lisa enjoys spending time with her family and friends and exploring new places."],
         "email":"lisa@levelcapital.com",
@@ -185,7 +185,7 @@
 	{
         "orderId": "14",
 		"name": "Jason Zwicker",
-        "designation":"Sales/Portfolio Manager",
+        "designation":"SVP of Sales",
         "photo":"JasonZwicker.jpg",
         "description":["Jason has over 15 years of experience in real estate and has served as an Account Manager for national leading lenders. He has spent the previous 8 eight years in real estate investment sales for a leading regional firm. In this position, Jason has evaluated and overseen the acquisition and re-sale of over 3,000 properties. In addition to serving his clients in an advisory role, he has extensive experience as an investor in real estate throughout the Puget Sound area.","Jason is a lifelong resident of Washington State. Outside of business, Jason looks forward to spending time with his wife, Francie, and his two daughters, Leila and Hanna. He also enjoys golf and snowboarding."],
         "email":"jason@levelcapital.com",
@@ -265,6 +265,20 @@
 		"phone": "928-589-1049",
 		"cell":"",
         "category":"Executive"
+    },
+    {
+        "orderId": "21",
+		"name": "Jeff Raulston",
+        "designation":"Portfolio Manager",
+        "photo":"JeffRaulston.jpg",
+        "description":["Jeff has over 30 years’ experience in real estate in mortgage and construction lending.  Jeff’s father & grandfather were both successful builders, building over 2,000 homes in their careers.  Jeff’s mother & grandmother were both successful real estate agents.  Jeff’s grandmother was the first female agent for Coldwell Banker Bain in the country.  Suffice to say . . . Jeff’s DNA has a strong real estate background." , "Jeff was raised in San Diego, went to school in Colorado, lived in Seattle and now currently lives in Idaho.  Outside of business Jeff looks forward to mountain biking, fly fishing, tennis, golf, water sports & travel."],
+        "email":"jeff.raulston@levelcapital.com",
+        "emailName": "jeff.raulston",
+        "emailDomain":"levelcapital.com", 
+        "emailMask":"jeff.raulston@levelcapital.com",
+		"phone": "208-850-0223",
+		"cell":"",
+        "category":"Sales"
     }
 ]
 }
