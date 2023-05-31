@@ -32,17 +32,19 @@ export default function Contact() {
                                         <p className={styles.phoneNo}><Link href="tel:4254062277"><a className="lcHyperlink">425-406-2277</a></Link></p>
                                         <p className={styles.emailId}><Link href="mailto:info@levelcapital.com"><a className="lcHyperlink">info@levelcapital.com</a></Link></p>
                                     </div>
-                                    <div className={classNames(styles.borderBtm, "my-5", "float-lg-end")}></div>
-                                    <div className={classNames(styles.contactInfo, "pe-md-5", "text-lg-end")}>
-                                        <h5>Arizona Contact:</h5>
-                                        <p>Level Capital, LLC</p>
+                                    
+                                    {/* comment the below code by Ashwani for LT-17118 */}
+                                    {/* <div className={classNames(styles.borderBtm, "my-5", "float-lg-end")}></div> */}
+                                    {/* <div className={classNames(styles.contactInfo, "pe-md-5", "text-lg-end")}> */}
+                                        {/* <h5>Arizona Contact:</h5>
+                                        <p>Level Capital, LLC</p> */}
                                         {/* <p>3561 E. Sunrise Drive, Suite 100 <br /> Tucson, AZ 85718</p> comment by Ashwani for LT-16535 */}
-                                        <p>3561 E. Sunrise Drive, Suite 125 <br /> Tucson, AZ 85718</p> {/* updated by Ashwani for LT-16535 */}
+                                        {/* <p>3561 E. Sunrise Drive, Suite 125 <br /> Tucson, AZ 85718</p> updated by Ashwani for LT-16535 */}
                                         
                                         {/* comment the below code by Ashwani for LT-16535 */}
                                         {/* <p className={styles.phoneNo}><Link href="tel:9288135965"><a className="lcHyperlink">928-813-5965</a></Link></p> */}
                                         {/* <p className={styles.emailId}><Link href="mailto:info@levelcapital.com"><a className="lcHyperlink">info@levelcapital.com</a></Link></p> */}
-                                    </div>
+                                    {/* </div> */}
                                 </Col>
                                 <Col xs={12} lg={6} className="pe-md-5 pb-5 pb-md-0">
                                     <div className="pe-md-5">
