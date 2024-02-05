@@ -23,6 +23,9 @@ export default function Footer(){
                 <li><Link href="https://leveltech.my.site.com/elevate/s/ws-get-started" target="_blank"><a>Broker Portal</a></Link></li>
                 <li><Link href="https://leveltech.my.site.com/elevate/s/login/" target="_blank"><a>Elevate Login</a></Link></li>
                 <li className={router.pathname == "/contact" ? "active-link" : ""}><Link href="/contact"><a>Contact</a></Link></li>
+
+                {/* Added by Ashwani for LT-18678 */ }
+                <li className={router.pathname == "/about-us" ? "active-link" : ""}><Link href="/about-us"><a>About Us</a></Link></li>
               </ul>
             
               <ul>
