@@ -807,3 +807,28 @@ h5 {
   }
 }
 /* Global Page Loader Styles End */
+
+/* Added by Ashwani for LT-18678 */
+/* About Us page Styles starts */
+.aboutUsPage{
+  min-height: 100%;
+}
+.lcUlList{
+  .list-group-item{
+      color:$primary-color;
+      font-size: 1.8rem;
+      border: 0 none;
+      padding: 1rem 0;
+      align-items: initial;
+      display: block;
+      padding-left:3.3rem;
+      &::before {
+        content: "";
+        background: url(../public/assets/images/list-icon-black.png);
+        margin-top: .3rem;
+        position: absolute;
+        left: 0;
+      }
+  }  
+}
+/* About Us page Styles end */

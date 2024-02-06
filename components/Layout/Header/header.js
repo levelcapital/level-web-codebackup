@@ -14,7 +14,7 @@ export default function Header({ children }) {
             <Container className={classNames(styles.maxWidth100, "position-relative")}>
                 <Navbar collapseOnSelect expand="lg" variant="dark" className={classNames(styles.maxWidth100, "lcNav", "container")}>
                     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-                    <Navbar.Brand href="/"><Image src="/assets/images/LC_Logo.png" alt="Level Capital" width={146} height={65} /></Navbar.Brand>
+                    <Navbar.Brand href="/"><Image src="/assets/images/LC-TM_logo.png" alt="Level Capital" width={146} height={65} /></Navbar.Brand>
                     <Navbar.Collapse id="responsive-navbar-nav">
                         <Nav className="me-auto">
                         <Nav.Link className={router.pathname == "/our-loans" ? "active-link" : ""} href="/our-loans">Our Loans</Nav.Link>                     
@@ -23,6 +23,9 @@ export default function Header({ children }) {
                         <Nav.Link href="https://leveltech.my.site.com/elevate/s/ws-get-started" target="_blank">Broker Portal</Nav.Link>
                         <Nav.Link href="https://leveltech.my.site.com/elevate/s/login/" target="_blank">Elevate Login</Nav.Link>
                         <Nav.Link className={router.pathname == "/contact" ? "active-link" : ""} href="/contact">Contact</Nav.Link>
+                        
+                        {/* Added by Ashwani for LT-18678 */ }
+                        <Nav.Link className={router.pathname == "/about-us" ? "active-link" : ""} href="/about-us">About Us</Nav.Link>    
                         </Nav>
                     </Navbar.Collapse>
                 </Navbar>

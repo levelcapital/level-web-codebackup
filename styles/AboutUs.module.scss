@@ -1,0 +1,14 @@
+@import "../styles/common/variables";
+@import "../styles/common/mixins";
+
+.lc_pageSubTitle{
+    font-size: 2.7rem;
+    @include mobileView{
+        font-size: 2rem;
+    }
+}
+.lcShortInfo{
+    font-size: 1.8rem;
+    color:$primary-color;
+    padding:2rem 0 1rem;
+}
