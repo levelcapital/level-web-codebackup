@@ -27,14 +27,14 @@ const nextConfig = {
           source: '/summit-referral',
           destination: '/Web-to-Lead/summit-referral/index.html',
         },
-        {
-          source: '/wade',
-          destination: '/Web-to-Lead/wade/index.html',
-        },
-        {
-          source: '/referral-program',
-          destination: '/index.js',
-        }
+        // {
+        //   source: '/wade',
+        //   destination: '/Web-to-Lead/wade/index.html',
+        // },
+        // {
+        //   source: '/referral-program',
+        //   destination: '/index.js',
+        // }
       ]
     },
   }
