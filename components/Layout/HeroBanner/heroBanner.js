@@ -15,7 +15,12 @@ export default function Header({ children }) {
                     <h3>Construction Loans for <br /> Home Builders</h3>
                     <div className={styles.lcButtonRow}>
                         <Button onClick={() => setModalShow(true)} size="lg" className="lc-primaryBtn text-uppercase" variant="dark">REQUEST A CONSULTATION</Button>{' '}
-                        <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase mx-4" variant="dark">Apply Now</Button>{' '}
+
+                        {/* comment the below line by Ashwani for LT-21132 */}
+                        {/* <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase mx-4" variant="dark">Apply Now</Button>{' '} */}
+
+                        {/* update the href tag value by Ashwani because force.com is deprecated now for LT-21132 */}
+                        <Button size="lg" href="https://leveltech.my.site.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase mx-4" variant="dark">Apply Now</Button>{' '}
                     </div>
                     <MoreInfoModal
                         show={modalShow}
