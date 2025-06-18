@@ -31,7 +31,12 @@ export default function Home() {
               <div className={styles.lcHeroBannerCaption}>
                 <div>
                   <h3>Construction Loans for Home Builders</h3>
-                  <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase" variant="dark">Apply Now</Button>{' '}
+                  
+                  {/* comment the below line by Ashwani for LT-21132 */}
+                  {/* <Button size="lg" href="https://levelcapital.force.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase" variant="dark">Apply Now</Button>{' '} */}
+
+                  {/* update the href tag value by Ashwani because force.com is deprecated now for LT-21132 */}
+                  <Button size="lg" href="https://leveltech.my.site.com/elevate/s/getstarted" target="_blank" className="lc-primaryBtn text-uppercase" variant="dark">Apply Now</Button>{' '}
                 </div>              
               </div>
               <div className={styles.lcHeroBannerFormSection}>
@@ -164,7 +169,12 @@ export default function Home() {
                   <h2 className="pb-4">FUNDS TO GET YOU TO THE NEXT STEP </h2>
                   <p>Level Capital private portfolio lender provides vertical financing to builders/investors for the construction of pre-sold or spec single family homes, townhomes and small multi-family projects.</p>
                   <p>Our loan programs are designed to address the specific needs, challenges, and business objectives of small to medium-sized builders and real estate investors. Our team of private portfolio lender professionals provides fast and efficient loan processing, approval, closing, and draw administration of construction funds.</p>
-                  <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" target="_blank" href="https://levelcapital.force.com/elevate/s/getstarted" variant="dark">CLICK HERE TO GET STARTED!</Button>{' '}
+                  
+                  {/* comment the below line by Ashwani for LT-21132 */}
+                  {/* <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" target="_blank" href="https://levelcapital.force.com/elevate/s/getstarted" variant="dark">CLICK HERE TO GET STARTED!</Button>{' '} */}
+
+                  {/* update the href tag value by Ashwani because force.com is deprecated now for LT-21132 */}  
+                  <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" target="_blank" href="https://leveltech.my.site.com/elevate/s/getstarted" variant="dark">CLICK HERE TO GET STARTED!</Button>{' '}
                 </Col>
               </Row>
             </Container>
