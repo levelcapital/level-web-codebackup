@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import classNames from "classnames";
 import bannerImg from "./../public/assets/images/your-team-banner.png"
 import teamsData from '../data/team.json'
+import Script from 'next/script' // LT-21092
 
 function MoreInfoModal(props) {
     const { data } = props || {}
@@ -96,60 +97,81 @@ export default function YourTeam() {
                 <title>Your Team</title>
                 <meta name="description" content="Your management team includes many experienced professionals with dozens of years of financial service and real estate experience." />
             </Head>
-            <main className="main">
-                <section className={styles.lcHeaderBannerSection}>
-                    <Image src={bannerImg} className="img-fluid" layout="responsive" width={1920} height={400} alt="Level Capital" />
-                </section>
-                <Container fluid className="px-0">
-                    <section className="primaryBg lcSectionSpacer">
-                        <Container>
-                            <Row>
-                                <Col xs={12} md={7} className="pe-md-5 pb-5 pb-md-0">
-                                    <div className="pe-md-5">
-                                        <h2>MEET THE LEVEL CAPITAL TEAM</h2>
-                                        <p className={styles.lcShortInfo}>Level Capital was founded in 2011 by Keith Tibbles, Ernie Gehre, and Brady Yeager. As partners, Tibbles, Gehre, and Yeager have founded several nationally and regionally recognized companies:</p>
-                                        <ListGroup variant="flush" className="lcListItems">
-                                            <ListGroup.Item>Cobalt Mortgage in 2002 – a premier national mortgage banker</ListGroup.Item>
-                                            <ListGroup.Item>CardTapp Inc. in 2012 – a leading mobile technology company</ListGroup.Item>
-                                            <ListGroup.Item>Azure Northwest in 2014 – an award-winning regional builder/developer</ListGroup.Item>
-                                        </ListGroup>
-                                    </div>
-                                </Col>
-                                <Col xs={12} md={5} className={classNames("d-flex", "align-items-center", "ps-md-5", styles.borderLeft1x)}>
-                                    <p className={classNames(styles.lcMediumFont, "ps-md-5")}>
-                                        The Level Capital management team includes experienced professionals with a deep background in the financial services and real estate industries.
-                                    </p>
-                                </Col>
-                            </Row>
-                        </Container>
-                    </section>
-                    <section className="secondaryBg lcSectionSpacer">
-                        <Container>
-                            <Row>
-                                <Col md={12}>
-                                    <div className={styles.lcTeamFilter}>
-                                        <ul>
-                                            <li className={tabName === 'all' ? styles.active : ''} onClick={() => setTabName('all')}>All</li>
-                                            <li className={tabName === 'Executive' ? styles.active : ''} onClick={() => setTabName('Executive')}>Executive</li>
-                                            <li className={tabName === 'Sales' ? styles.active : ''} onClick={() => setTabName('Sales')}>Sales</li>
-                                        </ul>
-                                    </div>
-                                </Col>
-                                <Row xs={1} sm={2} md={3} lg={4} xl={5} className="g-4">
-                                    {teamList.map(item => {
-                                        return (
-                                            <Col key={item.orderId}>
-                                                <TeamCard info={item} />
-                                            </Col>
-                                        )
-                                    })}
+            <Script id="gtm" strategy="afterInteractive">
+                {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
+                {`
+                    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                    })(window,document,'script','dataLayer','GTM-MQX6MXMB');
+                `}
+                {/* End Google Tag Manager */}
+            </Script>
 
-                                </Row>
-                            </Row>
-                        </Container>
+            <body>
+                {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) (Google Tag Manager (noscript)) */}
+                <noscript
+                    dangerouslySetInnerHTML={{
+                    __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQX6MXMB" height="0" width="0" style="display:none;visibility:hidden"/>`,
+                    }}
+                />
+                {/* End Google Tag Manager (noscript) */}
+                <main className="main">
+                    <section className={styles.lcHeaderBannerSection}>
+                        <Image src={bannerImg} className="img-fluid" layout="responsive" width={1920} height={400} alt="Level Capital" />
                     </section>
-                </Container>
-            </main>
+                    <Container fluid className="px-0">
+                        <section className="primaryBg lcSectionSpacer">
+                            <Container>
+                                <Row>
+                                    <Col xs={12} md={7} className="pe-md-5 pb-5 pb-md-0">
+                                        <div className="pe-md-5">
+                                            <h2>MEET THE LEVEL CAPITAL TEAM</h2>
+                                            <p className={styles.lcShortInfo}>Level Capital was founded in 2011 by Keith Tibbles, Ernie Gehre, and Brady Yeager. As partners, Tibbles, Gehre, and Yeager have founded several nationally and regionally recognized companies:</p>
+                                            <ListGroup variant="flush" className="lcListItems">
+                                                <ListGroup.Item>Cobalt Mortgage in 2002 – a premier national mortgage banker</ListGroup.Item>
+                                                <ListGroup.Item>CardTapp Inc. in 2012 – a leading mobile technology company</ListGroup.Item>
+                                                <ListGroup.Item>Azure Northwest in 2014 – an award-winning regional builder/developer</ListGroup.Item>
+                                            </ListGroup>
+                                        </div>
+                                    </Col>
+                                    <Col xs={12} md={5} className={classNames("d-flex", "align-items-center", "ps-md-5", styles.borderLeft1x)}>
+                                        <p className={classNames(styles.lcMediumFont, "ps-md-5")}>
+                                            The Level Capital management team includes experienced professionals with a deep background in the financial services and real estate industries.
+                                        </p>
+                                    </Col>
+                                </Row>
+                            </Container>
+                        </section>
+                        <section className="secondaryBg lcSectionSpacer">
+                            <Container>
+                                <Row>
+                                    <Col md={12}>
+                                        <div className={styles.lcTeamFilter}>
+                                            <ul>
+                                                <li className={tabName === 'all' ? styles.active : ''} onClick={() => setTabName('all')}>All</li>
+                                                <li className={tabName === 'Executive' ? styles.active : ''} onClick={() => setTabName('Executive')}>Executive</li>
+                                                <li className={tabName === 'Sales' ? styles.active : ''} onClick={() => setTabName('Sales')}>Sales</li>
+                                            </ul>
+                                        </div>
+                                    </Col>
+                                    <Row xs={1} sm={2} md={3} lg={4} xl={5} className="g-4">
+                                        {teamList.map(item => {
+                                            return (
+                                                <Col key={item.orderId}>
+                                                    <TeamCard info={item} />
+                                                </Col>
+                                            )
+                                        })}
+
+                                    </Row>
+                                </Row>
+                            </Container>
+                        </section>
+                    </Container>
+                </main>
+            </body>
         </>
     )
 }
