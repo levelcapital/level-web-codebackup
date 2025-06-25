@@ -100,10 +100,10 @@ export default function ConsultationForm() {
                             <span className="dateInput dateOnlyInput">
                             <input id="00N2E00000J9pb2"  name="00N2E00000J9pb2" value={needToCloseIn}  type="hidden" />
                                 <input  className="form-control" ref={ref}
-                                  onFocus={() => (ref.current.type = "date")}
+                                onFocus={() => (ref.current.type = "date")}
                                     onBlur={() => (ref.current.type = "text")}
-                                     onChange={handleChange}  name="tobeclosed"  placeholder="Need to Close In" size="12" type="text" />
-                              {/* <input id="00N2E00000J9pb2" className="form-control" onFocus={(e) => e.target.placeholder = "MM/DD/YYYY"} onBlur={(e) => e.target.placeholder = "Need to Close In"} name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="text" /> */}
+                                    onChange={handleChange}  name="tobeclosed"  placeholder="Need to Close In" size="12" type="text" />
+                            {/* <input id="00N2E00000J9pb2" className="form-control" onFocus={(e) => e.target.placeholder = "MM/DD/YYYY"} onBlur={(e) => e.target.placeholder = "Need to Close In"} name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="text" /> */}
                             </span>
                         </Col>
                         <Col>
@@ -173,7 +173,7 @@ export default function ConsultationForm() {
                         <Col>
                             <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
                         </Col>
-                    </Row>
+                    </Row>        
                 </Form>
             );
         }

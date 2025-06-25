@@ -27,7 +27,7 @@ export default function Header({ children }) {
                         onHide={() => setModalShow(false)}
                     />
                 </div>
-            </Container>
+            </Container>     
         </section>
     )
 }

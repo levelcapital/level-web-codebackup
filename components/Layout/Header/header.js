@@ -29,8 +29,7 @@ export default function Header({ children }) {
                         </Nav>
                     </Navbar.Collapse>
                 </Navbar>
-               
-            </Container>
+            </Container>       
         </header>
     )
 }
