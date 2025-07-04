@@ -41,7 +41,11 @@ export default function TermsOfUse() {
                             <Row className="justify-content-md-center">
                                 <Col xs={12} lg={12} className="lc_websiteContent_container">
                                     <h2>WEBSITE TERMS OF USE</h2>
-                                    <p>The Level Capital website located at www.levelcapital.com is a copyrighted work belonging to Level Capital, LLC. Certain features of the Site may be subject to additional guidelines, terms, or rules, which will be posted on the Site in connection with such features.</p>
+                                    {/* comment the below line by Ashwani for LT-21140 */}
+                                    {/* <p>The Level Capital website located at www.levelcapital.com is a copyrighted work belonging to Level Capital, LLC. Certain features of the Site may be subject to additional guidelines, terms, or rules, which will be posted on the Site in connection with such features.</p> */}
+                                    
+                                    {/* remove the www from the below line by Ashwani for LT-21140 */}
+                                    <p>The Level Capital website located at levelcapital.com is a copyrighted work belonging to Level Capital, LLC. Certain features of the Site may be subject to additional guidelines, terms, or rules, which will be posted on the Site in connection with such features.</p>
                                     <p>All such additional terms, guidelines, and rules are incorporated by reference into these Terms.</p>
                                     <p>These Terms of Use described the legally binding terms and conditions that oversee your use of the Site. BY LOGGING INTO THE SITE, YOU ARE BEING COMPLIANT THAT THESE TERMS and you represent that you have the authority and capacity to enter into these Terms. YOU SHOULD BE AT LEAST 18 YEARS OF AGE TO ACCESS THE SITE. IF YOU DISAGREE WITH ALL OF THE PROVISION OF THESE TERMS, DO NOT LOG INTO AND/OR USE THE SITE.</p>
                                     <p>These terms require the use of arbitration Section 10.2 on an individual basis to resolve disputes and also limit the remedies available to you in the event of a dispute.</p>
