@@ -40,7 +40,11 @@ export default function PrivacyPolicy() {
                                 <Row className="justify-content-md-center">
                                     <Col xs={12} lg={12} className="lc_websiteContent_container">
                                         <h2>PRIVACY POLICY</h2>
-                                        <h5>Privacy Policy of www.levelcapital.com</h5>
+                                        {/* comment the below line by Ashwani for LT-21140 */}
+                                        {/* <h5>Privacy Policy of www.levelcapital.com</h5> */}
+
+                                        {/* remove the www from the below line by Ashwani for LT-21140 */}
+                                        <h5>Privacy Policy of levelcapital.com</h5>
                                         <p>At Level Capital, we collect and manage user data according to the following Privacy Policy.</p>
                                         <h3>Data Collected</h3>
                                         <p>We collect information you provide directly to us. For example, we collect information when you create an account, subscribe, participate in any interactive features of our services, fill out a form, request customer support or otherwise communicate with us. The types of information we may collect include your name, email address, postal address, credit card information and other contact or identifying information you choose to provide.</p>
