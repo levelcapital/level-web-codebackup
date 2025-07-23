@@ -37,7 +37,7 @@ const nextConfig = {
         // }
         {
           source: '/robots.txt',
-          destination: '/pages/robots.txt',
+          destination: '/SEO Implementation/robots/robots.txt',
         },
       ]
     },
