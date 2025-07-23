@@ -35,6 +35,8 @@ const nextConfig = {
         //   source: '/referral-program',
         //   destination: '/index.js',
         // }
+
+        // Added the below code by Ashwani for LT-21148_LT-21156 tickets. 
         {
           source: '/robots.txt',
           destination: '/SEO Implementation/robots/robots.txt',
