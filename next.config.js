@@ -35,6 +35,10 @@ const nextConfig = {
         //   source: '/referral-program',
         //   destination: '/index.js',
         // }
+        {
+          source: '/robots.txt',
+          destination: '/pages/robots.txt',
+        },
       ]
     },
   }
