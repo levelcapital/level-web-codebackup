@@ -39,6 +39,10 @@ const nextConfig = {
           source: '/robots.txt',
           destination: '/SEO Implementation/robots/robots.txt',
         },
+        {
+          source: '/sitemap.xml',
+          destination: '/SEO Implementation/sitemap/sitemap.xml',
+        },
       ]
     },
   }
