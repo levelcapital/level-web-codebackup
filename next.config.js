@@ -45,6 +45,10 @@ const nextConfig = {
           source: '/sitemap.xml',
           destination: '/SEO Implementation/sitemap/sitemap.xml',
         },
+        {
+          source: '/sitemap.html',
+          destination: '/SEO Implementation/sitemap/sitemap.html',
+        },
       ]
     },
   }
