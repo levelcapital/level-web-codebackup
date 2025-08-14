@@ -15,13 +15,56 @@ export default function Home() {
   const ConsultationForm = dynamic(() => import('../components/Layout/ConsultationForm/consultationForm'), {
     ssr: false,
   })
+
+  // Added the below organizationalSchema json format by Ashwani for LT-21721
+  const organizationalSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Level Capital, LLC",
+    "url": "https://levelcapital.com",
+    "logo": "https://levelcapital.com/_next/image?url=%2Fassets%2Fimages%2FLC-TM_logo.png&w=256&q=75",
+    "description": "Level Capital private portfolio lender provides vertical financing to builders/investors for the construction of pre-sold or spec single family homes, townhomes and small multi-family projects.",
+    "founder": [
+    {
+      "@type": "Person",
+      "name": "Keith Tibbles"
+    },
+    {
+      "@type": "Person",
+      "name": "Ernie Gehre"
+    },
+    {
+      "@type": "Person",
+      "name": "Brady Yeager"
+    }
+    ],
+    "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "11250 Kirkland Way Suite 100",
+    "addressLocality": "Kirkland",
+    "addressRegion": "WA",
+    "postalCode": "98033",
+    "addressCountry": "US"
+    },
+    "email": "info@levelcapital.com",
+    "telephone": "425-406-2277",
+    "sameAs": [
+    "https://www.linkedin.com/company/level-capital-llc",
+    "https://www.facebook.com/levelcapital",
+    "https://www.instagram.com/levelcapital_ig"
+    ]
+  }
   return (
     <div className={styles.container}>
       <Head>
         <title>Level Capital Your Private Portfolio Lender</title>
         <meta name="description" content="Level Capital Your Private Portfolio Lender" />
         <link rel="icon" href="/favicon.ico" />
+        
+        {/* // Added the below script for organizationalSchema by Ashwani for LT-21721 */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationalSchema)}}/>
       </Head>
+      
       <Script id="gtm" strategy="afterInteractive">
         {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
         {/* update the GTM Number from GTM-MQX6MXMB to GTM-KDTF3ND in below code by Ashwani for LT-21328 */}
@@ -34,7 +77,6 @@ export default function Home() {
         `}
         {/* End Google Tag Manager */}
       </Script>
-      
       <body>
           {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) (Google Tag Manager (noscript)) */}
           {/* update the GTM Number from GTM-MQX6MXMB to GTM-KDTF3ND in below code by Ashwani for LT-21328 */}
