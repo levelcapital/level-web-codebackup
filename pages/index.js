@@ -62,7 +62,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
         
         {/* // Added the below script for organizationalSchema by Ashwani for LT-21721 */}
-        <Script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationalSchema)}}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationalSchema)}}/>
       </Head>
       
       <Script id="gtm" strategy="afterInteractive">
