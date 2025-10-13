@@ -225,20 +225,6 @@
       },
       {
           "orderId": "17",
-          "name": "Eric Miller",
-          "designation":"Portfolio Manager",
-          "photo":"EricMiller.jpg",
-          "description":["Eric has over 30 years of sales and management experience in the real estate and lending industries. He spent the previous seven years in real estate investment sales for a leading regional firm.", "Eric is a long-time resident of Washington State, currently residing in Lake Stevens where he enjoys spending time with his family and friends, including four kids and two dogs, and is an avid fisherman."],
-          "email":"eric@levelcapital.com",
-          "emailName": "eric",
-          "emailDomain":"levelcapital.com", 
-          "emailMask":"ericATlevelcapitalDOTcom",
-          "phone": "206-618-5992",
-          "cell":"",
-          "category":"Sales"
-      },
-      {
-          "orderId": "18",
           "name": "Anthony Ewing",
           "designation":"Wholesale Sales Manager",
           "photo":"AnthonyEwing.jpg",
@@ -252,7 +238,7 @@
           "category":"Sales"
       },
       {
-          "orderId": "19",
+          "orderId": "18",
           "name": "Robert Maglio",
           "designation":"SVP of Servicing",
           "photo":"RobertMaglio.png",
@@ -264,6 +250,20 @@
           "phone": "928-589-1049",
           "cell":"",
           "category":"Executive"
+      },
+      {
+          "orderId": "19",
+          "name": "Jeff Raulston",
+          "designation":"Portfolio Manager",
+          "photo":"JeffRaulston.jpg",
+          "description":["Jeff has over 30 years’ experience in real estate in mortgage and construction lending.  Jeff’s father & grandfather were both successful builders, building over 2,000 homes in their careers.  Jeff’s mother & grandmother were both successful real estate agents.  Jeff’s grandmother was the first female agent for Coldwell Banker Bain in the country.  Suffice to say . . . Jeff’s DNA has a strong real estate background." , "Jeff was raised in San Diego, went to school in Colorado, lived in Seattle and now currently lives in Idaho.  Outside of business Jeff looks forward to mountain biking, fly fishing, tennis, golf, water sports & travel."],
+          "email":"jeff.raulston@levelcapital.com",
+          "emailName": "jeff.raulston",
+          "emailDomain":"levelcapital.com", 
+          "emailMask":"jeff.raulston@levelcapital.com",
+          "phone": "208-850-0223",
+          "cell":"",
+          "category":"Sales"
       },
       {
           "orderId": "20",
@@ -278,20 +278,6 @@
           "phone": "520-250-7235",
           "cell":"",
           "category":"Executive"
-      },
-      {
-          "orderId": "21",
-          "name": "Jeff Raulston",
-          "designation":"Portfolio Manager",
-          "photo":"JeffRaulston.jpg",
-          "description":["Jeff has over 30 years’ experience in real estate in mortgage and construction lending.  Jeff’s father & grandfather were both successful builders, building over 2,000 homes in their careers.  Jeff’s mother & grandmother were both successful real estate agents.  Jeff’s grandmother was the first female agent for Coldwell Banker Bain in the country.  Suffice to say . . . Jeff’s DNA has a strong real estate background." , "Jeff was raised in San Diego, went to school in Colorado, lived in Seattle and now currently lives in Idaho.  Outside of business Jeff looks forward to mountain biking, fly fishing, tennis, golf, water sports & travel."],
-          "email":"jeff.raulston@levelcapital.com",
-          "emailName": "jeff.raulston",
-          "emailDomain":"levelcapital.com", 
-          "emailMask":"jeff.raulston@levelcapital.com",
-          "phone": "208-850-0223",
-          "cell":"",
-          "category":"Sales"
       }
   ]
   }
