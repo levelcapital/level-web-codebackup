@@ -12,7 +12,12 @@ export default function Footer(){
               <div className="lc-addressInfo">
                 <p className="lc-companyName">Level Capital, LLC</p>
                 <p className="lc-companyLocation">11250 Kirkland Way Suite 100 Kirkland, WA 98033</p>
-                <p className="lc-contactNo">425-406-2277</p>     
+
+                {/* Updated the Office in below line by Ashwani for LT-22135 */}
+                <p className="lc-contactNo">Office: 425-406-2277</p>
+                
+                {/* Added the below Sales contact number line by Ashwani for LT-22135 */}
+                <p className="lc-contactNo">Sales: 206-229-4567</p>
               </div>
               <div className="lc-footerLinks mb-0">
                 <ul>
