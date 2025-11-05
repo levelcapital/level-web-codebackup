@@ -19,7 +19,7 @@ export default function Contact() {
                 {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
 
                 {/* Added the below updated meta description by Ashwani for LT-22111 */}
-                <meta name="description" content="We're here to use our expertise to answer questions, discuss your project, and help you plan your next build. Get in touch with our lending team today." />
+                <meta name="description" content="We’re here to use our expertise to answer questions, discuss your project, and help you plan your next build. Get in touch with our lending team today." />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
