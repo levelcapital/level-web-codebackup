@@ -318,7 +318,7 @@ export default function Home() {
                       {/* <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+14254062277" variant="dark">CALL US TODAY 425-406-2277</Button>{' '} */}
 
                       {/* Added the below updated contact number by Ashwani for LT-22135 */}
-                      <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+12062294567" variant="dark">CALL US TODAY 206-229-4567</Button>{' '}
+                      <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+12062294567" variant="dark">CALL US TODAY SALES: 206-229-4567</Button>{' '}
                     </Col>
                   </Row>
                 </Container>
