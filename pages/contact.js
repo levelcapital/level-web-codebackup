@@ -15,7 +15,11 @@ export default function Contact() {
         <>
             <Head>
                 <title>Level Capital : Contact</title>
-                <meta name="description" content="Level Capital Your Private Portfolio Lender" />
+                {/* Comment the below line by Ashwani for LT-22111 */}
+                {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
+
+                {/* Added the below updated meta description by Ashwani for LT-22111 */}
+                <meta name="description" content="We’re here to use our expertise to answer questions, discuss your project, and help you plan your next build. Get in touch with our lending team today." />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
@@ -52,7 +56,12 @@ export default function Contact() {
                                             <h5>Washington Contact:</h5>
                                             <p>Level Capital, LLC</p>
                                             <p>11250 Kirkland Way, Suite 100 <br /> Kirkland, WA 98033</p>
-                                            <p className={styles.phoneNo}><Link href="tel:4254062277"><a className="lcHyperlink">425-406-2277</a></Link></p>
+
+                                            {/* Added the Office: in below line by Ashwani for LT-22135 */}
+                                            <p className={styles.phoneNo}><Link href="tel:4254062277"><a className="lcHyperlink">Office: 425-406-2277</a></Link></p>
+
+                                            {/* Added the below Sales Phone Number line by Ashwani for LT-22135 */}
+                                            <p className={styles.phoneNo}><Link href="tel:2062294567"><a className="lcHyperlink">Sales: 206-229-4567</a></Link></p>
                                             <p className={styles.emailId}><Link href="mailto:info@levelcapital.com"><a className="lcHyperlink">info@levelcapital.com</a></Link></p>
                                         </div>
                                         

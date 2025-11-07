@@ -95,7 +95,11 @@ export default function YourTeam() {
         <>
             <Head>
                 <title>Your Team</title>
-                <meta name="description" content="Your management team includes many experienced professionals with dozens of years of financial service and real estate experience." />
+                {/* Comment the below line by Ashwani for LT-22111 */}
+                {/* <meta name="description" content="Your management team includes many experienced professionals with dozens of years of financial service and real estate experience." /> */}
+
+                {/* Added the below updated meta description by Ashwani for LT-22111 */}
+                <meta name="description" content="Backed by decades of experience in finance and real estate, our team provides lending solutions built on expertise and trust. Meet our management team here." />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}

@@ -13,7 +13,11 @@ export default function AboutUs() {
         <>
             <Head>
                 <title>About Us</title>
-                <meta name="description" content="Level Capital Your Private Portfolio Lender" />
+                {/* Comment the below line by Ashwani for LT-22111 */}
+                {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
+
+                {/* Added the below updated meta description by Ashwani for LT-22111 */}
+                <meta name="description" content="Level Capital combines financial strength with real estate insight to deliver smarter construction financing solutions. Learn more about our story and values." />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}

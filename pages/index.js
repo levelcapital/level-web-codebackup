@@ -58,7 +58,11 @@ export default function Home() {
     <div className={styles.container}>
       <Head>
         <title>Level Capital Your Private Portfolio Lender</title>
-        <meta name="description" content="Level Capital Your Private Portfolio Lender" />
+        {/* Comment the below line by Ashwani for LT-22111 */}
+        {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
+
+        {/* Added the below updated meta description by Ashwani for LT-22111 */}
+        <meta name="description" content="Build with confidence using flexible home construction loans from experienced builders who tailor to your project needs. Talk to our lending team today." />
         <link rel="icon" href="/favicon.ico" />
         
         {/* // Added the below script for organizationalSchema by Ashwani for LT-21721 */}
@@ -309,7 +313,12 @@ export default function Home() {
                       <h2 className="pb-4">LEVEL CAPITAL IS GROWING BY LEAPS AND BOUNDS</h2>
                       <p>If we aren’t in your state today, check back often as we are expanding quickly by adding new cities, counties, and states to our innovative lending packages.</p>
                       <p>Are you ready to hammer out the details? </p>
-                      <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+14254062277" variant="dark">CALL US TODAY 425-406-2277</Button>{' '}
+
+                      {/* Comment the below line by Ashwani for LT-22135 */}
+                      {/* <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+14254062277" variant="dark">CALL US TODAY 425-406-2277</Button>{' '} */}
+
+                      {/* Added the below updated contact number by Ashwani for LT-22135 */}
+                      <Button size="lg" className="lc-primaryBtn text-uppercase mt-5" href="tel:+12062294567" variant="dark">CALL US TODAY SALES: 206-229-4567</Button>{' '}
                     </Col>
                   </Row>
                 </Container>
