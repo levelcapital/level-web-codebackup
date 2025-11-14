@@ -45,8 +45,84 @@ const nextConfig = {
           source: '/sitemap.xml',
           destination: '/SEO Implementation/sitemap/sitemap.xml',
         },
-      ]
+      ];
+        
     },
+    // Added the below redirects() method by Ashwani for LT-22119 ticket.
+    async redirects() {
+    return [
+      {
+          source: "/builder-short-form",
+          destination: "https://levelcapital.com/contact",
+          permanent: true
+      },
+      {
+          source: "/portfolio_category/executive",
+          destination: "https://levelcapital.com/your-team",
+          permanent: true
+      },
+      {
+          source: "/portfolio_category/executive/page/2",
+          destination: "https://levelcapital.com/your-team",
+          permanent: true
+      },
+      {
+          source: "/portfolio_category/sales",
+          destination: "https://levelcapital.com/your-team",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/dylan-pruitt-wholesale-portfolio-manager",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/ernie-gehre-partner",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/hillary-bal-servicing-specialist",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/jeff-coop-general-counsel",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/ryan-leopold-loan-officer-portfolio-manager",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/sarah-leipper-corporate-controller",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/shaina-harper-construction-load-processor",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/portfolio-posts/victoria-noble-construction-loan-closer",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/thank-you",
+          destination: "https://levelcapital.com",
+          permanent: true
+      },
+      {
+          source: "/wade",
+          destination: "https://levelcapital.com",
+          permanent: true
+      }
+    ];
+  },
   }
 
 module.exports = nextConfig
