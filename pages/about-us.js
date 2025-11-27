@@ -12,7 +12,11 @@ export default function AboutUs() {
     return (
         <>
             <Head>
-                <title>About Us</title>
+                {/* Comment the below line by Ashwani for LT-22192 */}
+                {/* <title>About Us</title> */}
+
+                {/* Added the below line by Ashwani for LT-22192 */}
+                <title>About Us | Residential Construction Financing | Level Capital</title>
                 {/* Comment the below line by Ashwani for LT-22111 */}
                 {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
 

@@ -94,7 +94,11 @@ export default function YourTeam() {
     return (
         <>
             <Head>
-                <title>Your Team</title>
+                {/* Comment the below line by Ashwani for LT-22192 */}
+                {/* <title>Your Team</title> */}
+
+                {/* Added the below line by Ashwani for LT-22192 */}
+                <title>Our Leadership Team | Home Builder Loans | Level Capital</title>
                 {/* Comment the below line by Ashwani for LT-22111 */}
                 {/* <meta name="description" content="Your management team includes many experienced professionals with dozens of years of financial service and real estate experience." /> */}
 
