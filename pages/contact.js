@@ -14,7 +14,11 @@ export default function Contact() {
     return (
         <>
             <Head>
-                <title>Level Capital : Contact</title>
+                {/* Comment the below line by Ashwani for LT-22192 */}
+                {/* <title>Level Capital : Contact</title> */}
+
+                {/* Added the below line by Ashwani for LT-22192 */}
+                <title>Contact Us | Email, Phone & Office Address | Level Capital</title>
                 {/* Comment the below line by Ashwani for LT-22111 */}
                 {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
 

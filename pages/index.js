@@ -57,7 +57,11 @@ export default function Home() {
   return (
     <div className={styles.container}>
       <Head>
-        <title>Level Capital Your Private Portfolio Lender</title>
+        {/* Comment the below line by Ashwani for LT-22192 */}
+        {/* <title>Level Capital Your Private Portfolio Lender</title> */}
+
+        {/* Added the below line by Ashwani for LT-22192 */}
+        <title>Level Capital | Home Construction Loan Lenders</title>
         {/* Comment the below line by Ashwani for LT-22111 */}
         {/* <meta name="description" content="Level Capital Your Private Portfolio Lender" /> */}
 
