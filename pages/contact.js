@@ -65,7 +65,10 @@ export default function Contact() {
                                             <p className={styles.phoneNo}><Link href="tel:4254062277"><a className="lcHyperlink">Office: 425-406-2277</a></Link></p>
 
                                             {/* Added the below Sales Phone Number line by Ashwani for LT-22135 */}
-                                            <p className={styles.phoneNo}><Link href="tel:2062294567"><a className="lcHyperlink">Sales: 206-229-4567</a></Link></p>
+                                            {/* Comment the below line by Ashwani for LT-22651 */}
+                                            {/* <p className={styles.phoneNo}><Link href="tel:2062294567"><a className="lcHyperlink">Sales: 206-229-4567</a></Link></p> */}
+                                            {/* Update the Sales: 206-229-4567 Phone Number to 425-216-6790 and href tel:2062294567 to 4252166790  by Ashwani for LT-22651 */}
+                                            <p className={styles.phoneNo}><Link href="tel:4252166790"><a className="lcHyperlink">Sales: 425-216-6790</a></Link></p>
                                             <p className={styles.emailId}><Link href="mailto:info@levelcapital.com"><a className="lcHyperlink">info@levelcapital.com</a></Link></p>
                                         </div>
                                         

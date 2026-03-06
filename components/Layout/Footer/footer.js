@@ -17,7 +17,10 @@ export default function Footer(){
                 <p className="lc-contactNo">Office: 425-406-2277</p>
                 
                 {/* Added the below Sales contact number line by Ashwani for LT-22135 */}
-                <p className="lc-contactNo">Sales: 206-229-4567</p>
+                {/* Comment the below line by Ashwani for LT-22651 */}
+                {/* <p className="lc-contactNo">Sales: 206-229-4567</p> */}
+                {/* Update the Sales: 206-229-4567 Phone Number to 425-216-6790 by Ashwani for LT-22651 */}
+                <p className="lc-contactNo">Sales: 425-216-6790</p>
               </div>
               <div className="lc-footerLinks mb-0">
                 <ul>
