@@ -2,6 +2,7 @@ import { Col, Row, Form, Button } from "react-bootstrap";
 import React, { useState, useEffect, useRef } from "react";
 import { useCookies } from "react-cookie"
 import Cookies from "js-cookie";
+import ReCAPTCHA from 'react-google-recaptcha';  // Added by Ashwani for LT-22659
 
 export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
@@ -12,6 +13,15 @@ export default function ConsultationForm() {
     const [cookie, setCookie] = useCookies(["user"])
     const [needToCloseIn, setNeedToCloseIn] = useState("");
     //const recaptchaRef = React.createRef();
+
+    // Added the below code by Ashwani for LT-22659
+    const [captchaToken, setCaptchaToken] = useState(null);
+    const [error, setError] = useState("");
+
+    const handleCaptchaChange = (token) => {
+        setCaptchaToken(token);
+        if (token) setError(""); // Clear error when user completes captcha
+    };
     
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -22,7 +32,7 @@ export default function ConsultationForm() {
                 let dd=dateArray[2];; 
                 let formatedDate=mm+'/'+dd+'/'+yyyy;
                 console.log('formatedDate '+formatedDate);
-                setNeedToCloseIn(formatedDate);
+                setNeedToCloseIn(formatedDate); 
             }
             
         }else{      
@@ -36,12 +46,21 @@ export default function ConsultationForm() {
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            event.preventDefault();       
+            event.preventDefault();  
+
+            // Added the below code by Ashwani for LT-22659
+            if (!captchaToken) {
+                setError("Please complete the reCAPTCHA verification.");
+                return;
+            }     
         } else {       
             let date = new Date();
             //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
             Cookies.set("token", date, { expires: 3}); //for 3 days
             setCookie(Cookies.get('token')); 
+
+            setError(""); // Added the line by Ashwani for LT-22659
+            //formRef.current.submit();
         }       
        
     };
@@ -166,6 +185,23 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow">
                         <Col>
                             <label htmlFor="description">Description</label><textarea className="form-control" placeholder="What would you like to discuss?" name="description"></textarea>
+                        </Col>
+                    </Row>
+                    {/* Added the below code by Ashwani for LT-22659 */}
+                    <Row className="lcFormRow">
+                        <Col>
+                            {/* reCAPTCHA Widget */}
+                            <ReCAPTCHA
+                            sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
+                            onChange={handleCaptchaChange}
+                            />
+
+                            {/* Error Message Display */}
+                            {error && (
+                            <p style={{ color: 'red', marginTop: '10px', fontSize: '14px' }}>
+                                {error}
+                            </p>
+                            )}
                         </Col>
                     </Row>
                     <Row className="lcFormRow align-items-center">                  
