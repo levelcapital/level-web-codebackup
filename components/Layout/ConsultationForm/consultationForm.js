@@ -195,7 +195,7 @@ export default function ConsultationForm() {
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
                             ref={captchaRef}
-                            sitekey={Credentials.env.REACT_APP_RECAPTCHA_SITE_KEY}
+                            sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY}
                             onChange={handleCaptchaChange}
                             />
 
