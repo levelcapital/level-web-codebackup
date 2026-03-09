@@ -17,7 +17,7 @@ export default function ConsultationForm() {
     // Added the below code by Ashwani for LT-22659
     const captchaRef = useRef();
 
-    const [captchaToken, setCaptchaToken] = useState(null);
+    const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
 
     const handleChange = event => {         
@@ -37,9 +37,12 @@ export default function ConsultationForm() {
         }
     };
 
-    const handleCaptchaChange = (token) => {
-        console.log("Captcha Token:", token);
-        setCaptchaToken(token);
+    const handleCaptchaChange = (value) => {
+        console.log("Captcha Token1:", value);
+        if(value){
+            setIsVerified(true);
+            console.log("Captcha value2:", token);
+        }
     };
 
     const handleSubmit = async (event) => {
@@ -49,9 +52,9 @@ export default function ConsultationForm() {
             event.stopPropagation();   
             //event.preventDefault();  
         } else {
-            console.log('--'+captchaToken);
+            console.log('--'+isVerified);
             // Added the below code by Ashwani for LT-22659
-            if (!captchaToken) {
+            if (!isVerified) {
                 setError("Please complete the reCAPTCHA verification.");
                 alert('error');
                 return;
@@ -63,7 +66,7 @@ export default function ConsultationForm() {
                 setCookie(Cookies.get('token')); 
                 ref.current.submit();
                 captchaRef.current.reset();
-                setCaptchaToken(null);
+                setIsVerified(false);
             }  
         }       
        
