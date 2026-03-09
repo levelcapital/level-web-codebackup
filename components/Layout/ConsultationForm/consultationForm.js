@@ -37,9 +37,9 @@ export default function ConsultationForm() {
         }
     };
 
-    const onCaptchaChange = (value) => {
-        setCaptchaValue(value);
-        setError("");
+    const handleCaptchaChange = (token) => {
+        console.log("Captcha Token:", token);
+        setCaptchaToken(token);
     };
 
     const handleSubmit = async (event) => {
@@ -62,6 +62,8 @@ export default function ConsultationForm() {
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
                 ref.current.submit();
+                captchaRef.current.reset();
+                setCaptchaToken(null);
             }  
         }       
        
@@ -196,7 +198,7 @@ export default function ConsultationForm() {
                             <ReCAPTCHA
                             ref={captchaRef}
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
-                            onChange={onCaptchaChange}
+                            onChange={handleCaptchaChange}
                             />
 
                             {/* Error Message Display */}
