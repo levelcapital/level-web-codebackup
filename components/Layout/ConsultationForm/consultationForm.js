@@ -41,11 +41,11 @@ export default function ConsultationForm() {
     };
 
     const handleSubmit = async (event) => {
-        // event.preventDefault();
+        event.preventDefault();
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            event.preventDefault();  
+            //event.preventDefault();  
         } else {
             console.log('--'+captchaToken);
             // Added the below code by Ashwani for LT-22659
