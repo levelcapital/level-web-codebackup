@@ -64,8 +64,9 @@ export default function ConsultationForm() {
                 //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
-                ref.current.submit();
-                captchaRef.current.reset();
+                setError("");
+                // ref.current.submit();
+                // captchaRef.current.reset();
                 setIsVerified(false);
             }  
         }       
