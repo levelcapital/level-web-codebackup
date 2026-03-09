@@ -14,11 +14,10 @@ export default function ConsultationForm() {
     const [needToCloseIn, setNeedToCloseIn] = useState("");
     //const recaptchaRef = React.createRef();
 
-    const handleCaptchaChange = (token) => {
-        setCaptchaToken(token);
-        if (token) setError(""); // Clear error when user completes captcha
-    };
-    
+    // Added the below code by Ashwani for LT-22659
+    const [captchaValue, setCaptchaValue] = useState(null);
+    const [error, setError] = useState("");
+
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
             let dateArray=event.target.value.split('-');            
@@ -34,7 +33,11 @@ export default function ConsultationForm() {
         }else{      
             setMyValue(event.target.value);
         }
-        
+    };
+
+    const onCaptchaChange = (value) => {
+        setCaptchaValue(value);
+        setError("");
     };
 
     const handleSubmit = async (event) => {
@@ -43,23 +46,20 @@ export default function ConsultationForm() {
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
             event.preventDefault();  
-
+        } else {
+            console.log('--'+captchaToken);
             // Added the below code by Ashwani for LT-22659
             if (!captchaToken) {
                 setError("Please complete the reCAPTCHA verification.");
+                alert('error');
                 return;
-            }     
-        } else {
-            const captchaValue = ref.current.getValue();
-            console.log('--captchaValue--'+captchaValue);
-            if (!captchaValue) {
-                alert('Please verify the reCAPTCHA!');
-            }else{       
+            }else{
+                alert('success');
                 let date = new Date();
                 //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
-            }
+            }  
         }       
        
     };
@@ -79,7 +79,7 @@ export default function ConsultationForm() {
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
-                            <input type="hidden" name="oid" value="00D2E0000012vq0" />
+                            <input type="hidden" name="oid" value="00DVD0000047wMj" />
                             <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
@@ -192,7 +192,11 @@ export default function ConsultationForm() {
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
+                             onChange={onCaptchaChange}
                             />
+
+                            {/* Error Message Display */}
+                            {error && <p style={{color:'red'}}>{error}</p>}
                         </Col>
                     </Row>
                     <Row className="lcFormRow align-items-center">                  
