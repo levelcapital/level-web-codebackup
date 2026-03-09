@@ -195,7 +195,7 @@ export default function ConsultationForm() {
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
                             ref={captchaRef}
-                            sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY}
+                            sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
                             onChange={handleCaptchaChange}
                             />
 
