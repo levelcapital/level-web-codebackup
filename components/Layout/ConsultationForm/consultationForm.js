@@ -52,6 +52,7 @@ export default function ConsultationForm() {
         } else {
             // Added the below code by Ashwani for LT-22659
             if (!isVerified) {
+                event.preventDefault();
                 setError("Please complete the reCAPTCHA verification.");
                 return;
             }else{
