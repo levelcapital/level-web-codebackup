@@ -15,7 +15,9 @@ export default function ConsultationForm() {
     //const recaptchaRef = React.createRef();
 
     // Added the below code by Ashwani for LT-22659
-    const [captchaValue, setCaptchaValue] = useState(null);
+    const captchaRef = useRef();
+
+    const [captchaToken, setCaptchaToken] = useState(null);
     const [error, setError] = useState("");
 
     const handleChange = event => {         
@@ -59,6 +61,7 @@ export default function ConsultationForm() {
                 //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
+                ref.current.submit();
             }  
         }       
        
@@ -191,8 +194,9 @@ export default function ConsultationForm() {
                         <Col>
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
+                            ref={captchaRef}
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
-                             onChange={onCaptchaChange}
+                            onChange={onCaptchaChange}
                             />
 
                             {/* Error Message Display */}
