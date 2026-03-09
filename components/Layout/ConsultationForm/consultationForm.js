@@ -16,7 +16,6 @@ export default function ConsultationForm() {
 
     // Added the below code by Ashwani for LT-22659
     const captchaRef = useRef();
-
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
 
@@ -37,40 +36,35 @@ export default function ConsultationForm() {
         }
     };
 
+    // Added the below function by Ashwani for LT-22659
     const handleCaptchaChange = (value) => {
-        console.log("Captcha Token1:", value);
+        console.log("Captcha Token:", value);
         if(value){
             setIsVerified(true);
-            console.log("Captcha value2:", token);
         }
     };
 
     const handleSubmit = async (event) => {
-        event.preventDefault();
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            //event.preventDefault();  
+            event.preventDefault();  
         } else {
-            console.log('--'+isVerified);
             // Added the below code by Ashwani for LT-22659
             if (!isVerified) {
                 setError("Please complete the reCAPTCHA verification.");
-                alert('error');
                 return;
             }else{
-                alert('success');
                 let date = new Date();
                 //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
+                
+                // Added the below line by Ashwani for LT-22659
                 setError("");
-                // ref.current.submit();
-                // captchaRef.current.reset();
                 setIsVerified(false);
             }  
         }       
-       
     };
     React.useEffect(() => {
         renderForm();
@@ -88,7 +82,7 @@ export default function ConsultationForm() {
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
-                            <input type="hidden" name="oid" value="00DVD0000047wMj" />
+                            <input type="hidden" name="oid" value="00D2E0000012vq0" />
                             <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
@@ -201,7 +195,7 @@ export default function ConsultationForm() {
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
                             ref={captchaRef}
-                            sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
+                            sitekey={Credentials.env.REACT_APP_RECAPTCHA_SITE_KEY}
                             onChange={handleCaptchaChange}
                             />
 
