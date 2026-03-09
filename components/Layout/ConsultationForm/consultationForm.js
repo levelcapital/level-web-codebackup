@@ -197,11 +197,11 @@ export default function ConsultationForm() {
                             />
 
                             {/* Error Message Display */}
-                            {error && (
+                            {/* {error && (
                             <p style={{ color: 'red', marginTop: '10px', fontSize: '14px' }}>
                                 {error}
                             </p>
-                            )}
+                            )} */}
                         </Col>
                     </Row>
                     <Row className="lcFormRow align-items-center">                  
