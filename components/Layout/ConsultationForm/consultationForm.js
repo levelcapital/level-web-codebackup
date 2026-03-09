@@ -14,10 +14,6 @@ export default function ConsultationForm() {
     const [needToCloseIn, setNeedToCloseIn] = useState("");
     //const recaptchaRef = React.createRef();
 
-    // Added the below code by Ashwani for LT-22659
-    const [captchaToken, setCaptchaToken] = useState(null);
-    const [error, setError] = useState("");
-
     const handleCaptchaChange = (token) => {
         setCaptchaToken(token);
         if (token) setError(""); // Clear error when user completes captcha
@@ -53,14 +49,17 @@ export default function ConsultationForm() {
                 setError("Please complete the reCAPTCHA verification.");
                 return;
             }     
-        } else {       
-            let date = new Date();
-            //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
-            Cookies.set("token", date, { expires: 3}); //for 3 days
-            setCookie(Cookies.get('token')); 
-
-            setError(""); // Added the line by Ashwani for LT-22659
-            //formRef.current.submit();
+        } else {
+            const captchaValue = ref.current.getValue();
+            console.log('--captchaValue--'+captchaValue);
+            if (!captchaValue) {
+                alert('Please verify the reCAPTCHA!');
+            }else{       
+                let date = new Date();
+                //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+                Cookies.set("token", date, { expires: 3}); //for 3 days
+                setCookie(Cookies.get('token')); 
+            }
         }       
        
     };
@@ -193,15 +192,7 @@ export default function ConsultationForm() {
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
-                            onChange={handleCaptchaChange}
                             />
-
-                            {/* Error Message Display */}
-                            {error && (
-                            <p style={{ color: 'red', marginTop: '10px', fontSize: '14px' }}>
-                                {error}
-                            </p>
-                            )}
                         </Col>
                     </Row>
                     <Row className="lcFormRow align-items-center">                  
