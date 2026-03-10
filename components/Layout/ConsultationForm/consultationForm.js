@@ -16,7 +16,7 @@ export default function ConsultationForm() {
     // Added the below code by Ashwani for LT-22659
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
-    const [allowSubmit, setAllowSubmit] = useState(false);
+    //const [allowSubmit, setAllowSubmit] = useState(false);
 
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -47,22 +47,20 @@ export default function ConsultationForm() {
             event.stopPropagation();   
             //event.preventDefault();  
         } else {
-            if (!allowSubmit) {
-                // Added the below code by Ashwani for LT-22659
-                if (!isVerified) {
-                    setError("Please complete the reCAPTCHA verification.");
-                    return;
-                }else{
-                    let date = new Date();
-                    //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
-                    Cookies.set("token", date, { expires: 3}); //for 3 days
-                    setCookie(Cookies.get('token')); 
-                    
-                    // Added the below line by Ashwani for LT-22659
-                    setAllowSubmit(true);
-                    form.submit();
-                }  
-            }
+            // Added the below code by Ashwani for LT-22659
+            if (!isVerified) {
+                setError("Please complete the reCAPTCHA verification.");
+                return;
+            }else{
+                let date = new Date();
+                //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+                Cookies.set("token", date, { expires: 3}); //for 3 days
+                setCookie(Cookies.get('token')); 
+                
+                // Added the below line by Ashwani for LT-22659
+                form.submit();
+            }  
+            
         }       
     };
     React.useEffect(() => {
