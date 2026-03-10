@@ -12,13 +12,11 @@ export default function ConsultationForm() {
     const [myValue, setMyValue] = useState("");
     const [cookie, setCookie] = useCookies(["user"])
     const [needToCloseIn, setNeedToCloseIn] = useState("");
-    //const recaptchaRef = React.createRef();
-
+    
     // Added the below code by Ashwani for LT-22659
-    const captchaRef = useRef();
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
-    //const formRef = useRef(null);
+    const [allowSubmit, setAllowSubmit] = useState(false);
 
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -31,7 +29,6 @@ export default function ConsultationForm() {
                 console.log('formatedDate '+formatedDate);
                 setNeedToCloseIn(formatedDate); 
             }
-            
         }else{      
             setMyValue(event.target.value);
         }
@@ -39,10 +36,8 @@ export default function ConsultationForm() {
 
     // Added the below function by Ashwani for LT-22659
     const handleCaptchaChange = (value) => {
-        console.log("Captcha Token:", value);
-        if(value){
-            setIsVerified(true);
-        }
+        // value is null if the captcha expires or is unchecked
+        setIsVerified(!!value);
     };
 
     const handleSubmit = async (event) => {
@@ -52,26 +47,22 @@ export default function ConsultationForm() {
             event.stopPropagation();   
             //event.preventDefault();  
         } else {
-            // Added the below code by Ashwani for LT-22659
-            if (!isVerified) {
-                //event.preventDefault();
-                setError("Please complete the reCAPTCHA verification.");
-                return;
-            }else{
-                let date = new Date();
-                //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
-                Cookies.set("token", date, { expires: 3}); //for 3 days
-                setCookie(Cookies.get('token')); 
-                
-                // Added the below line by Ashwani for LT-22659
-                setError("");
-                setIsVerified(false);
-                //console.log('--formRef.current--'+formRef.current);
-                // if(formRef.current) {
-                //     formRef.current.submit();
-                // }
-                form.submit();
-            }  
+            if (!allowSubmit) {
+                // Added the below code by Ashwani for LT-22659
+                if (!isVerified) {
+                    setError("Please complete the reCAPTCHA verification.");
+                    return;
+                }else{
+                    let date = new Date();
+                    //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+                    Cookies.set("token", date, { expires: 3}); //for 3 days
+                    setCookie(Cookies.get('token')); 
+                    
+                    // Added the below line by Ashwani for LT-22659
+                    setAllowSubmit(true);
+                    e.target.submit();
+                }  
+            }
         }       
     };
     React.useEffect(() => {
