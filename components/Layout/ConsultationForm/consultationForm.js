@@ -52,7 +52,7 @@ export default function ConsultationForm() {
         } else {
             // Added the below code by Ashwani for LT-22659
             if (!isVerified) {
-                event.preventDefault();
+                //event.preventDefault();
                 setError("Please complete the reCAPTCHA verification.");
                 return;
             }else{
@@ -64,6 +64,7 @@ export default function ConsultationForm() {
                 // Added the below line by Ashwani for LT-22659
                 setError("");
                 setIsVerified(false);
+                ref.current.submit();
             }  
         }       
     };
