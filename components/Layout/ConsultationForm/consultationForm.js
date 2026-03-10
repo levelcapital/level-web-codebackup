@@ -46,7 +46,7 @@ export default function ConsultationForm() {
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
             event.preventDefault();  
-        } //else {
+        } else {
             // Added the below code by Ashwani for LT-22659
             /*if (!isVerified) {
                 setError("Please complete the reCAPTCHA verification.");
@@ -61,7 +61,7 @@ export default function ConsultationForm() {
             //    form.submit();
             //}  
             
-        //}       
+        }       
     };
     React.useEffect(() => {
         renderForm();
