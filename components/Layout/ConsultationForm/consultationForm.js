@@ -8,7 +8,7 @@ export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
-    const ref = useRef(null);
+    const ref = useRef();
     const [myValue, setMyValue] = useState("");
     const [cookie, setCookie] = useCookies(["user"])
     const [needToCloseIn, setNeedToCloseIn] = useState("");
@@ -18,6 +18,7 @@ export default function ConsultationForm() {
     const captchaRef = useRef();
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
+    const formRef = useRef(null);
 
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -45,7 +46,7 @@ export default function ConsultationForm() {
     };
 
     const handleSubmit = async (event) => {
-        event.preventDefault();  
+        
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
@@ -65,7 +66,10 @@ export default function ConsultationForm() {
                 // Added the below line by Ashwani for LT-22659
                 setError("");
                 setIsVerified(false);
-                ref.current.submit();
+                console.log('--formRef.current--'+formRef.current);
+                if(formRef.current) {
+                    formRef.current.submit();
+                }
             }  
         }       
     };
@@ -81,7 +85,7 @@ export default function ConsultationForm() {
                 </div>);
         } else {
             return (
-                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                <Form ref={formRef} onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
