@@ -16,8 +16,7 @@ export default function ConsultationForm() {
     // Added the below code by Ashwani for LT-22659
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
-    //const [allowSubmit, setAllowSubmit] = useState(false);
-
+    
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
             let dateArray=event.target.value.split('-');            
@@ -41,11 +40,11 @@ export default function ConsultationForm() {
     };
 
     const handleSubmit = async (event) => {
-        event.preventDefault();
+        event.preventDefault(); // Added by Ashwani for LT-22659
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            //event.preventDefault();  
+            //event.preventDefault(); // Comment by Ashwani for LT-22659  
         } else {
             // Added the below code by Ashwani for LT-22659
             if (!isVerified) {
@@ -56,9 +55,7 @@ export default function ConsultationForm() {
                 //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
-                
-                // Added the below line by Ashwani for LT-22659
-                form.submit();
+                form.submit(); // Added the below line by Ashwani for LT-22659
             }  
         }       
     };
@@ -189,8 +186,7 @@ export default function ConsultationForm() {
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
-                            onChange={handleCaptchaChange}
-                            />
+                            onChange={handleCaptchaChange} />
 
                             {/* Error Message Display */}
                             {error && <p style={{color:'red'}}>{error}</p>}
@@ -199,6 +195,7 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow align-items-center">                  
                         <Col>&nbsp;</Col>
                         <Col>
+                            {/* remove the name="submit" attribute by Ashwani for LT-22659 ticket because if we are using the name="submit" we will not able to submit the form manually using the form.submit() method. */}
                             <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark">Submit</Button>
                         </Col>
                     </Row>        
