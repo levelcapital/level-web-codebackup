@@ -204,7 +204,7 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow align-items-center">                  
                         <Col>&nbsp;</Col>
                         <Col>
-                            <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
+                            <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark">Submit</Button>
                         </Col>
                     </Row>        
                 </Form>
