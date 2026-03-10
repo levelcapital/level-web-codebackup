@@ -45,10 +45,11 @@ export default function ConsultationForm() {
     };
 
     const handleSubmit = async (event) => {
+        event.preventDefault();  
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            event.preventDefault();  
+            //event.preventDefault();  
         } else {
             // Added the below code by Ashwani for LT-22659
             if (!isVerified) {
@@ -80,7 +81,7 @@ export default function ConsultationForm() {
                 </div>);
         } else {
             return (
-                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                <Form ref={ref} onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
