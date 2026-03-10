@@ -60,7 +60,7 @@ export default function ConsultationForm() {
                     
                     // Added the below line by Ashwani for LT-22659
                     setAllowSubmit(true);
-                    e.target.submit();
+                    event.target.submit();
                 }  
             }
         }       
