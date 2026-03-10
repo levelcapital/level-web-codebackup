@@ -18,7 +18,7 @@ export default function ConsultationForm() {
     const captchaRef = useRef();
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
-    const formRef = useRef(null);
+    //const formRef = useRef(null);
 
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -66,10 +66,11 @@ export default function ConsultationForm() {
                 // Added the below line by Ashwani for LT-22659
                 setError("");
                 setIsVerified(false);
-                console.log('--formRef.current--'+formRef.current);
-                if(formRef.current) {
-                    formRef.current.submit();
-                }
+                //console.log('--formRef.current--'+formRef.current);
+                // if(formRef.current) {
+                //     formRef.current.submit();
+                // }
+                form.submit();
             }  
         }       
     };
@@ -85,7 +86,7 @@ export default function ConsultationForm() {
                 </div>);
         } else {
             return (
-                <Form ref={formRef} onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
