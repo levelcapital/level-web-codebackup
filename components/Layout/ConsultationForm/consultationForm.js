@@ -193,7 +193,6 @@ export default function ConsultationForm() {
                         <Col>
                             {/* reCAPTCHA Widget */}
                             <ReCAPTCHA
-                            ref={captchaRef}
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
                             onChange={handleCaptchaChange}
                             />
