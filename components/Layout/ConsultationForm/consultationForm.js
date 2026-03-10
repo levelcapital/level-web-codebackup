@@ -45,23 +45,23 @@ export default function ConsultationForm() {
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            //event.preventDefault();  
-        } else {
+            event.preventDefault();  
+        } //else {
             // Added the below code by Ashwani for LT-22659
-            if (!isVerified) {
+            /*if (!isVerified) {
                 setError("Please complete the reCAPTCHA verification.");
                 return;
-            }else{
+            }else{*/
                 let date = new Date();
                 //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
                 Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
                 
                 // Added the below line by Ashwani for LT-22659
-                form.submit();
-            }  
+            //    form.submit();
+            //}  
             
-        }       
+        //}       
     };
     React.useEffect(() => {
         renderForm();
