@@ -8,7 +8,7 @@ export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [validated, setValidated] = useState(false);
-    const ref = useRef();
+    const ref = useRef(null);
     const [myValue, setMyValue] = useState("");
     const [cookie, setCookie] = useCookies(["user"])
     const [needToCloseIn, setNeedToCloseIn] = useState("");
@@ -81,7 +81,7 @@ export default function ConsultationForm() {
                 </div>);
         } else {
             return (
-                <Form ref={ref} onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
