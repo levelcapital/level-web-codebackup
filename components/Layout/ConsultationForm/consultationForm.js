@@ -82,8 +82,6 @@ export default function ConsultationForm() {
                             <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
-                            <input type="hidden" name="debug" value="1" />                            
-                            <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
