@@ -41,7 +41,7 @@ export default function ConsultationForm() {
     };
 
     const handleSubmit = async (event) => {
-        event.preventDefault();
+        //event.preventDefault();
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
