@@ -52,8 +52,11 @@ export default function ConsultationForm() {
                 return;
             }else{
                 let date = new Date();
-                //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
-                Cookies.set("token", date, { expires: 3}); //for 3 days
+                // UnComment the below line by Ashwani for LT-22693
+                Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+                
+                // Comment the below line by Ashwani for LT-22693
+                //Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
                 form.submit(); // Added the below line by Ashwani for LT-22659
             }  
