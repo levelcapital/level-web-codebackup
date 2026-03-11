@@ -2,6 +2,7 @@ import { Col, Row, Form, Button } from "react-bootstrap";
 import React, { useState, useEffect, useRef } from "react";
 import { useCookies } from "react-cookie"
 import Cookies from "js-cookie";
+import ReCAPTCHA from 'react-google-recaptcha';  // Added by Ashwani for LT-22659
 
 export default function ConsultationForm() {
     const [startDate, setStartDate] = useState(null);
@@ -11,7 +12,10 @@ export default function ConsultationForm() {
     const [myValue, setMyValue] = useState("");
     const [cookie, setCookie] = useCookies(["user"])
     const [needToCloseIn, setNeedToCloseIn] = useState("");
-    //const recaptchaRef = React.createRef();
+    
+    // Added the below code by Ashwani for LT-22659
+    const [isVerified, setIsVerified] = useState(false);
+    const [error, setError] = useState("");
     
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -22,28 +26,38 @@ export default function ConsultationForm() {
                 let dd=dateArray[2];; 
                 let formatedDate=mm+'/'+dd+'/'+yyyy;
                 console.log('formatedDate '+formatedDate);
-                setNeedToCloseIn(formatedDate);
+                setNeedToCloseIn(formatedDate); 
             }
-            
         }else{      
             setMyValue(event.target.value);
         }
-        
+    };
+
+    // Added the below function by Ashwani for LT-22659
+    const handleCaptchaChange = (value) => {
+        // value is null if the captcha expires or is unchecked
+        setIsVerified(!!value);
     };
 
     const handleSubmit = async (event) => {
-        // event.preventDefault();
+        event.preventDefault(); // Added by Ashwani for LT-22659
         const form = event.currentTarget;
         if (form.checkValidity() === false) {           
             event.stopPropagation();   
-            event.preventDefault();       
-        } else {       
-            let date = new Date();
-            //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
-            Cookies.set("token", date, { expires: 3}); //for 3 days
-            setCookie(Cookies.get('token')); 
+            //event.preventDefault(); // Comment by Ashwani for LT-22659  
+        } else {
+            // Added the below code by Ashwani for LT-22659
+            if (!isVerified) {
+                setError("Please complete the reCAPTCHA verification.");
+                return;
+            }else{
+                let date = new Date();
+                //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+                Cookies.set("token", date, { expires: 3}); //for 3 days
+                setCookie(Cookies.get('token')); 
+                form.submit(); // Added the below line by Ashwani for LT-22659
+            }  
         }       
-       
     };
     React.useEffect(() => {
         renderForm();
@@ -65,8 +79,6 @@ export default function ConsultationForm() {
                             <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> 
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
-                            {/* <input type="hidden" name="debug" value="1" />                            
-                            <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" />*/}
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
@@ -168,10 +180,23 @@ export default function ConsultationForm() {
                             <label htmlFor="description">Description</label><textarea className="form-control" placeholder="What would you like to discuss?" name="description"></textarea>
                         </Col>
                     </Row>
+                    {/* Added the below code by Ashwani for LT-22659 */}
+                    <Row className="lcFormRow">
+                        <Col>
+                            {/* reCAPTCHA Widget */}
+                            <ReCAPTCHA
+                            sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
+                            onChange={handleCaptchaChange} />
+
+                            {/* Error Message Display */}
+                            {error && <p style={{color:'red'}}>{error}</p>}
+                        </Col>
+                    </Row>
                     <Row className="lcFormRow align-items-center">                  
                         <Col>&nbsp;</Col>
                         <Col>
-                            <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark" name="submit">Submit</Button>
+                            {/* remove the name="submit" attribute by Ashwani for LT-22659 ticket because if we are using the name="submit" we will not able to submit the form manually using the form.submit() method. */}
+                            <Button type="submit" className="lc-primaryBtn text-uppercase" variant="dark">Submit</Button>
                         </Col>
                     </Row>        
                 </Form>
