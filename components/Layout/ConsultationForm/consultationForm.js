@@ -12,10 +12,19 @@ export default function ConsultationForm() {
     const [myValue, setMyValue] = useState("");
     const [cookie, setCookie] = useCookies(["user"])
     const [needToCloseIn, setNeedToCloseIn] = useState("");
-    
+       
     // Added the below code by Ashwani for LT-22659
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
+
+    // Added the below code by Ashwani for LT-22693
+    const ORG_SELECTION = {
+        stage: "https://level-web-stage.herokuapp.com/",
+        prod: "https://levelcapital.com/"
+    };
+    const [endPointURL, setEndPointURL] = useState(() => {
+        return window.location.href.includes("stage")?ORG_SELECTION.stage:ORG_SELECTION.prod;
+    });
     
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
@@ -52,8 +61,11 @@ export default function ConsultationForm() {
                 return;
             }else{
                 let date = new Date();
-                //Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
-                Cookies.set("token", date, { expires: 3}); //for 3 days
+                // UnComment the below line by Ashwani for LT-22693
+                Cookies.set("token", date, { expires: new Date(new Date().getTime() + 15 * 60 * 1000) }); //for 15 minutes
+                
+                // Comment the below line by Ashwani for LT-22693
+                //Cookies.set("token", date, { expires: 3}); //for 3 days
                 setCookie(Cookies.get('token')); 
                 form.submit(); // Added the below line by Ashwani for LT-22659
             }  
@@ -76,7 +88,11 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow">
                         <Col>                         
                             <input type="hidden" name="oid" value="00D2E0000012vq0" />
-                            <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> 
+                            {/* Comment the below code by Ashwani for LT-22693 */}
+                            {/* <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> */}
+
+                            {/* Set the value as endPointURL variable dynamically because value should be vary based upon the Org by Ashwani for LT-22693  */}
+                            <input type="hidden" id="retURL" name="retURL" value={endPointURL} />
                             <input type="hidden" id="lead_source" name="lead_source" value="Website" />
                             <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
                         </Col>
