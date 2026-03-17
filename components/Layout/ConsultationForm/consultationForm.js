@@ -262,9 +262,9 @@ export default function ConsultationForm() {
                             onChange={handleCaptchaChange} /> */}
 
                             {/* Updated the below line by Ashwani for LT-22735     */}
-                            {formConfig.recaptchaSiteKey && (
+                            {process.env.REACT_APP_RECAPTCHA_SITE_KEY && (
                             <ReCAPTCHA
-                            sitekey={formConfig.recaptchaSiteKey}
+                            sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY}
                             onChange={handleCaptchaChange} />
                             )}    
                             {/* Error Message Display */}
