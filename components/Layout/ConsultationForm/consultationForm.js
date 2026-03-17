@@ -46,7 +46,7 @@ export default function ConsultationForm() {
         webtoleadFormURL: process.env.WEB_TO_LEAD_FORM_URL,
         leadPotentialFundingDate: process.env.LEAD_POTENTIAL_FUNDING_DATE,
         leadSiteStateName: process.env.LEAD_SITE_STATE_NAME,
-        recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY, 
+        recaptchaSiteKey: process.env.REACT_APP_RECAPTCHA_SITE_KEY, 
         requestConsulThankYouMsg: process.env.REQUEST_CONSULATION_THANKYOU_MSG
     });
 
