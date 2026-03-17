@@ -28,8 +28,6 @@ export default function ConsultationForm() {
     // });
 
     // Added the Below Code by Ashwani for LT-22735
-    const [formConfig, setFormConfig] = useState({ orgId: '', retURL: '', leadMethod: '', leadMethodName: '', leadSourceName: '', webtoleadFormURL: '', leadPotentialFundingDate: '', leadSiteStateName: '', recaptchaSiteKey: '', requestConsulThankYouMsg: ''});
-
     let tempOrgId = ''; 
     let temretURL = '';
     if(window.location.href.includes("stage")){
@@ -39,20 +37,19 @@ export default function ConsultationForm() {
         tempOrgId = process.env.PROD_ORG_ID;
         temretURL = process.env.PRODUCTION_URL;
     }
-    // Assign all values at once
-    setFormConfig({
-      orgId: tempOrgId,
-      retURL: temretURL,
-      leadMethodID: process.env.WEB_TO_LEAD_METHOD_ID,
-      leadMethodName: process.env.WEB_TO_LEAD_METHOD_NAME,
-      leadSourceName: process.env.LEAD_SOURCE_NAME,
-      webtoleadFormURL: process.env.WEB_TO_LEAD_FORM_URL,
-      leadPotentialFundingDate: process.env.LEAD_POTENTIAL_FUNDING_DATE,
-      leadSiteStateName: process.env.LEAD_SITE_STATE_NAME,
-      recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY, 
-      requestConsulThankYouMsg: process.env.REQUEST_CONSULATION_THANKYOU_MSG
+    const [formConfig, setFormConfig] = useState({ 
+        orgId: tempOrgId,
+        retURL: temretURL,
+        leadMethodID: process.env.WEB_TO_LEAD_METHOD_ID,
+        leadMethodName: process.env.WEB_TO_LEAD_METHOD_NAME,
+        leadSourceName: process.env.LEAD_SOURCE_NAME,
+        webtoleadFormURL: process.env.WEB_TO_LEAD_FORM_URL,
+        leadPotentialFundingDate: process.env.LEAD_POTENTIAL_FUNDING_DATE,
+        leadSiteStateName: process.env.LEAD_SITE_STATE_NAME,
+        recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY, 
+        requestConsulThankYouMsg: process.env.REQUEST_CONSULATION_THANKYOU_MSG
     });
-    
+
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
             let dateArray=event.target.value.split('-');            
