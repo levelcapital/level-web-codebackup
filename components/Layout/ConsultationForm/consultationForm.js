@@ -45,8 +45,7 @@ export default function ConsultationForm() {
         leadSourceName: process.env.LEAD_SOURCE_NAME,
         webtoleadFormURL: process.env.WEB_TO_LEAD_FORM_URL,
         leadPotentialFundingDate: process.env.LEAD_POTENTIAL_FUNDING_DATE,
-        leadSiteStateName: process.env.LEAD_SITE_STATE_NAME,
-        recaptchaSiteKey: process.env.REACT_APP_RECAPTCHA_SITE_KEY, 
+        leadSiteStateName: process.env.LEAD_SITE_STATE_NAME, 
         requestConsulThankYouMsg: process.env.REQUEST_CONSULATION_THANKYOU_MSG
     });
 
@@ -263,7 +262,7 @@ export default function ConsultationForm() {
 
                             {/* Updated the below line by Ashwani for LT-22735     */}
                             <ReCAPTCHA
-                            sitekey={formConfig.recaptchaSiteKey}
+                            sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY}
                             onChange={handleCaptchaChange} />
 
                             {/* Error Message Display */}
