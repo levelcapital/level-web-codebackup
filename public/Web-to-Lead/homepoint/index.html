@@ -61,15 +61,22 @@
       </div>
       <div id="contact" class="row">
         <div class="col p-0">
-          <form id="contact-form" action=https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8 method="POST">
+          <!-- Comment the below line by Ashwani for LT-22735 -->
+          <!-- <form id="contact-form" action=https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8 method="POST"> -->
+          <form id="contact-form" action="" method="POST"> <!-- Update the line by Ashwani for LT-22735 -->
             <!-- <input type=hidden name='captcha_settings' value='{"keyname":"reCAPTCHAv2_09_12_2022","fallback":"true","orgId":"00D2E0000012vq0","ts":""}'> -->
             <input type="hidden" id="oid" name="oid" value="">
-            <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
-            <input type="hidden" id="lead_source" name="lead_source" value="Homepoint">
+            <!-- <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+            <input type="hidden" id="recordType" name="recordType" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+            <!-- <input type="hidden" id="lead_source" name="lead_source" value="Homepoint"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+            <input type="hidden" id="lead_source" name="lead_source" value=""> <!-- Update the line by Ashwani for LT-22735 -->
             <input type="hidden" id="retURL" name="retURL" value="">
-            <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead">
-            <input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Broker">
-            <input type="hidden" id="referral_contact2_type" name="00N6R00000JS8RB" value="">
+            <!-- <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+            <input type="hidden" id="lead_method" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+            <!-- <input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Broker"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+            <input type="hidden" id="referral_contact1_type" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+            <!-- <input type="hidden" id="referral_contact2_type" name="00N6R00000JS8RB" value=""> --> <!-- Comment the line by Ashwani for LT-22735 -->
+            <input type="hidden" id="referral_contact2_type" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
             <!-- <input type="hidden" name="debug" value="1" />
             <input type="hidden" name="debugEmail" value="deployments@levelcapital.com" /> -->
            
@@ -92,7 +99,9 @@
                      <a class="btn-homepoint" href=https://levelcapital.com>Visit levelcapital.com</a>
                   </div>
                   <div class="mb-5 mt-5 text-center">
-                    <a class="btn-homepoint" href=https://levelcapital.com/homepoint>Refer Another Builder</a>
+                    <!-- Comment the below line by Ashwani for LT-22735  -->
+                    <!-- <a class="btn-homepoint" href=https://levelcapital.com/homepoint>Refer Another Builder</a> -->
+                    <a id="homepoint-btn" class="btn-homepoint" href="">Refer Another Builder</a> <!-- Update the line by Ashwani for LT-22735 -->
                   </div>
                 </div>
                 <div id="form-components">
@@ -269,10 +278,29 @@
     <script src=https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js></script>
     <script src="./../../assets/wtl-assets/homepoint/app.js"></script>
     <script type="module">
-      import { oid, retURLhomepoint } from "./../../assets/wtl-assets/appparams.js";
+      // import { oid, retURLhomepoint } from "./../../assets/wtl-assets/appparams.js";
+      import { env } from "./../../assets/wtl-assets/appparams.js";
+      console.log(env);
+      // Added the below code by Ashwani for LT-22735
+		  const form = document.getElementById('contact-form');
+      form.action = env.NODE_MODULE_FORM_ACTION;
       
-      document.getElementById("oid").value = oid;//assign the oid on load
-      document.getElementById("retURL").value = retURLhomepoint;//assign the URL on load
+      // document.getElementById("oid").value = oid;//assign the oid on load // Comment the line by Ashwani for LT-22735
+      document.getElementById("oid").value = env.NODE_MODULE_ORGID;//assign the oid on load // Update the line by Ashwani for LT-22735
+      // document.getElementById("retURL").value = retURLhomepoint;//assign the URL on load // Comment the line by Ashwani for LT-22735
+      document.getElementById("retURL").value = env.NODE_MODULE_THANKYOU_MSG;//assign the URL on load // Update the line by Ashwani for LT-22735
+
+      // Added the below code by Ashwani for LT-22735
+      document.getElementById("homepoint-btn").href = env.NODE_MODULE_RETURN_URL;
+      document.getElementById("recordType").value = env.NODE_MODULE_RECORT_TYPE;
+      document.getElementById("lead_source").value = env.NODE_MODULE_LEAD_SOURCE;
+      document.getElementById("lead_method").name = env.NODE_MODULE_LEAD_METHOD[0];
+      document.getElementById("lead_method").value = env.NODE_MODULE_LEAD_METHOD[1];
+      document.getElementById("referral_contact1_type").name = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[0];
+      document.getElementById("referral_contact1_type").value = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[1];
+      document.getElementById("referral_contact2_type").name = env.NODE_MODULE_REFERRAL_CONTACT2_TYPE[0];
+      document.getElementById("referral_contact2_type").value = env.NODE_MODULE_REFERRAL_CONTACT2_TYPE[1];
+     
     </script>
   </body>
 </html>

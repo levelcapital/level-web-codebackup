@@ -65,18 +65,27 @@
 		</div>
 		<div id="contact" class="row">
 			<div class="col p-0">
-				<form id="contact-form"
-					action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+				<!-- Comment the below line by Ashwani for LT-22735 -->
+				<!-- <form id="contact-form"
+					action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST"> -->
 
+				<!-- Update the below line by Ashwani for LT-22735 -->
+				<form id="contact-form" action="" method="POST">	
 					<!-- <input type=hidden name='captcha_settings' value='{"keyname":"reCAPTCHAv2_09_12_2022","fallback":"true","orgId":"00D2E0000012vq0","ts":""}'> -->
 					<input type="hidden" id="oid" name="oid" value="">
-					<input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
-					<input type="hidden" id="lead_source" name="lead_source" value="Civic Financial Services">
+					<!-- <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="recordType" name="recordType" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+					<!-- <input type="hidden" id="lead_source" name="lead_source" value="Civic Financial Services"> -->  <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="lead_source" name="lead_source" value=""> <!-- Update the line by Ashwani for LT-22735 -->
 					<input type="hidden" id="retURL" name="retURL" value="">
-					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead">
-					<input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Retail Loan Officer">
-					<input type="hidden" id="referral-org-nmls" name="00N6R00000JGGo2" value="1099109">
-					<input type="hidden" id="referral-company" name="00N6R00000J8BB6" value="Civic Financial Services">
+					<!-- <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="lead_method" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+					<!-- <input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Retail Loan Officer"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="referral_contact1_type" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+					<!-- <input type="hidden" id="referral-org-nmls" name="00N6R00000JGGo2" value="1099109"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="referral-org-nmls" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+					<!-- <input type="hidden" id="referral-company" name="00N6R00000J8BB6" value="Civic Financial Services"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="referral-company" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
 					<!-- <input type="hidden" id="debug" name="debug" value="1">
 					<input type="hidden" id="debugEmail" name="debugEmail" value="deployments@levelcapital.com"> -->
 
@@ -101,7 +110,10 @@
 										levelcapital.com</a>	
 								</div>
 								<div class="mb-5 mt-5 text-center">
-									<a class="btn-homeowners" href="https://levelcapital.com/civic">Submit Another Form</a>
+									<!-- Comment the below line by Ashwani for LT-22735 -->
+									<!-- <a class="btn-homeowners" href="https://levelcapital.com/civic">Submit Another Form</a> -->
+									<!-- Update the below line by Ashwani for LT-22735 -->
+									<a id="btn-civic" class="btn-homeowners" href="">Submit Another Form</a>
 								</div>
 							</div>
 
@@ -263,11 +275,32 @@
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/civic/app.js"></script>
 	<script type="module">
-        import { oid, retURLcivic } from "./../../assets/wtl-assets/appparams.js";
+        // import { oid, retURLcivic } from "./../../assets/wtl-assets/appparams.js"; // Comment the line by Ashwani for LT-22735
+        import { env } from "./../../assets/wtl-assets/appparams.js"; // Update the line by Ashwani for LT-22735
         
-        document.getElementById("oid").value = oid;//assign the oid on load
-		document.getElementById("retURL").value = retURLcivic;//assign the URL on load
-    </script>
+		console.log(env);
+		// Added the below code by Ashwani for LT-22735
+		const form = document.getElementById('contact-form');
+        form.action = env.NODE_MODULE_FORM_ACTION;
+		// document.getElementById("oid").value = oid;//assign the oid on load // Comment the line by Ashwani for LT-22735
+		document.getElementById("oid").value = env.NODE_MODULE_ORGID;//assign the oid on load // Update the line by Ashwani for LT-22735
+
+		// document.getElementById("retURL").value = retURLcivic;//assign the URL on load // Comment the line by Ashwani for LT-22735
+		document.getElementById("retURL").value = env.NODE_MODULE_THANKYOU_MSG;//assign the URL on load // Update the line by Ashwani for LT-22735
+
+		// Added the below code by Ashwani for LT-22735
+		document.getElementById("btn-civic").href = env.NODE_MODULE_RETURN_URL;
+		document.getElementById("recordType").value = env.NODE_MODULE_RECORT_TYPE;
+		document.getElementById("lead_source").value = env.NODE_MODULE_LEAD_SOURCE;
+		document.getElementById("lead_method").name = env.NODE_MODULE_LEAD_METHOD[0];
+		document.getElementById("lead_method").value = env.NODE_MODULE_LEAD_METHOD[1];
+		document.getElementById("referral_contact1_type").name = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[0];
+		document.getElementById("referral_contact1_type").value = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[1];
+		document.getElementById("referral-company").name = env.NODE_MODULE_REFERRAL_COMPANY[0];
+		document.getElementById("referral-company").value = env.NODE_MODULE_REFERRAL_COMPANY[1];
+		document.getElementById("referral-org-nmls").name = env.NODE_MODULE_REFERRAL_ORG_NMLS[0];
+		document.getElementById("referral-org-nmls").value = env.NODE_MODULE_REFERRAL_ORG_NMLS[1];
+	</script>
 </body>
 
 </html>

@@ -29,25 +29,29 @@ export default function ConsultationForm() {
 
     // Added the Below Code by Ashwani for LT-22735
     let tempOrgId = ''; 
-    let temretURL = '';
-    if(window.location.href.includes("stage")){
-        tempOrgId = process.env.UAT_ORG_ID;
-        temretURL = process.env.STAGE_URL;
+    let tempRetURL = '';
+    let tempWebtoLeadFormURL = '';
+    if(window.location.href.includes(process.env.NEXT_PUBLIC__ORG_NAME)){
+        tempOrgId = process.env.NEXT_PUBLIC_UAT_ORG_ID;
+        tempRetURL = process.env.NEXT_PUBLIC_STAGE_URL;
+        tempWebtoLeadFormURL = process.env.NEXT_PUBLIC_WEB_TO_LEAD_UAT_FORM_URL;
     }else{
-        tempOrgId = process.env.PROD_ORG_ID;
-        temretURL = process.env.PRODUCTION_URL;
+        tempOrgId = process.env.NEXT_PUBLIC_PROD_ORG_ID;
+        tempRetURL = process.env.NEXT_PUBLIC_PRODUCTION_URL;
+        tempWebtoLeadFormURL = process.env.NEXT_PUBLIC_WEB_TO_LEAD_PROD_FORM_URL;
     }
+
     const [formConfig, setFormConfig] = useState({ 
         orgId: tempOrgId,
-        retURL: temretURL,
-        leadMethodID: process.env.WEB_TO_LEAD_METHOD_ID,
-        leadMethodName: process.env.WEB_TO_LEAD_METHOD_NAME,
-        leadSourceName: process.env.LEAD_SOURCE_NAME,
-        webtoleadFormURL: process.env.WEB_TO_LEAD_FORM_URL,
-        leadPotentialFundingDate: process.env.LEAD_POTENTIAL_FUNDING_DATE,
-        leadSiteStateName: process.env.LEAD_SITE_STATE_NAME,
-        recaptchaSiteKey: process.env.REACT_APP_RECAPTCHA_SITE_KEY, 
-        requestConsulThankYouMsg: process.env.REQUEST_CONSULATION_THANKYOU_MSG
+        retURL: tempRetURL,
+        leadMethodID: process.env.NEXT_PUBLIC_WEB_TO_LEAD_METHOD_ID,
+        leadMethodName: process.env.NEXT_PUBLIC_WEB_TO_LEAD_METHOD_NAME,
+        leadSourceName: process.env.NEXT_PUBLIC_LEAD_SOURCE_NAME,
+        webtoleadFormURL: tempWebtoLeadFormURL,
+        leadPotentialFundingDate: process.env.NEXT_PUBLIC_LEAD_POTENTIAL_FUNDING_DATE,
+        leadSiteStateName: process.env.NEXT_PUBLIC_LEAD_SITE_STATE_NAME,
+        recaptchaSiteKey: process.env.NEXT_PUBLIC__RECAPTCHA_SITE_KEY, 
+        requestConsulThankYouMsg: process.env.NEXT_PUBLIC_REQUEST_CONSULATION_THANKYOU_MSG
     });
 
     const handleChange = event => {         
@@ -261,12 +265,12 @@ export default function ConsultationForm() {
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
                             onChange={handleCaptchaChange} /> */}
 
-                            {/* Updated the below line by Ashwani for LT-22735     */}
-                            {process.env.REACT_APP_RECAPTCHA_SITE_KEY && (
+                            {/* Updated the below line by Ashwani for LT-22735 */}
+                            
                             <ReCAPTCHA
-                            sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY}
+                            sitekey={formConfig.recaptchaSiteKey}
                             onChange={handleCaptchaChange} />
-                            )}    
+                               
                             {/* Error Message Display */}
                             {error && <p style={{color:'red'}}>{error}</p>}
                         </Col>
