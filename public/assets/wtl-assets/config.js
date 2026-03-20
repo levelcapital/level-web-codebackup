@@ -1,9 +1,9 @@
 // This function is used to get the configuration changes like org id and domain url or subdmian url Added by Ashwani for LT-22735
 function getEnvironmentConfig(){
     const domain = window.location;
-    let settings = {};
+    let settings = {NODE_MODULE_DOMAIN_PREFIX:"stage"};
 
-    if(domain.href.includes("localhost")){
+    if(domain.href.includes(settings.NODE_MODULE_DOMAIN_PREFIX)){
         settings = {
             NODE_MODULE_DOMIAN_URL: "https://level-web-stage.herokuapp.com/",
             NODE_MODULE_ORGID: "00DVD000004IdS1",
