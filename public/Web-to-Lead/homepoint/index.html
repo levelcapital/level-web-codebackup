@@ -89,7 +89,9 @@
                     <h2 class="text-center" style="color: #23d58c">Thank you!</h2>
                   </div>
                   <p class="mb-4 text-center">
-                    <strong>A Level Capital LLC team member will be in touch in the next 48 hours.</strong>
+                    <!-- Comment the below code by Ashwani for LT-22735 ticket. -->
+                    <!-- <strong>A Level Capital LLC team member will be in touch in the next 48 hours.</strong> -->
+                    <strong id="thank-you-msg-id"></strong> <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </p>
                   <div class="mb-5 mt-5 text-center">
                     <!-- comment the below line by Ashwani for LT-21140 -->
@@ -105,43 +107,73 @@
                   </div>
                 </div>
                 <div id="form-components">
-                  <p class="pt-2">Homepoint New Build is a great opportunity for you to expand your market presence and achieve sustained business growth. Thanks to a partnership with Level Capital LLC, Homepoint is able to position approved and active wholesale partners as the go-to broker for residential home builders' construction financing needs.</p>
-                  <p class="">Complete the form below to submit a residential home builder referral in your market. Level Capital LLC is currently accepting home builder construction financing loan applications in WA, OR, ID, UT, CO, AZ, TX, FL, and CA — with more on the way.</p>
-                  <p class="pb-4">If your market isn't active yet, sign up to be notified as soon as Level Capital LLC is doing business in your state.</p>
+                  <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                  <!-- <p class="pt-2">Homepoint New Build is a great opportunity for you to expand your market presence and achieve sustained business growth. Thanks to a partnership with Level Capital LLC, Homepoint is able to position approved and active wholesale partners as the go-to broker for residential home builders' construction financing needs.</p> -->
+                  <p id="header-msg-id" class="pt-2"></p> <!-- Update the line by Ashwani for LT-22735 ticket -->
+                  <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                  <!-- <p class="">Complete the form below to submit a residential home builder referral in your market. Level Capital LLC is currently accepting home builder construction financing loan applications in WA, OR, ID, UT, CO, AZ, TX, FL, and CA — with more on the way.</p> -->
+                  <p id="header-sub-msg-id" class=""></p> <!-- Update the line by Ashwani for LT-22735 ticket -->
+                  <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                  <!-- <p class="pb-4">If your market isn't active yet, sign up to be notified as soon as Level Capital LLC is doing business in your state.</p> -->
+                  <p id="header-sub-msg1-id"class="pb-4"></p> <!-- Update the line by Ashwani for LT-22735 ticket -->
                   <h5 class="mb-3">Tell us about you</h5>
                   <div class="mb-3">
-                    <label for="00N6R00000J8BB6" class="form-label">Company Name <span class="text-danger"> *</span>
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <label for="00N6R00000J8BB6" class="form-label">Company Name <span class="text-danger"> *</span> -->
+                    <label id="referral-company-label" for="" class="form-label">Company Name <span class="text-danger"> *</span>   <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <input type="text" class="form-control" id="referral-company" name="00N6R00000J8BB6" maxlength="255" autocomplete="on" placeholder="">
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <input type="text" class="form-control" id="referral-company" name="00N6R00000J8BB6" maxlength="255" autocomplete="on" placeholder=""> -->
+                    <input type="text" class="form-control" id="referral-company" name="" maxlength="255" autocomplete="on" placeholder=""> <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <div class="mb-3">
-                    <label for="00N6R00000JGGo2" class="form-label">Company NMLS <span class="text-danger"> *</span>
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <label for="00N6R00000JGGo2" class="form-label">Company NMLS <span class="text-danger"> *</span> -->
+                    <label id="referral-nmls-label" for="" class="form-label">Company NMLS <span class="text-danger"> *</span>    <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <input type="number" class="form-control" id="referral-nmls" name="00N6R00000JGGo2" maxlength="12" autocomplete="on" placeholder="">
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <input type="number" class="form-control" id="referral-nmls" name="00N6R00000JGGo2" maxlength="12" autocomplete="on" placeholder=""> -->
+                    <input type="number" class="form-control" id="referral-nmls" name="" maxlength="12" autocomplete="on" placeholder=""> <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <div class="mb-3">
-                    <label for="00N6R00000JJohT" class="form-label">First Name <span class="text-danger"> *</span>
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <label for="00N6R00000JJohT" class="form-label">First Name <span class="text-danger"> *</span> -->
+                    <label id="referral-first-name-label" for="" class="form-label">First Name <span class="text-danger"> *</span>  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <input type="text" class="form-control" id="referral-first-name" name="00N6R00000JJohT" maxlength="255" autocomplete="on" placeholder="">
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <input type="text" class="form-control" id="referral-first-name" name="00N6R00000JJohT" maxlength="255" autocomplete="on" placeholder=""> -->
+                    <input type="text" class="form-control" id="referral-first-name" name="" maxlength="255" autocomplete="on" placeholder=""> <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <div class="mb-3">
-                    <label for="00N6R00000JJohU" class="form-label">Last Name <span class="text-danger"> *</span>
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <label for="00N6R00000JJohU" class="form-label">Last Name <span class="text-danger"> *</span> -->
+                    <label id="referral-last-name-label" for="" class="form-label">Last Name <span class="text-danger"> *</span>   <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <input type="text" class="form-control" id="referral-last-name" name="00N6R00000JJohU" maxlength="255" autocomplete="on" placeholder="">
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <input type="text" class="form-control" id="referral-last-name" name="00N6R00000JJohU" maxlength="255" autocomplete="on" placeholder=""> -->
+                    <input type="text" class="form-control" id="referral-last-name" name="" maxlength="255" autocomplete="on" placeholder="">  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <div class="mb-3">
-                    <label for="00N2E00000HFO2n" class="form-label">Email <span class="text-danger"> *</span>
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <label for="00N2E00000HFO2n" class="form-label">Email <span class="text-danger"> *</span> -->
+                    <label id="referral-email-label" for="" class="form-label">Email <span class="text-danger"> *</span>  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <input type="email" class="form-control" id="referral-email" name="00N2E00000HFO2n" maxlength="80" autocomplete="on" placeholder="">
+                    <!-- <input type="email" class="form-control" id="referral-email" name="00N2E00000HFO2n" maxlength="80" autocomplete="on" placeholder=""> -->
+                    <input type="email" class="form-control" id="referral-email" name="" maxlength="80" autocomplete="on" placeholder="">  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <div class="mb-3">
-                    <label for="00N2E00000HFO2i" class="form-label">Phone</label>
-                    <input type="tel" class="form-control" id="referral-phone" name="00N2E00000HFO2i" maxlength="40" autocomplete="on" placeholder="">
+                    <!-- <label for="00N2E00000HFO2i" class="form-label">Phone</label> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <label id="referral-phone-label" for="" class="form-label">Phone</label> <!-- Update the line by Ashwani for LT-22735 ticket. -->
+                    <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <!-- <input type="tel" class="form-control" id="referral-phone" name="00N2E00000HFO2i" maxlength="40" autocomplete="on" placeholder=""> -->
+                    <input type="tel" class="form-control" id="referral-phone" name="" maxlength="40" autocomplete="on" placeholder="">  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <div class="mb-3">
-                    <label for="00N6R00000JS8R6" class="form-label">Originator NMLS <span class="text-danger"> *</span>
+                    <!-- <label for="00N6R00000JS8R6" class="form-label">Originator NMLS <span class="text-danger"> *</span> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <label id="referral-org-nmls-label" for="" class="form-label">Originator NMLS <span class="text-danger"> *</span>   <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <input type="number" class="form-control" id="referral-org-nmls" name="00N6R00000JS8R6" maxlength="12" autocomplete="on" placeholder="">
+                    <!-- <input type="number" class="form-control" id="referral-org-nmls" name="00N6R00000JS8R6" maxlength="12" autocomplete="on" placeholder=""> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <input type="number" class="form-control" id="referral-org-nmls" name="" maxlength="12" autocomplete="on" placeholder="">  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <h5 class="mb-3 mt-5">Tell us about your builder</h5>
                   <div class="mb-3">
@@ -170,9 +202,11 @@
                   <h5 class="mb-3 mt-5">Tell us about the project</h5>
                   <input  id="country" maxlength="40" name="country" size="20" type="hidden" value="United States" />
                   <div class="mb-3">
-                    <label for="00N2E00000JAJNh" class="form-label">Where is the project located? <span class="text-danger"> *</span>
+                    <!-- <label for="00N2E00000JAJNh" class="form-label">Where is the project located? <span class="text-danger"> *</span> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <label id="project_state-label" for="" class="form-label">Where is the project located? <span class="text-danger"> *</span>  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <select class="form-select" aria-label="Where is the project located?" title="Where is the project located?" id="project_state" name="00N2E00000JAJNh">
+                    <!-- <select class="form-select" aria-label="Where is the project located?" title="Where is the project located?" id="project_state" name="00N2E00000JAJNh"> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <select class="form-select" aria-label="Where is the project located?" title="Where is the project located?" id="project_state" name="">  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                       <option value="">Select a State</option>
                       <option value="AL">AL</option>
                       <option value="AK">AK</option>
@@ -228,9 +262,11 @@
                     </select>
                   </div>
                   <div class="mb-3">
-                    <label for="00N6R00000J8Abf" class="form-label">Describe the project details <span class="text-danger"> *</span>
+                    <!-- <label for="00N6R00000J8Abf" class="form-label">Describe the project details <span class="text-danger"> *</span> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <label id="project_details-label" for="" class="form-label">Describe the project details <span class="text-danger"> *</span>  <!-- Update the line by Ashwani for LT-22735 ticket. -->
                     </label>
-                    <textarea class="form-control" id="project_details" name="00N6R00000J8Abf" rows="6" autocomplete="off" placeholder="Estimated construction start, number of homes in development, type of homes, permit status (if known), etc..."></textarea>
+                    <!-- <textarea class="form-control" id="project_details" name="00N6R00000J8Abf" rows="6" autocomplete="off" placeholder="Estimated construction start, number of homes in development, type of homes, permit status (if known), etc..."></textarea> --> <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                    <textarea class="form-control" id="project_details" name="" rows="6" autocomplete="off" placeholder="Estimated construction start, number of homes in development, type of homes, permit status (if known), etc..."></textarea> <!-- Update the line by Ashwani for LT-22735 ticket. -->
                   </div>
                   <h5 class="mt-5 mb-3">Who is your Homepoint Market Sales Leader?</h5>
                   <h6 class="mb-3">Account Executive </h6>
@@ -245,7 +281,9 @@
                   <h5 class="mb-3 mt-5">Communication Consent</h5>
                   <div class="alert alert-tcpa" role="alert">
                     <div>
-                      <small>By clicking Submit, you are authorizing Level Capital LLC to deliver or cause to be delivered to you (including through agents and authorized third-parties) telemarketing promotions for products or services in addition to those about which you are making a referral for, but that may be of interest to you, using an automatic telephone dialing system or an artificial or prerecorded voice and text messages to the phone numbers you provided above. Accepting this consent is not required to obtain any good or service.</small>
+                      <!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+                      <!-- <small>By clicking Submit, you are authorizing Level Capital LLC to deliver or cause to be delivered to you (including through agents and authorized third-parties) telemarketing promotions for products or services in addition to those about which you are making a referral for, but that may be of interest to you, using an automatic telephone dialing system or an artificial or prerecorded voice and text messages to the phone numbers you provided above. Accepting this consent is not required to obtain any good or service.</small> -->
+                      <small id="communication-consent-id"></small> <!-- Update the line by Ashwani for LT-22735 ticket -->
                     </div>
                   </div>
                   <!-- <div class="mb-3 mt-5">
@@ -300,7 +338,38 @@
       document.getElementById("referral_contact1_type").value = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[1];
       document.getElementById("referral_contact2_type").name = env.NODE_MODULE_REFERRAL_CONTACT2_TYPE[0];
       document.getElementById("referral_contact2_type").value = env.NODE_MODULE_REFERRAL_CONTACT2_TYPE[1];
-     
+
+      document.getElementById("referral-company-label").setAttribute("for", env.NODE_MODULE_REFERRAL_COMPANY[0]);
+      document.getElementById("referral-company").name = env.NODE_MODULE_REFERRAL_COMPANY[0];
+
+      document.getElementById("referral-nmls-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_NMLS);
+      document.getElementById("referral-nmls").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_NMLS;
+
+      document.getElementById("referral-first-name-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_FIRST_NAME);
+      document.getElementById("referral-first-name").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_FIRST_NAME;
+
+      document.getElementById("referral-last-name-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_LAST_NAME);
+      document.getElementById("referral-last-name").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_LAST_NAME;
+      
+      document.getElementById("referral-email-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_EMAIL);
+      document.getElementById("referral-email").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_EMAIL;
+
+      document.getElementById("referral-phone-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_PHONE);
+      document.getElementById("referral-phone").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_PHONE;
+
+      document.getElementById("project_state-label").setAttribute("for", env.NODE_MODULE_LEAD_SITE_STATE);
+      document.getElementById("project_state").name = env.NODE_MODULE_LEAD_SITE_STATE;
+      
+      document.getElementById("project_details-label").setAttribute("for", env.NODE_MODULE_LEAD_PROJECT_DESCRIPTION);
+      document.getElementById("project_details").name = env.NODE_MODULE_LEAD_PROJECT_DESCRIPTION;
+
+      document.getElementById("referral-org-nmls-label").setAttribute("for", env.NODE_MODULE_REFERRAL_ORG_NMLS[0]);
+      document.getElementById("referral-org-nmls").name = env.NODE_MODULE_REFERRAL_ORG_NMLS[0];
+      document.getElementById("thank-you-msg-id").innerText = env.NODE_MODULE_LEVEL_CAPITAL_THANKYOU_MSG;
+		  document.getElementById("communication-consent-id").innerHTML = env.NODE_MODULE_COMMUNICATION_CONSENT_MSG;
+		  document.getElementById("header-msg-id").innerHTML = env.NODE_MODULE_HEADER_MSG;
+      document.getElementById("header-sub-msg-id").innerHTML = env.NODE_MODULE_HEADER_SUB_MSG;
+      document.getElementById("header-sub-msg1-id").innerHTML = env.NODE_MODULE_HEADER_SUB_MSG1;
     </script>
   </body>
 </html>
