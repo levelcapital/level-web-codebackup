@@ -64,22 +64,29 @@
 		</div>
 		<div id="contact" class="row">
 			<div class="col p-0">
-				<form id="contact-form" 
-					action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+				<!-- <form id="contact-form" 
+					action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST"> -->
+
+				<form id="contact-form" action="" method="POST">	
 
 					<!-- recaptcha -->
 					<!-- <input type=hidden name='captcha_settings' value='{"keyname":"reCAPTCHAv2_09_12_2022","fallback":"true","orgId":"00D2E0000012vq0","ts":""}'> -->
 					<input type="hidden" id="oid" name="oid" value="">
-					<input type="hidden" id="recordType" name="recordType" value="0122E000001AshU">
-					<input type="hidden" id="lead_source" name="lead_source" value="Adair Financial Services">
+					<!-- <input type="hidden" id="recordType" name="recordType" value="0122E000001AshU"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="recordType" name="recordType" value=""> <!-- Update the line by Ashwani for LT-22735 -->
+					<!-- <input type="hidden" id="lead_source" name="lead_source" value="Adair Financial Services"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="lead_source" name="lead_source" value=""> <!-- Update the line by Ashwani for LT-22735 -->
 					<input type="hidden" id="retURL" name="retURL" value="">
-					<input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead">
+					<!-- <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="lead_method" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
 
 					<!-- Hidden Referral Company Information -->
-					<input type="hidden" id="referral-company" name="00N6R00000J8BB6" value="Adair Homes">
+					<!-- <input type="hidden" id="referral-company" name="00N6R00000J8BB6" value="Adair Homes"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="referral-company" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
 
 					<!-- Hidden Referral Contact Information -->
-					<input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Realtor">
+					<!-- <input type="hidden" id="referral_contact1_type" name="00N6R00000JS8R7" value="Realtor"> --> <!-- Comment the line by Ashwani for LT-22735 -->
+					<input type="hidden" id="referral_contact1_type" name="" value=""> <!-- Update the line by Ashwani for LT-22735 -->
 
 					<!-- debug info -->
 					<!-- <input type="hidden" id="debug" name="debug" value="1">
@@ -94,8 +101,10 @@
 								<div class="mb-4 mt-4">
 									<h2 class="text-center" style="color: #245d38">Thank you!</h2>
 								</div>
-								<p class="mb-4 text-center"><strong>A Level Capital LLC team member will be in touch in
-										the next 48 hours.</strong></p>
+								<!-- Comment the below line by Ashwani for LT-22735 -->
+								<!-- <p class="mb-4 text-center"><strong>A Level Capital LLC team member will be in touch in
+										the next 48 hours.</strong></p> -->
+								<p class="mb-4 text-center"><strong id="thank-you-msg-id"></strong></p>	 <!-- Update the line by Ashwani for LT-22735 -->	
 								<div class="mb-3 text-center">
 									<!-- comment the below line by Ashwani for LT-21140 -->
 									<!-- <button class="btn-adair" onclick="location.href='https://www.levelcapital.com'" >VISIT LEVELCAPITAL.COM</button> -->
@@ -104,37 +113,59 @@
 									<button class="btn-adair" onclick="location.href='https://levelcapital.com'" >VISIT LEVELCAPITAL.COM</button>
 								</div>
 								<div class="mb-3 text-center">
-									<button class="btn-adair" onclick="location.href='https://levelcapital.com/adair'">SUBMIT ANOTHER FORM</button>
+									<!-- <button class="btn-adair" onclick="location.href='https://levelcapital.com/adair'">SUBMIT ANOTHER FORM</button> --> <!-- Comment the line by Ashwani for LT-22735 -->
+									<button id="btn-adair" class="btn-adair" onclick="location.href=''">SUBMIT ANOTHER FORM</button> <!-- Update the line by Ashwani for LT-22735 -->
 								</div>
 							</div>
 
 							<div id="form-components">
 
-
-								<p class="pt-2">Thanks to a partnership with Level Capital, Adair Homes can offer a construction financing referral for our investor homeowners. Complete the form below to submit a referral to Level Capital.</p>
+								<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+								<!-- <p class="pt-2">Thanks to a partnership with Level Capital, Adair Homes can offer a construction financing referral for our investor homeowners. Complete the form below to submit a referral to Level Capital.</p> -->
+								<p id="header-msg-id" class="pt-2"></p> <!-- Update the line by Ashwani for LT-22735 ticket. -->
 								<h5 class="mb-3">Tell us about you</h5>
 								<div class="mb-3">
-									<label for="00N6R00000JJohT" class="form-label">First Name <span class="text-danger">
+									<!-- Comment the below line by Ashwani for LT-22735 -->
+									<!-- <label for="00N6R00000JJohT" class="form-label">First Name <span class="text-danger"> -->
+									<label id="referral-first-name-label" for="" class="form-label">First Name <span class="text-danger"> <!-- Update the line by Ashwani for LT-22735 -->
 											*</span></label>
-									<input type="text" class="form-control" id="referral-first-name" name="00N6R00000JJohT"
-										maxlength="255" autocomplete="on" placeholder="">
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+									<!-- <input type="text" class="form-control" id="referral-first-name" name="00N6R00000JJohT"
+										maxlength="255" autocomplete="on" placeholder=""> -->
+									<input type="text" class="form-control" id="referral-first-name" name=""
+										maxlength="255" autocomplete="on" placeholder="">	<!-- Update the line by Ashwani for LT-22735 -->
 								</div>
 								<div class="mb-3">
-									<label for="00N6R00000JJohU" class="form-label">Last Name <span class="text-danger">
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+									<!-- <label for="00N6R00000JJohU" class="form-label">Last Name <span class="text-danger"> -->
+									<label id="referral-last-name-label" for="" class="form-label">Last Name <span class="text-danger">	 <!-- Update the line by Ashwani for LT-22735 -->
 											*</span></label>
-									<input type="text" class="form-control" id="referral-last-name" name="00N6R00000JJohU"
-										maxlength="255" autocomplete="on" placeholder="">
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->		
+									<!-- <input type="text" class="form-control" id="referral-last-name" name="00N6R00000JJohU"
+										maxlength="255" autocomplete="on" placeholder=""> -->
+									<input type="text" class="form-control" id="referral-last-name" name=""
+										maxlength="255" autocomplete="on" placeholder=""> <!-- Update the line by Ashwani for LT-22735 --> 
 								</div>
 								<div class="mb-3">
-									<label for="00N2E00000HFO2n" class="form-label">Email <span class="text-danger">
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+									<!-- <label for="00N2E00000HFO2n" class="form-label">Email <span class="text-danger"> -->
+									<label id="referral-email-label" for="" class="form-label">Email <span class="text-danger">  <!-- Update the line by Ashwani for LT-22735 -->
 											*</span></label>
-									<input type="email" class="form-control" id="referral-email" name="00N2E00000HFO2n"
-										maxlength="80" autocomplete="on" placeholder="">
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->		
+									<!-- <input type="email" class="form-control" id="referral-email" name="00N2E00000HFO2n"
+										maxlength="80" autocomplete="on" placeholder=""> -->
+									<input type="email" class="form-control" id="referral-email" name=""
+										maxlength="80" autocomplete="on" placeholder=""> <!-- Update the line by Ashwani for LT-22735 -->	
 								</div>
 								<div class="mb-3">
-									<label for="00N2E00000HFO2i" class="form-label">Phone</label>
-									<input type="tel" class="form-control" id="referral-phone" name="00N2E00000HFO2i"
-										maxlength="40" autocomplete="on" placeholder="">
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->	
+									<!-- <label for="00N2E00000HFO2i" class="form-label">Phone</label> -->
+									<label id="referral-phone-label" for="" class="form-label">Phone</label> <!-- Update the line by Ashwani for LT-22735 -->
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+									<!-- <input type="tel" class="form-control" id="referral-phone" name="00N2E00000HFO2i"
+										maxlength="40" autocomplete="on" placeholder=""> -->
+									<input type="tel" class="form-control" id="referral-phone" name=""
+										maxlength="40" autocomplete="on" placeholder=""> <!-- Update the line by Ashwani for LT-22735 -->	
 								</div>
 								<h5 class="mb-3 mt-5">Tell us about your homeowner/investor</h5>
 								<div class="mb-3">
@@ -168,10 +199,16 @@
 
 								<h5 class="mb-3 mt-5">Tell us about the project</h5>
 								<div class="mb-3">
-									<label for="00N2E00000JAJNh" class="form-label">Where is the project located? <span
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+									<!-- <label for="00N2E00000JAJNh" class="form-label">Where is the project located? <span -->
+									<!-- Update the line by Ashwani for LT-22735 -->		
+									<label id="project_state-label" for="" class="form-label">Where is the project located? <span
 											class="text-danger"> *</span></label>
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->		
+									<!-- <select class="form-select" aria-label="Where is the project located?"
+										title="Where is the project located?" id="project_state" name="00N2E00000JAJNh"> -->
 									<select class="form-select" aria-label="Where is the project located?"
-										title="Where is the project located?" id="project_state" name="00N2E00000JAJNh">
+										title="Where is the project located?" id="project_state" name="">  <!-- Update the line by Ashwani for LT-22735 -->	
 										<option value="">Select a State</option>
 										<option value="AL">AL</option>
 										<option value="AK">AK</option>
@@ -227,19 +264,30 @@
 									</select>
 								</div>
 								<div class="mb-3">
-									<label for="00N6R00000J8Abf" class="form-label">Describe the project details <span
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+									<!-- <label for="00N6R00000J8Abf" class="form-label">Describe the project details <span -->
+									<!-- Update the line by Ashwani for LT-22735 -->	
+									<label id="project_details-label" for="" class="form-label">Describe the project details <span	
 											class="text-danger"> *</span></label>
-									<textarea class="form-control" id="project_details" name="00N6R00000J8Abf" rows="6"
+									<!-- Comment the below line by Ashwani for LT-22735 ticket. -->		
+									<!-- <textarea class="form-control" id="project_details" name="00N6R00000J8Abf" rows="6"
 										autocomplete="off"
-										placeholder="Estimated construction start, number of homes in development, type of homes, permit status (if known), etc..."></textarea>
+										placeholder="Estimated construction start, number of homes in development, type of homes, permit status (if known), etc..."></textarea> -->
+									<!-- Update the line by Ashwani for LT-22735 -->	
+									<textarea class="form-control" id="project_details" name="" rows="6"
+										autocomplete="off"
+										placeholder="Estimated construction start, number of homes in development, type of homes, permit status (if known), etc..."></textarea>		
 								</div>
 								<h5 class="mb-3 mt-5">Communication Consent</h5>
 								<div class="alert alert-tcpa" role="alert">
 									<div>
-										<small>By clicking Submit, you are authorizing Level Capital LLC to deliver or cause to be delivered to you (including through agents 
+										<!-- Comment the below line by Ashwani for LT-22735 ticket. -->
+										<!-- <small>By clicking Submit, you are authorizing Level Capital LLC to deliver or cause to be delivered to you (including through agents 
 										and authorized third-parties) telemarketing promotions for products or services in addition to those about which you are making 
 										a referral for, but that may be of interest to you, using an automatic telephone dialing system or an artificial or prerecorded 
-										voice and text messages to the phone numbers you provided above. Accepting this consent is not required to obtain any good or service.</small>
+										voice and text messages to the phone numbers you provided above. Accepting this consent is not required to obtain any good or service.</small> -->
+
+										<small id="communication-consent-id"></small> <!-- Update the line by Ashwani for LT-22735 -->
 									</div>
 								</div>
 								<!--<div class="mb-3 mt-5">
@@ -266,11 +314,52 @@
 	<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
 	<script src="./../../assets/wtl-assets/adair/app.js"></script>
 	<script type="module">
-        import { oid, retURLadair } from "./../../assets/wtl-assets/appparams.js";
-       
-        document.getElementById("oid").value = oid; //assign the oid on load
-		document.getElementById("retURL").value = retURLadair; //assign the URL on load
-    </script>
+		// import { oid, retURLcivic } from "./../../assets/wtl-assets/appparams.js"; // Comment the line by Ashwani for LT-22735
+        import { env } from "./../../assets/wtl-assets/appparams.js"; // Update the line by Ashwani for LT-22735
+		
+		console.log(env);
+		// Added the below code by Ashwani for LT-22735
+		const form = document.getElementById('contact-form');
+        form.action = env.NODE_MODULE_FORM_ACTION;
+        
+		// document.getElementById("oid").value = oid; //assign the oid on load // Comment the line by Ashwani for LT-22735
+		document.getElementById("oid").value = env.NODE_MODULE_ORGID; //assign the oid on load // Update the line by Ashwani for LT-22735
+
+		// document.getElementById("retURL").value = retURLadair; //assign the URL on load  // Comment the line by Ashwani for LT-22735
+		document.getElementById("retURL").value = env.NODE_MODULE_THANKYOU_MSG; //assign the URL on load // Update the line by Ashwani for LT-22735
+		
+		// Added the below code by Ashwani for LT-22735
+		document.getElementById("btn-adair").href = env.NODE_MODULE_RETURN_URL;
+		document.getElementById("recordType").value = env.NODE_MODULE_RECORT_TYPE;	
+		document.getElementById("lead_source").value = env.NODE_MODULE_LEAD_SOURCE;
+		document.getElementById("lead_method").name = env.NODE_MODULE_LEAD_METHOD[0];
+		document.getElementById("lead_method").value = env.NODE_MODULE_LEAD_METHOD[1];
+		document.getElementById("referral-company").name = env.NODE_MODULE_REFERRAL_COMPANY[0];
+		document.getElementById("referral-company").value = env.NODE_MODULE_REFERRAL_COMPANY[1];
+		document.getElementById("referral_contact1_type").name = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[0];
+		document.getElementById("referral_contact1_type").value = env.NODE_MODULE_REFERRAL_CONTACT1_TYPE[1];
+
+		document.getElementById("referral-first-name-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_FIRST_NAME);
+		document.getElementById("referral-first-name").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_FIRST_NAME;
+
+		document.getElementById("referral-last-name-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_LAST_NAME);
+		document.getElementById("referral-last-name").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_LAST_NAME;
+		
+		document.getElementById("referral-email-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_EMAIL);
+		document.getElementById("referral-email").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_EMAIL;
+
+		document.getElementById("referral-phone-label").setAttribute("for", env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_PHONE);
+		document.getElementById("referral-phone").name = env.NODE_MODULE_LEAD_REFERRAL_CONTACT1_PHONE;
+
+		document.getElementById("project_state-label").setAttribute("for", env.NODE_MODULE_LEAD_SITE_STATE);
+		document.getElementById("project_state").name = env.NODE_MODULE_LEAD_SITE_STATE;
+		
+		document.getElementById("project_details-label").setAttribute("for", env.NODE_MODULE_LEAD_PROJECT_DESCRIPTION);
+		document.getElementById("project_details").name = env.NODE_MODULE_LEAD_PROJECT_DESCRIPTION;
+		document.getElementById("thank-you-msg-id").innerText = env.NODE_MODULE_LEVEL_CAPITAL_THANKYOU_MSG;
+		document.getElementById("communication-consent-id").innerHTML = env.NODE_MODULE_COMMUNICATION_CONSENT_MSG;
+		document.getElementById("header-msg-id").innerHTML = env.NODE_MODULE_HEADER_MSG;
+	</script>
 </body>
 
 </html>

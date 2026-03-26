@@ -17,15 +17,43 @@ export default function ConsultationForm() {
     const [isVerified, setIsVerified] = useState(false);
     const [error, setError] = useState("");
 
+    // Comment the Below Code by Ashwani for LT-22735
     // Added the below code by Ashwani for LT-22693
-    const ORG_SELECTION = {
-        stage: "https://level-web-stage.herokuapp.com/",
-        prod: "https://levelcapital.com/"
-    };
-    const [endPointURL, setEndPointURL] = useState(() => {
-        return window.location.href.includes("stage")?ORG_SELECTION.stage:ORG_SELECTION.prod;
+    // const ORG_SELECTION = {
+    //     stage: process.env.STAGE_URL,
+    //     prod: process.env.PRODUCTION_URL
+    // };
+    // const [endPointURL, setEndPointURL] = useState(() => {
+    //     return window.location.href.includes("stage")?ORG_SELECTION.stage:ORG_SELECTION.prod;
+    // });
+
+    // Added the Below Code by Ashwani for LT-22735
+    let tempOrgId = ''; 
+    let tempRetURL = '';
+    let tempWebtoLeadFormURL = '';
+    if(window.location.href.includes(process.env.NEXT_PUBLIC__ORG_NAME)){
+        tempOrgId = process.env.NEXT_PUBLIC_UAT_ORG_ID;
+        tempRetURL = process.env.NEXT_PUBLIC_STAGE_URL;
+        tempWebtoLeadFormURL = process.env.NEXT_PUBLIC_WEB_TO_LEAD_UAT_FORM_URL;
+    }else{
+        tempOrgId = process.env.NEXT_PUBLIC_PROD_ORG_ID;
+        tempRetURL = process.env.NEXT_PUBLIC_PRODUCTION_URL;
+        tempWebtoLeadFormURL = process.env.NEXT_PUBLIC_WEB_TO_LEAD_PROD_FORM_URL;
+    }
+
+    const [formConfig, setFormConfig] = useState({ 
+        orgId: tempOrgId,
+        retURL: tempRetURL,
+        leadMethodID: process.env.NEXT_PUBLIC_WEB_TO_LEAD_METHOD_ID,
+        leadMethodName: process.env.NEXT_PUBLIC_WEB_TO_LEAD_METHOD_NAME,
+        leadSourceName: process.env.NEXT_PUBLIC_LEAD_SOURCE_NAME,
+        webtoleadFormURL: tempWebtoLeadFormURL,
+        leadPotentialFundingDate: process.env.NEXT_PUBLIC_LEAD_POTENTIAL_FUNDING_DATE,
+        leadSiteStateName: process.env.NEXT_PUBLIC_LEAD_SITE_STATE_NAME,
+        recaptchaSiteKey: process.env.NEXT_PUBLIC__RECAPTCHA_SITE_KEY, 
+        requestConsulThankYouMsg: process.env.NEXT_PUBLIC_REQUEST_CONSULATION_THANKYOU_MSG
     });
-    
+
     const handleChange = event => {         
         if(event.target.name==='tobeclosed'){
             let dateArray=event.target.value.split('-');            
@@ -79,22 +107,44 @@ export default function ConsultationForm() {
         if (Cookies.get('token') && Cookies.get('token') != null) {
             return (
                 <div id="thank-you" className="lcFormSuccessMsg">
-                    <span>Thank you for requesting a consultation with Level Capital. We will review your information and reach out to you!</span>
+                    {/* Comment the below line by Ashwani for LT-22735 */}
+                    {/* <span>Thank you for requesting a consultation with Level Capital. We will review your information and reach out to you!</span> */}
+                    {/* Updated the below line by Ashwani for LT-22735 */}
+                    <span>{formConfig.requestConsulThankYouMsg}</span>
                 </div>);
         } else {
             return (
-                <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                // Comment the below line by Ashwani for LT-22735
+                // <Form onSubmit={handleSubmit} className="lcConsultationForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+                
+                // Updated the below line by Ashwani for LT-22735
+                <Form onSubmit={handleSubmit} className="lcConsultationForm" action={formConfig.webtoleadFormURL} method="POST">   
                     <h4>Request a Consultation</h4>
                     <Row className="lcFormRow">
                         <Col>                         
-                            <input type="hidden" name="oid" value="00D2E0000012vq0" />
+                            {/* Comment the below code by Ashwani for LT-22735 */}
+                            {/* <input type="hidden" name="oid" value="00D2E0000012vq0" /> */}
+
+                            {/* Update the below line by Ashwani for LT-22735 */}
+                            <input type="hidden" name="oid" value={formConfig.orgId} />
                             {/* Comment the below code by Ashwani for LT-22693 */}
                             {/* <input type="hidden" id="retURL" name="retURL" value="https://levelcapital.com/" /> */}
 
                             {/* Set the value as endPointURL variable dynamically because value should be vary based upon the Org by Ashwani for LT-22693  */}
-                            <input type="hidden" id="retURL" name="retURL" value={endPointURL} />
-                            <input type="hidden" id="lead_source" name="lead_source" value="Website" />
-                            <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" />
+                            {/* Comment the below line by Ashwani for LT-22735 */}
+                            {/* <input type="hidden" id="retURL" name="retURL" value={endPointURL} /> */}
+                            {/* Update the below line by Ashwani for LT-22735 */}
+                            <input type="hidden" id="retURL" name="retURL" value={formConfig.retURL} />
+                            
+                            {/* Comment the below line by Ashwani for LT-22735 */}
+                            {/* <input type="hidden" id="lead_source" name="lead_source" value="Website" /> */}
+                            {/* Update the below line by Ashwani for LT-22735 */}
+                            <input type="hidden" id="lead_source" name="lead_source" value={formConfig.leadSourceName} />
+
+                            {/* Comment the below line by Ashwani for LT-22735 */}
+                            {/* <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" /> */}
+                             {/* Update the below line by Ashwani for LT-22735 */}
+                            <input type="hidden" id="lead_method" name={formConfig.WEB_TO_LEAD_METHOD_ID} value={formConfig.WEB_TO_LEAD_METHOD_NAME} />
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
@@ -126,16 +176,26 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow">
                         <Col>
                             <span className="dateInput dateOnlyInput">
-                            <input id="00N2E00000J9pb2"  name="00N2E00000J9pb2" value={needToCloseIn}  type="hidden" />
+                            {/* Comment the below code by Ashwani for LT-22735     */}
+                            {/* <input id="00N2E00000J9pb2"  name="00N2E00000J9pb2" value={needToCloseIn}  type="hidden" />
                                 <input  className="form-control" ref={ref}
                                 onFocus={() => (ref.current.type = "date")}
                                     onBlur={() => (ref.current.type = "text")}
-                                    onChange={handleChange}  name="tobeclosed"  placeholder="Need to Close In" size="12" type="text" />
+                                    onChange={handleChange}  name="tobeclosed"  placeholder="Need to Close In" size="12" type="text" /> */}
+                            {/* Updated the below code by Ashwani for LT-22735     */}
+                            <input id={formConfig.leadPotentialFundingDate}  name={formConfig.leadPotentialFundingDate} value={needToCloseIn}  type="hidden" />
+                                <input  className="form-control" ref={ref}
+                                onFocus={() => (ref.current.type = "date")}
+                                    onBlur={() => (ref.current.type = "text")}
+                                    onChange={handleChange}  name="tobeclosed"  placeholder="Need to Close In" size="12" type="text" />        
                             {/* <input id="00N2E00000J9pb2" className="form-control" onFocus={(e) => e.target.placeholder = "MM/DD/YYYY"} onBlur={(e) => e.target.placeholder = "Need to Close In"} name="00N2E00000J9pb2" placeholder="Need to Close In" size="12" type="text" /> */}
                             </span>
                         </Col>
                         <Col>
-                            <select value={myValue} onChange={handleChange} id="00N2E00000JAJNh" className="form-select" name="00N2E00000JAJNh" title="Site State" >
+                            {/* Comment the below line by Ashwani for LT-22735     */}
+                            {/* <select value={myValue} onChange={handleChange} id="00N2E00000JAJNh" className="form-select" name="00N2E00000JAJNh" title="Site State" > */}
+                            {/* Updated the below line by Ashwani for LT-22735 */}
+                            <select value={myValue} onChange={handleChange} id={formConfig.leadSiteStateName} className="form-select" name={formConfig.leadSiteStateName} title="Site State" >    
                                 <option disabled={true} value="">State</option>
                                 <option value="AL">AL</option>
                                 <option value="AK">AK</option>
@@ -200,10 +260,17 @@ export default function ConsultationForm() {
                     <Row className="lcFormRow">
                         <Col>
                             {/* reCAPTCHA Widget */}
-                            <ReCAPTCHA
+                            {/* Comment the below line by Ashwani for LT-22735 */}
+                            {/* <ReCAPTCHA
                             sitekey="6Ld59MwbAAAAAJO9dDM3qMHV9167oLmQKVhkBH54"
-                            onChange={handleCaptchaChange} />
+                            onChange={handleCaptchaChange} /> */}
 
+                            {/* Updated the below line by Ashwani for LT-22735 */}
+                            
+                            <ReCAPTCHA
+                            sitekey={formConfig.recaptchaSiteKey}
+                            onChange={handleCaptchaChange} />
+                               
                             {/* Error Message Display */}
                             {error && <p style={{color:'red'}}>{error}</p>}
                         </Col>
