@@ -58,20 +58,6 @@
       },
       {
           "orderId": "5",
-          "name": "John Murphy",
-          "designation":"VP of Data/Technology ",
-          "photo":"JohnMurphy.jpg",
-          "description":["John came to Level Capital after developing the processes and methodology for new construction research which made New Home Trends the authoritative source for proposed and currently selling subdivision data in the Pacific Northwest.  He has over two decades of work in the new construction space, becoming a valued resource in both the John L. Scott’s and Windermere’s Builder Services divisions.  After providing research and analysis in those organizations, John went in-house at Weyerhaeuser Real Estate Company & Quadrant Homes performing market research and providing risk management information for their 4 Master Planned Communities.", "Mr. Murphy has a BA of Business Administration from the University of Washington, and a Masters of Information Systems from University of Phoenix. He now heads the Technology and Data Science team at Level Capital."],
-          "email":"",
-          "emailName": "John",
-          "emailDomain":"levelcapital.com", 
-          "emailMask":"johnATlevelcapitalDOTcom",
-          "phone": "",
-          "cell":"",
-          "category":"Executive"
-      },
-      {
-          "orderId": "6",
           "name": "Lisa Wagenheim",
           "designation":"Legal Operations Consultant",
           "photo":"LisaWagenheim.jpg",
@@ -85,21 +71,7 @@
           "category":"Executive"
       },
       {
-          "orderId": "7",
-          "name": "Todd Britsch",
-          "designation":"Chief Market Risk Officer",
-          "photo":"ToddBritsch.jpg",
-          "description":["Todd has spent the last 18 years creating custom reporting services for the new construction industry along with consulting with builders, developers, lenders, and other industry professionals. He manages our external and internal market data, plays a key role in risk management, assesses new markets, and monitors the heath of our current lending markets. His unique expertise assists Level Capital’s clients in navigating the ever-changing housing market.","Todd has owned and operated multiple industry-related businesses, fostering his entrepreneurial spirit and setting us apart from other industry lenders. Throughout his career, he has been the Pacific Northwest’s voice and forecaster for the new construction industry.", "“My goal is to protect our clients from making critical mistakes in the ever-changing housing market.”"],
-          "email":"todd.britsch@levelcapital.com",
-          "emailName": "todd.britsch",
-          "emailDomain":"levelcapital.com",
-          "emailMask":"todd.britschATlevelcapitalDOTcom", 
-          "phone": "",
-          "cell":"425-448-4605",
-          "category":"Executive"
-      },
-      {
-          "orderId": "8",
+          "orderId": "6",
           "name": "Jeff Coop",
           "designation":"General Counsel",
           "photo":"JeffCoop.jpg",
@@ -113,21 +85,7 @@
           "category":"Executive"
       },
       {
-          "orderId": "9",
-          "name": "Christopher Burke",
-          "designation":"SVP Underwriting Manager",
-          "photo":"ChrisBurke.jpg",
-          "description":["Christopher joins us from his previous position at Unity Bank as a First Vice President where he was charged with managing new money underwriting team and overseeing a $2 billion loan portfolio. He received a B.A. in Economics from Kean University with formal credit training through the Risk Management Association (RMA) and TD Bank University.", "As an SVP Underwriting Manager at Level, Christopher is responsible for risk management of our loan portfolio. Outside of work, you’ll find him on the golf course or basketball court, playing with my son Jackson or traveling with world with his wife, Andrea."],
-          "email":"cburke@levelcapital.com",
-          "emailName": "cburke",
-          "emailDomain":"levelcapital.com", 
-          "emailMask":"cburkeATlevelcapitalDOTcom",
-          "phone": "480-344-5707",
-          "cell":"",
-          "category":"Executive"
-      },
-      {
-          "orderId": "10",
+          "orderId": "7",
           "name": "Sarah Leipper",
           "designation":"SVP of Finance",
           "photo":"SarahLeipper.jpg",
@@ -141,21 +99,7 @@
           "category":"Executive"
       },
       {
-          "orderId": "11",
-          "name": "Jill Duke",
-          "designation":"Chief of Operations",
-          "photo":"JillDuke.jpg",
-          "description":["Jill Duke has 20 years’ experience mortgage lending in Correspondent, Wholesale and Retail Channels. Throughout her career in mortgage lending, she has lead teams in Operations, Risk, Quality Control, Post Closing and Product Development for Regional and National Banks as well as National Non-Bank Mortgage Lenders. She has spent the last 3 years in new construction and renovation lending.","Jill grew up in Peoria, Illinois and currently resides in the Dallas-Fort Worth area. Outside of business, she loves to spend time with her family, friends, and German Shorthaired Pointer."],
-          "email":"",
-          "emailName": "",
-          "emailDomain":"", 
-          "emailMask":"",
-          "phone": "",
-          "cell":"",
-          "category":"Executive"
-      },
-      {
-          "orderId": "12",
+          "orderId": "8",
           "name": "Isaac Stocks",
           "designation":"Advisor",
           "photo":"IsaacStocks.jpg",
@@ -169,7 +113,7 @@
           "category":"Executive"
       },
       {
-          "orderId": "13",
+          "orderId": "9",
           "name": "Tom Young",
           "designation":"Advisor",
           "photo":"TomYoung.jpg",
@@ -183,7 +127,7 @@
           "category":"Executive"
       },
       {
-          "orderId": "14",
+          "orderId": "10",
           "name": "Jason Zwicker",
           "designation":"SVP of Sales",
           "photo":"JasonZwicker.jpg",
@@ -197,7 +141,7 @@
           "category":"Sales"
       },
       {
-          "orderId": "15",
+          "orderId": "11",
           "name": "Ryan Leopold",
           "designation":"Portfolio Manager",
           "photo":"RyanLeopold.jpg",
@@ -210,7 +154,7 @@
           "category":"Sales"
       },
       {
-          "orderId": "16",
+          "orderId": "12",
           "name": "Dean Mix",
           "designation":"Portfolio Manager",
           "photo":"DeanMix.jpg",
@@ -224,7 +168,7 @@
           "category":"Sales"
       },
       {
-          "orderId": "17",
+          "orderId": "13",
           "name": "Anthony Ewing",
           "designation":"Wholesale Sales Manager",
           "photo":"AnthonyEwing.jpg",
@@ -238,7 +182,7 @@
           "category":"Sales"
       },
       {
-          "orderId": "18",
+          "orderId": "14",
           "name": "Robert Maglio",
           "designation":"SVP of Servicing",
           "photo":"RobertMaglio.png",
@@ -252,7 +196,7 @@
           "category":"Executive"
       },
       {
-          "orderId": "19",
+          "orderId": "15",
           "name": "Jeff Raulston",
           "designation":"Portfolio Manager",
           "photo":"JeffRaulston.jpg",
@@ -266,7 +210,7 @@
           "category":"Sales"
       },
       {
-          "orderId": "20",
+          "orderId": "16",
           "name": "Lyra Waggoner",
           "designation":"Technology Advisor",
           "photo":"LyraWaggoner.jpg",
