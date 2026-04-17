@@ -144,7 +144,10 @@ export default function ConsultationForm() {
                             {/* Comment the below line by Ashwani for LT-22735 */}
                             {/* <input type="hidden" id="lead_method" name="00N6R00000JS931" value="Web-to-Lead" /> */}
                              {/* Update the below line by Ashwani for LT-22735 */}
-                            <input type="hidden" id="lead_method" name={formConfig.WEB_TO_LEAD_METHOD_ID} value={formConfig.WEB_TO_LEAD_METHOD_NAME} />
+
+                            {/* Comment the below line by Ashwani for LT-22828 */}
+                            {/* <input type="hidden" id="lead_method" name={formConfig.WEB_TO_LEAD_METHOD_ID} value={formConfig.WEB_TO_LEAD_METHOD_NAME} /> */}
+                            <input type="hidden" id="lead_method" name={formConfig.leadMethodID} value={formConfig.leadMethodName} />
                         </Col>
                     </Row>
                     <Row className="lcFormRow">
