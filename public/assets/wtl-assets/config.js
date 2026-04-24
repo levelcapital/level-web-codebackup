@@ -5,13 +5,13 @@ function getEnvironmentConfig(){
 
     if(domain.href.includes(settings.NODE_MODULE_DOMAIN_PREFIX)){
         settings = {
-            NODE_MODULE_DOMIAN_URL: "https://level-web-stage.herokuapp.com/",
+            NODE_MODULE_DOMIAN_URL: "https://level-web-stage.herokuapp.com",
             NODE_MODULE_ORGID: "00DVD000004IdS1",
             NODE_MODULE_FORM_ACTION: "https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8",
         }
     }else{
         settings = {
-            NODE_MODULE_DOMIAN_URL: "https://levelcapital.com/",
+            NODE_MODULE_DOMIAN_URL: "https://www.levelcapital.com",
             NODE_MODULE_ORGID: "00D2E0000012vq0",
             NODE_MODULE_FORM_ACTION: "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8"
         }

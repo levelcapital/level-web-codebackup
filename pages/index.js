@@ -9,12 +9,21 @@ import bannerImg from "./../public/assets/images/hero-banner.png"
 import { Container, Col, Row, Tabs, Tab, TabContainer, Button } from "react-bootstrap";
 import dynamic from 'next/dynamic'
 import Script from 'next/script' // LT-21092
+import { useEffect, useState } from 'react'; //LT-22860 
 
 export default function Home() {
   const Tabs = dynamic(import('react-bootstrap').then(mod => mod.Tabs), { ssr: false }) // disable ssr
   const ConsultationForm = dynamic(() => import('../components/Layout/ConsultationForm/consultationForm'), {
     ssr: false,
   })
+  
+  // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+  const [currentUrl, setCurrentUrl] = useState('');
+  useEffect(() => {
+    // This only runs in the browser, resolving the 'window is not defined' error
+    setCurrentUrl(window.location.href);
+  }, []);
+  const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
 
   // Added the below organizationalSchema json format by Ashwani for LT-21721
   const organizationalSchema = {
@@ -71,6 +80,8 @@ export default function Home() {
         
         {/* // Added the below script for organizationalSchema by Ashwani for LT-21721 */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationalSchema)}}/>
+        {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+        <link rel="canonical" href={`${DOMAIN_URL}/index/`} />
       </Head>
       
       <Script id="gtm" strategy="afterInteractive">
@@ -85,7 +96,7 @@ export default function Home() {
         `}
         {/* End Google Tag Manager */}
       </Script>
-      <body>
+      {/* <body> */}
           {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) (Google Tag Manager (noscript)) */}
           {/* update the GTM Number from GTM-MQX6MXMB to GTM-KDTF3ND in below code by Ashwani for LT-21328 */}
           <noscript
@@ -407,7 +418,7 @@ export default function Home() {
               </section>
             </Container>
         </main>
-      </body>
+      {/* </body> */}
     </div>
   )
 }

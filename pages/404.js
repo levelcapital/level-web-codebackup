@@ -3,21 +3,28 @@ import Script from 'next/script'
 import Link from 'next/link'
 import Header from "../components/Layout/Header/header"
 import Footer from "../components/Layout/Footer/footer"
-import { useEffect } from "react"
+import { useEffect, useState } from "react" // Added the useState import by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
 import { useRouter } from "next/router"
-
 
 export default function Custom404() {
     const router = useRouter()
 
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const [currentUrl, setCurrentUrl] = useState('');
     useEffect(() => {
       router.replace("/")
-    })
+      // This only runs in the browser, resolving the 'window is not defined' error
+      setCurrentUrl(window.location.href);
+    }, []);
+    const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
+
     return (
         <>
             <Head>
                 <title>404 | Page not found</title>
-                <meta name="description" content="Level Capital Your Private Portfolio Lender" />               
+                <meta name="description" content="Level Capital Your Private Portfolio Lender" />
+                {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+                <link rel="canonical" href={`${DOMAIN_URL}/404/`} /> 
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
