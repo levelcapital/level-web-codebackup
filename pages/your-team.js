@@ -87,10 +87,18 @@ export default function YourTeam() {
     const [teamList, setTeamList] = useState([])
     const { team } = teamsData
     const [tabName, setTabName] = useState('all')
+
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const [currentUrl, setCurrentUrl] = useState('');
     useEffect(() => {
         const data = team.filter(item => tabName === 'all' ? item : item.category === tabName)
         setTeamList([...data])
+        // This only runs in the browser, resolving the 'window is not defined' error
+        setCurrentUrl(window.location.href); // LT-22860
     }, [tabName])
+    
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
     return (
         <>
             <Head>
@@ -104,6 +112,8 @@ export default function YourTeam() {
 
                 {/* Added the below updated meta description by Ashwani for LT-22111 */}
                 <meta name="description" content="Backed by decades of experience in finance and real estate, our team provides lending solutions built on expertise and trust. Meet our management team here." />
+                {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+                <link rel="canonical" href={`${DOMAIN_URL}/your-team/`} />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
@@ -118,7 +128,7 @@ export default function YourTeam() {
                 {/* End Google Tag Manager */}
             </Script>
 
-            <body>
+            {/* <body> */}
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) (Google Tag Manager (noscript)) */}
                 {/* update the GTM Number from GTM-MQX6MXMB to GTM-KDTF3ND in below code by Ashwani for LT-21328 */}
                 <noscript
@@ -181,7 +191,7 @@ export default function YourTeam() {
                         </section>
                     </Container>
                 </main>
-            </body>
+            {/* </body> */}
         </>
     )
 }

@@ -35,7 +35,7 @@
 	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 	})(window,document,'script','dataLayer','GTM-KDTF3ND');</script>
 	<!-- End Google Tag Manager -->
-
+	<link rel="canonical" /> <!-- Added the line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. -->
 </head>
 
 <body>
@@ -308,7 +308,6 @@
 	<script type="module">
         // import { oid, retURLsummitRefr } from "./../../assets/wtl-assets/appparams.js"; // Comment the line by Ashwani for LT-22735
 		import { env } from "./../../assets/wtl-assets/appparams.js"; // Update the line by Ashwani for LT-22735
-        console.log(env);
 		// Added the below code by Ashwani for LT-22735
 		const form = document.getElementById('contact-form');
       	form.action = env.NODE_MODULE_FORM_ACTION;
@@ -355,6 +354,14 @@
 		document.getElementById("communication-consent-id").innerHTML = env.NODE_MODULE_COMMUNICATION_CONSENT_MSG;
 		document.getElementById("header-msg-id").innerHTML = env.NODE_MODULE_HEADER_MSG;
     
+		// Added the below code by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+		let canonicalLink = document.querySelector("link[rel='canonical']");
+		if (!canonicalLink) {
+			canonicalLink = document.createElement("link");
+			canonicalLink.rel = "canonical";
+			document.head.appendChild(canonicalLink);
+		}
+		canonicalLink.href = env.NODE_MODULE_DOMIAN_URL+'/summit-referral/';
 	</script>
 </body>
 

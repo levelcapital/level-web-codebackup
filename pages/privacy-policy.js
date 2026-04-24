@@ -3,13 +3,24 @@ import Header from "../components/Layout/Header/header"
 import Footer from "../components/Layout/Footer/footer"
 import { Col, Row, Container } from "react-bootstrap";
 import Script from 'next/script' // LT-21092
+import { useEffect, useState } from 'react'; //LT-22860 
 
 export default function PrivacyPolicy() {
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const [currentUrl, setCurrentUrl] = useState('');
+    useEffect(() => {
+        // This only runs in the browser, resolving the 'window is not defined' error
+        setCurrentUrl(window.location.href);
+    }, []);
+    const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
+
     return (
         <>
             <Head>
                 <title>Privacy Policy : Level Capital</title>
                 <meta name="description" content="Level Capital Your Private Portfolio Lender" />
+                {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+                <link rel="canonical" href={`${DOMAIN_URL}/privacy-policy/`} />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
