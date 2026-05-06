@@ -7,8 +7,17 @@ import classNames from "classnames";
 import { Col, Row, Container, Button, ListGroup } from "react-bootstrap";
 import styles from "../styles/AboutUs.module.scss"; 
 import Script from 'next/script' // LT-21092
+import { useEffect, useState } from 'react'; //LT-22860 
 
 export default function AboutUs() {
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const [currentUrl, setCurrentUrl] = useState('');
+    useEffect(() => {
+        // This only runs in the browser, resolving the 'window is not defined' error
+        setCurrentUrl(window.location.href);
+    }, []);
+    const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
+
     return (
         <>
             <Head>
@@ -22,6 +31,8 @@ export default function AboutUs() {
 
                 {/* Added the below updated meta description by Ashwani for LT-22111 */}
                 <meta name="description" content="Level Capital combines financial strength with real estate insight to deliver smarter construction financing solutions. Learn more about our story and values." />
+                {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+                <link rel="canonical" href={`${DOMAIN_URL}/about-us/`} />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}

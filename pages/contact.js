@@ -9,8 +9,17 @@ import styles from "../styles/Contact.module.scss";
 import bannerImg from "./../public/assets/images/contact-banner.png"
 import lobbyImg from "./../public/assets/images/level-capital-lobby.png"
 import Script from 'next/script' // LT-21092
+import { useEffect, useState } from 'react'; //LT-22860 
 
 export default function Contact() {
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const [currentUrl, setCurrentUrl] = useState('');
+    useEffect(() => {
+        // This only runs in the browser, resolving the 'window is not defined' error
+        setCurrentUrl(window.location.href);
+    }, []);
+    const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
+
     return (
         <>
             <Head>
@@ -24,6 +33,8 @@ export default function Contact() {
 
                 {/* Added the below updated meta description by Ashwani for LT-22111 */}
                 <meta name="description" content="We’re here to use our expertise to answer questions, discuss your project, and help you plan your next build. Get in touch with our lending team today." />
+                {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+                <link rel="canonical" href={`${DOMAIN_URL}/contact/`} />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}

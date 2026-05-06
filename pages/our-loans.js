@@ -7,8 +7,17 @@ import { Col, Row, Container, Figure, ListGroup } from "react-bootstrap";
 import styles from "../styles/OurLoans.module.scss"
 import classNames from "classnames";
 import Script from 'next/script' // LT-21092
+import { useEffect, useState } from 'react'; //LT-22860 
 
 export default function OurLoans() {
+    // Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable.
+    const [currentUrl, setCurrentUrl] = useState('');
+    useEffect(() => {
+        // This only runs in the browser, resolving the 'window is not defined' error
+        setCurrentUrl(window.location.href);
+    }, []);
+    const DOMAIN_URL = (currentUrl.includes(process.env.NEXT_PUBLIC__ORG_NAME) ? process.env.NEXT_PUBLIC_STAGE_URL : process.env.NEXT_PUBLIC_PRODUCTION_URL);
+
     return (
         <>
             <Head>
@@ -22,6 +31,8 @@ export default function OurLoans() {
 
                 {/* Added the below updated meta description by Ashwani for LT-22111 */}
                 <meta name="description" content="Explore loan options built for home builders — flexible, fast, and backed by decades of lending expertise. Connect with a loan officer to get started." />
+                {/* Added the below line by Ashwani for LT-22860 to set the canonical link dynamically based on environment variable. */}
+                <link rel="canonical" href={`${DOMAIN_URL}/our-loans/`} />
             </Head>
             <Script id="gtm" strategy="afterInteractive">
                 {/* Added the below script by Ashwani for LT-21092 (Google Tag Manager) */}
